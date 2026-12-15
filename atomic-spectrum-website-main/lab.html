@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="آزمایش تعاملی گسیل فوتون در اتم هیدروژن؛ محاسبه انرژی، طول موج و فرکانس."><title>آزمایشگاه تعاملی | طیف اتمی</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head><body><header class="site-header"><nav class="site-nav" aria-label="ناوبری اصلی">
+<a class="nav-brand" href="index.html">طیف اتمی</a><div class="nav-links">
+<a href="index.html">خانه</a><a href="index.html#why-spectra">مبانی</a><a href="bohr-model.html">مدل بور</a><a href="energy-relations.html">روابط</a><a href="hydrogen-series.html">سری‌ها</a><a href="applications.html">کاربردها</a><a href="lab.html">آزمایشگاه</a><a href="elements.html">طیف عناصر</a>
+</div></nav></header><main class="page-content"><section class="section">
+<div class="inner">
+<div class="kicker">06 · آزمایشگاه تعاملی</div>
+<h2>خودت یک فوتون <em style="color:var(--red)">گسیل کن</em></h2>
+<p class="lead">تراز آغاز و پایان را انتخاب کن. شبیه‌سازی، انرژی و طول موج تقریبی فوتون هیدروژن را بر اساس مدل بور محاسبه می‌کند.</p>
+<div class="split" style="margin-top:20px">
+<div class="panel">
+<div class="lab-controls">
+<label>تراز اولیه (nᵢ)<select id="ni"><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>تراز نهایی (nᶠ)<select id="nf"><option>2</option><option>1</option><option>3</option><option>4</option></select></label>
+</div>
+<button class="btn" onclick="calculate(true)">اجرای گذار و گسیل فوتون</button>
+<div class="stats">
+<div class="stat"><small>انرژی فوتون</small><b id="en">1.889 eV</b></div>
+<div class="stat"><small>طول موج</small><b id="wl">656.3 nm</b></div>
+<div class="stat"><small>فرکانس</small><b id="fr">4.57 × 10¹⁴</b></div>
+</div>
+<p class="small" id="result" style="margin:14px 0 0">گذار 3 به 2؛ خط قرمز سری بالمر.</p>
+<div class="emission-wrap"><div class="emission-head"><b>طیف گسیل‌شدهٔ فوتون</b><span id="emissionRegion">مرئی</span></div><div class="emission-scale"><div class="emission-line" id="emissionLine"></div></div><div class="emission-ticks"><span>۳۸۰</span><span>۴۵۰</span><span>۵۰۰</span><span>۵۵۰</span><span>۶۰۰</span><span>۶۵۰</span><span>۷۵۰ nm</span></div><p class="small" id="emissionCaption">خط عمودی، طول موج محاسبه‌شده را نشان می‌دهد.</p></div>
+</div>
+<div class="panel">
+<div class="kicker">نمودار شماتیک ترازها</div>
+<div class="energy-diagram" id="diagram"><div class="dot" id="electronDot"></div><div class="photon" id="photon"></div></div>
+<p class="small" style="margin:12px 0 0">نمودار فقط نمایش مفهومی ترازها و گذار است؛ مقیاس عمودی آن دقیق نیست.</p>
+</div>
+</div>
+</div>
+</section></main><footer class="site-footer"><div>طیف اتمی</div><div>تهیه و تنظیم: <strong>زهرا رضوانی</strong></div><div>استاد راهنما: <strong>دکتر زینالی</strong></div></footer><script>const $=id=>document.getElementById(id);
+function colorFor(w){if(w<440)return '#8b70ff';if(w<490)return '#4c86ff';if(w<510)return '#29bddd';if(w<550)return '#36d879';if(w<580)return '#b8e34b';if(w<600)return '#ffe05a';if(w<630)return '#ffad45';return '#ff5555'}
+function calculate(animate=false){let ni=+$('ni').value,nf=+$('nf').value;if(ni<=nf){nf=ni-1;$('nf').value=nf}const de=13.6*(1/nf**2-1/ni**2),lambda=1239.841984/de,nu=de*1.602176634e-19/6.62607015e-34;$('en').textContent=de.toFixed(3)+' eV';$('wl').textContent=lambda.toFixed(1)+' nm';$('fr').textContent=(nu/1e14).toFixed(2)+' × 10¹⁴';const series=nf===1?'لایمن':nf===2?'بالمر':nf===3?'پاشن':nf===4?'براکت':'فوند',region=lambda<380?'فرابنفش':lambda<=750?'مرئی':'فروسرخ';$('result').textContent=`گذار ${ni} به ${nf}؛ سری ${series}، ناحیه ${region}.`;
+ const line=$('emissionLine');if(lambda>=380&&lambda<=750){let c=colorFor(lambda);line.style.display='block';line.style.left=((lambda-380)/370*100)+'%';line.style.background=c;line.style.boxShadow=`0 0 8px 3px ${c},0 0 22px 7px ${c}`;$('emissionRegion').textContent='مرئی';$('emissionCaption').textContent=`طول موج ${lambda.toFixed(1)} نانومتر؛ رنگ خط مطابق طول موج محاسبه‌شده است.`}else{line.style.display='none';$('emissionRegion').textContent=region;$('emissionCaption').textContent=`طول موج ${lambda.toFixed(1)} نانومتر خارج از محدوده مرئی است؛ بنابراین در نوار رنگی دیده نمی‌شود.`}
+ const y=n=>280-260*(1-1/n**2);$('diagram').querySelectorAll('.level').forEach(x=>x.remove());for(let n=1;n<=8;n++){let l=document.createElement('div');l.className='level';l.style.top=y(n)+'px';l.style.opacity=n===1?1:.35+n*.07;l.innerHTML='<span>n = '+n+'</span>';$('diagram').appendChild(l)}$('electronDot').style.top=(y(nf)-6)+'px';const photon=$('photon');photon.style.top=y(ni)+'px';photon.style.setProperty('--travel',(y(nf)-y(ni))+'px');if(animate){photon.classList.remove('go');void photon.offsetWidth;photon.classList.add('go')}}
+$('ni').addEventListener('change',()=>{if(+$('nf').value>=+$('ni').value)$('nf').value=+$('ni').value-1;calculate()});$('nf').addEventListener('change',()=>calculate());calculate();
+</script></body></html>
