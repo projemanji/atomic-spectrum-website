@@ -3,54 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="وب‌سایت آموزشی درباره طیف‌های اتمی، گذارهای انرژی و اثر انگشت نور.">
-<title>طیف اتمی | سفری از نور تا ساختار ماده</title>
+<meta name="description" content="SpectraLab؛ پایگاه علمی، دانشنامه طیف اتمی، آزمایشگاه تعاملی و محتوای آموزشی.">
+<meta name="theme-color" content="#05060d">
+<title>SpectraLab | دانشنامه طیف اتمی</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
+<style>
+:root{--bg:#05060d;--panel:#0d1020;--panel2:#151a31;--ink:#f4f4ff;--muted:#a9adc9;--cyan:#69e8ef;--violet:#a88bff;--line:#8c91ce30;--glow:0 24px 80px #0009}
+html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:var(--bg);color:var(--ink);font-family:inherit;overflow-x:hidden}body:before{display:none}
+.hero{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#02030a}
+.hero-video,.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}.hero-image{z-index:-4;object-position:center;background:url('assets/quantum-gradient.webp') center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 48%,#070a12a0 0%,#03040ac9 58%,#02030aef 100%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#02030a50,transparent 35%,transparent 65%,#05060d)}
+.hero-content{width:min(1100px,92%);min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0 52px}
+.brand-emblem{width:96px;height:96px;display:grid;place-items:center;border:1px solid #8ceef080;border-radius:30px;background:linear-gradient(145deg,#8b76ff2c,#35d9e51b);box-shadow:0 0 70px #4bdde955,inset 0 0 30px #a88bff22;backdrop-filter:blur(14px);font:500 4.1rem Georgia;color:#b8faff;text-shadow:0 0 26px #6debf5;margin-bottom:24px}
+.brand-name{font-size:clamp(1.7rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;margin:0;text-shadow:0 3px 28px #000}
+.brand-sub{color:#c3c6df;margin:12px 0 30px;font-size:.95rem;letter-spacing:.08em}
+.hero-enter{display:inline-flex;align-items:center;gap:12px;padding:13px 27px;border:1px solid #a4f6ff90;border-radius:999px;background:#10172b99;color:#eaffff;text-decoration:none;font-weight:900;box-shadow:0 0 35px #48ddeb2b;backdrop-filter:blur(12px);transition:.25s}
+.hero-enter:hover{transform:translateY(-3px);background:#263654bb;box-shadow:0 0 45px #48ddeb55}.hero-enter span{font-size:1.2rem;color:var(--cyan)}
+.scroll-cue{position:absolute;bottom:20px;right:50%;transform:translateX(50%);color:#c5c8df80;font-size:.75rem;letter-spacing:.1em;display:flex;flex-direction:column;align-items:center;gap:8px}.scroll-cue i{width:1px;height:27px;background:linear-gradient(var(--cyan),transparent)}
+.home-main{background:radial-gradient(ellipse at 50% 0%,#24204b42,transparent 35%),var(--bg)}.home-wrap{width:min(1180px,92%);margin:auto;padding:62px 0 30px}
+.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 auto 78px;max-width:900px}
+.quick-btn{min-height:108px;display:flex;align-items:center;justify-content:center;gap:15px;border-radius:20px;border:1px solid #8f9cf45c;text-decoration:none;color:#f4f5ff;font-size:clamp(1.1rem,2.4vw,1.45rem);font-weight:950;background:linear-gradient(135deg,#171c35eF,#10172aef);box-shadow:0 16px 48px #0006;transition:.25s}
+.quick-btn:first-child{border-color:#69e8ef8a;background:linear-gradient(130deg,#133044,#172044)}.quick-btn:hover{transform:translateY(-5px);border-color:#9df6ff;box-shadow:0 18px 50px #48ddeb20}.quick-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#8b9bff20;color:#a8f4ff;font-size:1.35rem}
+.section-head{text-align:center;margin:0 auto 30px}.section-head .eyebrow{color:var(--cyan);font-size:.82rem;font-weight:900;letter-spacing:.08em}.section-head h2{font-size:clamp(1.8rem,4vw,3rem);margin:10px 0;color:#f4f3ff}.section-head p{max-width:700px;margin:0 auto;color:var(--muted);line-height:2}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.topic{position:relative;min-height:118px;padding:21px 22px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(145deg,#12172a,#0a0d19);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:center;gap:9px;transition:.22s;overflow:hidden}.topic:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,var(--violet),var(--cyan),transparent);opacity:.55}.topic:hover{transform:translateY(-4px);border-color:#8f9cf477;background:linear-gradient(145deg,#1b2140,#0e1426)}.topic strong{font-size:1.08rem;font-weight:950}.topic small{color:#aeb5d4;line-height:1.8}.topic.disabled{opacity:.68;background:linear-gradient(145deg,#0d1120,#090c16);border-style:dashed}.topic.disabled:after{content:"محتوا در حال آماده‌سازی";font-size:.72rem;color:#91a0c6}
+.questions{margin:76px 0 66px;padding:34px;border:1px solid #9a8bff45;border-radius:24px;background:radial-gradient(ellipse at 0 0,#7160d526,transparent 55%),#0c1020}.questions h2{font-size:1.7rem;margin:0 0 10px}.questions p{color:var(--muted);line-height:2;margin:0}.questions .question-label{margin-top:20px;display:inline-flex;border:1px dashed #9a8bff77;padding:8px 13px;border-radius:10px;color:#c9c1ff;font-size:.84rem}
+.massspec{display:grid;grid-template-columns:1fr 1.05fr;gap:34px;align-items:center;padding:32px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(120deg,#101629,#090d18);overflow:hidden}.massspec img{width:100%;height:340px;object-fit:contain;background:#f7f8fb;border-radius:16px}.massspec h2{font-size:clamp(1.6rem,3vw,2.5rem);margin:0 0 15px}.massspec p{color:var(--muted);line-height:2}.massspec a{color:#9feefa;text-decoration:none;font-size:.82rem}.massspec .tag{display:inline-block;color:#a8f5fb;border:1px solid #69e8ef55;border-radius:99px;padding:6px 11px;font-size:.76rem;margin-bottom:15px}
+.site-footer{margin-top:70px;padding:34px 20px 40px;border-top:1px solid var(--line);text-align:center;color:#a9adc9;line-height:2}.site-footer strong{color:#f1f2ff}.footer-note{font-size:.82rem;color:#8188aa;margin-top:8px}
+@media(max-width:850px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.massspec{grid-template-columns:1fr}.massspec img{height:280px}}
+@media(max-width:560px){.brand-emblem{width:76px;height:76px;font-size:3.3rem;border-radius:24px}.brand-sub{font-size:.78rem}.quick-actions{grid-template-columns:1fr;gap:12px;margin-bottom:58px}.quick-btn{min-height:82px}.topic-grid{grid-template-columns:1fr}.topic{min-height:96px}.questions{padding:24px}.massspec{padding:18px}.massspec img{height:220px}.home-wrap{padding-top:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* SpectraLab identity and revised homepage hierarchy */
+.brand-name{font-family:Arial,sans-serif;letter-spacing:.015em;font-size:clamp(3rem,8vw,6.6rem);font-weight:800;color:#f5fbff;text-shadow:0 0 34px #5fe6ff55}
+.brand-sub{font-size:clamp(1rem,2vw,1.35rem);letter-spacing:0;color:#d4d8f3;margin-top:18px}
+.launch-panel{min-height:44svh;display:grid;place-items:center;margin:0 calc((min(1180px,92vw) - 100vw)/2);padding:56px max(4vw,24px);background:radial-gradient(ellipse at 18% 45%,#4a8f9b36,transparent 36%),radial-gradient(ellipse at 85% 50%,#6656a833,transparent 40%),linear-gradient(120deg,#101c31,#19233c 52%,#11182b);border-top:1px solid #7edcf544;border-bottom:1px solid #7edcf533;position:relative;overflow:hidden}
+.launch-panel:before{content:"";position:absolute;inset:0;background:url('assets/quantum-glass.webp') center/cover no-repeat;opacity:.12;mix-blend-mode:screen;pointer-events:none}
+.launch-inner{position:relative;width:min(900px,100%);margin:auto;text-align:center}
+.launch-title{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 28px;color:#f3f5ff}
+.quick-actions{max-width:780px;margin:0 auto;gap:22px}
+.quick-btn{min-height:112px;border-radius:16px;border:1px solid #b1d9e85c;background:linear-gradient(135deg,#20364b,#18263e);font-size:clamp(1.05rem,2vw,1.3rem);letter-spacing:.01em;box-shadow:0 15px 44px #0005}
+.quick-btn:first-child{border-color:#86dfe5a0;background:linear-gradient(130deg,#174957,#1c3b52)}
+.quick-btn:hover{transform:translateY(-3px);border-color:#c4f6ff}
+.topic-grid{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);margin-top:24px}
+.topic{min-height:0;padding:19px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;display:block;transition:background .2s}
+.topic:before{display:none}.topic:hover{transform:none;border-color:var(--line);background:#ffffff08}
+.topic strong{display:block;font-size:1.1rem;color:#f4f4ff}.topic small{display:block;margin-top:5px;font-size:.91rem;color:#b9bfd7}
+.topic.disabled{opacity:1;border-style:solid}.topic.disabled:after{display:block;margin-top:4px;font-size:.69rem;color:#8291b3}
+.topic.disabled small{margin-top:4px}
+.massspec{display:flex;flex-direction:column;gap:20px;padding:0;border:0;background:transparent;margin-top:70px}
+.massspec img{width:100%;height:auto;max-height:680px;object-fit:contain;background:transparent;border-radius:0}
+.massspec-copy{width:100%;text-align:right}.massspec-copy h2{font-size:1.2rem;margin:0;color:#cbd5ee}
+.massspec-copy .tag,.massspec-copy p,.massspec-copy a{display:none}
+.site-footer{display:flex;justify-content:center;align-items:center;gap:7px 22px;flex-wrap:wrap;text-align:center;line-height:1.6;padding:17px 20px;margin-top:55px;font-size:.78rem;background:#070a14;border-top:1px solid #8c91ce30}
+.site-footer>div{display:inline}.site-footer strong{font-weight:900}.footer-note{display:none!important}
+@media(max-width:560px){.launch-panel{min-height:38svh;padding:42px 18px}.quick-actions{grid-template-columns:1fr}.quick-btn{min-height:82px}.massspec img{max-height:430px}.site-footer{gap:5px 12px;font-size:.7rem}}
+
+</style>
 </head>
 <body>
-<header class="site-header"><nav class="site-nav" aria-label="ناوبری اصلی">
-<a class="nav-brand" href="index.html">طیف اتمی</a><div class="nav-links">
-<a href="index.html">خانه</a><a href="index.html#why-spectra">مبانی</a><a href="bohr-model.html">مدل بور</a><a href="energy-relations.html">روابط</a><a href="hydrogen-series.html">سری‌ها</a><a href="applications.html">کاربردها</a><a href="lab.html">آزمایشگاه</a><a href="elements.html">طیف عناصر</a>
-</div></nav></header>
-<main class="page-content">
-<section class="section hero-section" id="home">
- <div class="inner hero-layout">
-  <div>
-   <div class="kicker">فیزیک اتمی · روایت تصویری</div>
-   <h1>رازهایی که<br>در <em>نور</em> پنهان‌اند</h1>
-   <p class="lead">هر اتم، امضای نوری خودش را دارد. با دنبال‌کردن خطوط روشن طیف، می‌توانیم از فاصله‌ای دور به ساختار پنهان ماده پی ببریم.</p>
-   <div><span class="pill">طیف‌سنجی اتمی</span><span class="pill">گذارهای انرژی</span><span class="pill">مدل هیدروژن</span></div>
-   <div class="actions"><a class="btn" href="#why-spectra">شروع سفر ←</a><a class="btn ghost" href="applications.html">کاربردهای طیف‌سنجی</a></div>
-  </div>
-  <div class="visual">
-   <div class="kicker">اثر انگشت نور</div><h3 style="margin:12px 0 18px">طیف نشری هیدروژن</h3>
-   <div class="spectrum"><i style="color:#9b70ff"></i><i style="color:#6e83ff"></i><i style="color:#42c7ff"></i><i style="color:#ff526d"></i></div>
-   <p class="small" style="margin:15px 0 0">خطوط روشن، طول موج‌های مشخصی را نشان می‌دهند؛ نه یک پیوستار بی‌وقفه از رنگ‌ها.</p>
-  </div>
+<section class="hero" id="top" aria-label="صفحه آغازین SpectraLab">
+ <div class="hero-image" aria-hidden="true"></div>
+ <video class="hero-video" autoplay muted loop playsinline poster="assets/quantum-sphere.webp" aria-hidden="true"><source src="assets/quantum-orb.mp4" type="video/mp4"></video>
+ <div class="hero-content">
+  <div class="brand-emblem" aria-label="نشان SpectraLab">λ</div>
+  <h1 class="brand-name">SpectraLab</h1>
+  <p class="brand-sub">دانشنامه طیف اتمی</p>
  </div>
+ 
 </section>
-<section class="section" id="why-spectra">
- <div class="inner">
-  <div class="kicker">01 · پرسش اصلی</div>
-  <h2>چرا نور اتم‌ها<br><em style="color:var(--red)">خط‌خطی</em> است؟</h2>
-  <p class="lead">اگر نور گسیل‌شده از یک اتم را با طیف‌سنج بررسی کنیم، به‌جای همه رنگ‌ها فقط چند خط مشخص می‌بینیم. این خطوط سرنخی مستقیم از انرژی‌های مجاز درون اتم هستند.</p>
-  <div class="grid">
-   <article class="card"><div class="num">01 / انرژی</div><h3>انرژی پیوسته نیست</h3><p>الکترون در اتم فقط می‌تواند در حالت‌های کوانتومی معینی قرار بگیرد؛ هر حالت انرژی مشخصی دارد.</p></article>
-   <article class="card"><div class="num">02 / گذار</div><h3>تغییر حالت</h3><p>با انتقال الکترون از حالت پرانرژی‌تر به حالت کم‌انرژی‌تر، اختلاف انرژی می‌تواند به شکل فوتون آزاد شود.</p></article>
-   <article class="card"><div class="num">03 / مشاهده</div><h3>خطوط طیفی</h3><p>هر فوتون گسیل‌شده انرژی و طول موج معینی دارد؛ مجموعه این طول موج‌ها الگوی طیفی عنصر را می‌سازد.</p></article>
+<main class="home-main" id="explore"><div class="home-wrap">
+ <section class="launch-panel" aria-label="ورود به بخش‌های اصلی"><div class="launch-inner"><div class="quick-actions"><a class="quick-btn" href="lab.html">شبیه‌ساز (آزمایشگاه)</a><a class="quick-btn" href="#questions">پرسش‌ها</a></div></div></section>
+ <section aria-labelledby="topics-title">
+  <div class="section-head"><span class="eyebrow">EXPLORE THE SCIENCE</span><h2 id="topics-title">مسیرهای شناخت دنیای اتم</h2><p>هر عنوان به بخش مربوط هدایت می‌شود؛ موضوعاتی که هنوز محتوای اختصاصی ندارند، فعلاً فقط به‌صورت عنوان نمایش داده شده‌اند تا پس از آماده‌شدن مطالب به صفحه مستقل تبدیل شوند.</p></div>
+  <div class="topic-grid">
+   <a class="topic" href="#intro"><strong>آشنایی</strong><small>چرا طیف اتمی مهم است؟</small></a>
+   <div class="topic disabled"><strong>مدل سه‌بعدی</strong><small>نمایش فضایی ساختار اتم</small></div>
+   <div class="topic disabled"><strong>اوربیتال‌ها</strong><small>شکل و توزیع احتمال حضور الکترون</small></div>
+   <a class="topic" href="bohr-model.html"><strong>مدل اتمی بور</strong><small>ترازهای انرژی و حالت‌های مجاز</small></a>
+   <div class="topic disabled"><strong>قوانین خطوط نشری</strong><small>قواعد و ویژگی‌های طیف خطی</small></div>
+   <div class="topic disabled"><strong>اصطلاحات</strong><small>واژه‌نامه مفاهیم تخصصی طیف اتمی</small></div>
+   <a class="topic" href="energy-relations.html"><strong>فوتون</strong><small>انرژی کوانتومی نور و گسیل فوتون</small></a>
+   <a class="topic" href="energy-relations.html"><strong>فرمول‌های تکمیلی</strong><small>روابط انرژی، فرکانس و طول موج</small></a>
+   <div class="topic disabled"><strong>طیف‌سنج جرمی</strong><small>آشنایی با دستگاه و شیوه تحلیل</small></div>
+   <a class="topic" href="applications.html"><strong>کاربرد نشر خطی</strong><small>کاربردهای طیف‌سنجی در علم و فناوری</small></a>
+   <div class="topic disabled"><strong>لاندا (λ)</strong><small>طول موج و نقش آن در توصیف نور</small></div>
+   <div class="topic disabled"><strong>پلانک</strong><small>ثابت پلانک و کوانتیده‌بودن انرژی</small></div>
+   <div class="topic disabled"><strong>فکت‌چک</strong><small>راستی‌آزمایی علمی مطالب و منابع</small></div>
+   <a class="topic" href="hydrogen-series.html"><strong>سری‌های طیفی هیدروژن</strong><small>شناخت الگوهای خطوط نشری هیدروژن</small></a>
   </div>
-  <div class="grid page-links">
-   <a class="card card-link" href="lab.html"><div class="num">آزمایش تعاملی</div><h3>آزمایشگاه گسیل فوتون</h3><p>ترازها را انتخاب کن و انرژی، طول موج و فرکانس فوتون را محاسبه کن.</p></a>
-   <a class="card card-link" href="elements.html"><div class="num">۴۰ عنصر نخست</div><h3>جدول تناوبی و طیف عناصر</h3><p>عنصر را انتخاب کن و خطوط طیفی نمونه یا اطلاعات NIST را ببین.</p></a>
-   <a class="card card-link" href="hydrogen-series.html"><div class="num">نقشه طیف هیدروژن</div><h3>سری‌های طیفی</h3><p>سری‌های گسیلی هیدروژن را بر اساس تراز نهایی گذار بشناس.</p></a>
-   <a class="card card-link" href="bohr-model.html"><div class="num">مدل ساده‌شده</div><h3>مدل بور</h3><p>با ترازهای انرژی مجاز در اتم هیدروژن آشنا شو.</p></a>
-   <a class="card card-link" href="energy-relations.html"><div class="num">زبان ریاضی نور</div><h3>روابط انرژی و فوتون</h3><p>رابطهٔ انرژی، فرکانس و طول موج را ببین.</p></a>
-   <a class="card card-link" href="applications.html"><div class="num">کاربردهای طیف‌سنجی</div><h3>از آزمایشگاه تا کیهان</h3><p>کاربرد طیف‌سنجی در اخترفیزیک، پلاسما و آنالیز عنصری.</p></a>
-  </div>
- </div>
-</section>
-</main>
-<footer class="site-footer"><div>طیف اتمی</div><div>تهیه و تنظیم: <strong>زهرا رضوانی</strong></div><div>استاد راهنما: <strong>دکتر زینالی</strong></div></footer>
+ </section>
+ <section class="questions" id="questions"><h2>پرسش‌های اولیه</h2><p>این بخش برای پرسش‌های مقدماتی و پاسخ‌های آموزشی در نظر گرفته شده است. فعلاً فقط عنوان آن ثبت شده و پس از آماده‌شدن پرسش‌ها، صفحه اختصاصی ساخته خواهد شد.</p><span class="question-label">محتوا در مرحله آماده‌سازی</span></section>
+ <section class="massspec" aria-labelledby="massspec-title">
+  <img src="https://assets.thermofisher.com/TFS-Assets/CMD/product-images/tsq-fortis-angled-2000x2000.jpg-650.jpg" alt="تصویر دستگاه طیف‌سنج جرمی" loading="lazy">
+  <div class="massspec-copy"><h2 id="massspec-title">طیف‌سنج جرمی</h2></div>
+ </section>
+ <section class="section-block" id="intro" style="padding:64px 0 0;border:0"><div class="section-head"><span class="eyebrow">INTRODUCTION</span><h2>چرا طیف اتمی مهم است؟</h2><p>اتم‌ها نور را در طول موج‌های مشخصی گسیل یا جذب می‌کنند. این الگوها مانند اثر انگشت عمل می‌کنند و راهی برای شناخت ساختار اتم و ترکیب مواد، از نمونه‌های آزمایشگاهی تا ستاره‌های دوردست، فراهم می‌سازند.</p></div></section>
+</div></main>
+<footer class="site-footer"><div><strong>تهیه‌کننده:</strong> زهرا رضوانی</div><div><strong>استاد راهنما:</strong> دکتر زینالی</div><div>تیم SpectraLab · مشارکت‌کنندگان GitHub · با سپاس از همراهان پروژه</div></footer>
 </body>
 </html>
