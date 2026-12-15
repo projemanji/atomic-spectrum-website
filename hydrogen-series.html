@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="سری‌های طیفی هیدروژن و ترازهای نهایی گذار.">
+<title>نقشه طیف هیدروژن | طیف اتمی</title>
+<link rel="icon" href="data:,">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#071b12;--panel:#10291d;--panel2:#173624;--ink:#f0fff4;--muted:#b5d3bf;
+ --red:#65d993;--pink:#b7f5cc;--violet:#a4e8bd;--line:#b8f5cd24;
+ --glow:0 0 55px #55d98b22;
+}
+*{box-sizing:border-box}
+button,select,input,textarea{font-family:'Noto Naskh Arabic',Tahoma,serif}
+body{font-size:16px;line-height:2.05;font-feature-settings:'kern' 1,'liga' 1}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic',Tahoma,serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 15%,#1b754344,transparent 35%),radial-gradient(ellipse at 85% 85%,#286b4655,transparent 38%);z-index:0}
+.site-header{position:sticky;top:0;z-index:20;background:#071b12ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.site-nav{width:min(1200px,100%);min-height:70px;margin:auto;padding:8px clamp(20px,5vw,70px);display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nav-brand{flex:none;color:var(--ink);text-decoration:none;font-weight:800}
+.nav-links{display:flex;align-items:center;gap:clamp(10px,1.8vw,24px);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--muted);font-size:.84rem;text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--pink)}
+.page-content{position:relative;z-index:1}
+.section{position:relative;display:grid;align-items:start;padding:clamp(56px,7vw,92px) clamp(24px,8vw,130px);scroll-margin-top:88px;border-bottom:1px solid var(--line)}
+.section.hero-section{min-height:calc(100vh - 70px);align-items:center}
+.inner{width:min(1200px,100%);margin:auto}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--pink);font-size:.82rem;font-weight:800;letter-spacing:.08em}
+.kicker:before{content:"";width:34px;height:2px;background:var(--red);box-shadow:0 0 14px var(--red)}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:'Noto Naskh Arabic',Tahoma,serif;font-weight:700}
+h1{font-size:clamp(3.1rem,8vw,7.8rem);line-height:1.13;letter-spacing:-.05em;margin:24px 0}
+h1 em{font-style:normal;color:var(--red);text-shadow:0 0 35px #ff365d55}
+h2{font-size:clamp(2.2rem,5vw,4.7rem);line-height:1.2;margin:16px 0 22px;letter-spacing:-.035em}
+h3{font-size:1.25rem;margin-bottom:10px}
+.lead{font-size:clamp(1rem,1.7vw,1.35rem);line-height:2;color:#c5c2d5;max-width:760px}
+.small{color:var(--muted);line-height:2}
+.hero-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.visual{min-height:350px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#191725cc,#0c0c14dd);box-shadow:var(--glow);padding:26px;position:relative;overflow:hidden}
+.visual:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ff365d12;filter:blur(35px);left:-80px;bottom:-100px}
+.spectrum{height:240px;background:#030308;border-radius:18px;display:flex;justify-content:space-evenly;align-items:stretch;padding:24px 30px;direction:ltr;position:relative;overflow:hidden}
+.spectrum i{width:3px;border-radius:10px;box-shadow:0 0 12px currentColor,0 0 30px currentColor;animation:flicker 2.4s ease-in-out infinite alternate}
+.spectrum i:nth-child(2n){animation-delay:.7s}
+@keyframes flicker{from{opacity:.5;transform:scaleY(.75)}to{opacity:1;transform:scaleY(1)}}
+.orbit{height:270px;display:grid;place-items:center;position:relative}
+.nucleus{width:28px;height:28px;border-radius:50%;background:#ff4c70;box-shadow:0 0 25px #ff365d,0 0 65px #ff365d88;z-index:2}
+.ring{position:absolute;width:220px;height:100px;border:1px solid #a88bff99;border-radius:50%;transform:rotate(-32deg)}
+.ring.r2{transform:rotate(32deg);width:220px;height:100px}
+.electron{position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff;top:76px;left:calc(50% + 80px);animation:orbit 5s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg) translateX(90px) rotate(-360deg)}}
+.pill{display:inline-flex;padding:7px 13px;border:1px solid #ff365d66;border-radius:99px;color:#ff9caf;font-size:.8rem;margin:5px 5px 0 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:12px;padding:12px 21px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(110deg,var(--red),#a62969);color:white;box-shadow:0 8px 30px #ff365d30;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.ghost{background:#ffffff08;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:linear-gradient(145deg,#171725ee,#101019ee);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:170px;box-shadow:0 18px 50px #0003}
+.card .num{font-size:.8rem;color:var(--red);font-weight:900;letter-spacing:.1em}
+.card p{color:var(--muted);line-height:1.9;margin-bottom:0}
+.formula{direction:ltr;text-align:center;background:#080811;border:1px solid #ffffff17;border-radius:14px;padding:16px;font:clamp(1.2rem,2.4vw,1.8rem) Georgia,serif;color:#f8dce4;margin-top:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.panel{background:#11111bd9;border:1px solid var(--line);border-radius:22px;padding:24px}
+.energy-diagram{height:300px;position:relative;background:linear-gradient(#171426,#090911);border-radius:16px;overflow:hidden;direction:ltr}
+.level{position:absolute;left:12%;width:76%;height:2px;background:#8b7ba9}
+.level span{position:absolute;right:0;top:-26px;color:#d8d1e8;font-size:12px}
+.dot{position:absolute;width:13px;height:13px;border-radius:50%;background:white;box-shadow:0 0 18px white;left:48%;transition:top .6s}
+.photon{position:absolute;width:9px;height:9px;border-radius:50%;background:#ff4568;box-shadow:0 0 20px #ff4568;left:76%;opacity:0}
+.photon.go{animation:emit 1.1s ease-out}
+@keyframes emit{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(160px)}}
+.lab-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+label{color:var(--muted);font-size:.9rem}
+select{width:100%;margin-top:6px;padding:11px;border-radius:10px;background:#090912;color:white;border:1px solid #ffffff2a;font:inherit}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.stat{background:#090912;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--muted);font-size:.75rem}
+.stat b{display:block;direction:ltr;text-align:right;font-size:1rem;margin-top:5px}
+.callout{border-right:3px solid var(--red);padding:13px 17px;background:#ff365d12;border-radius:0 12px 12px 0;color:#e8cbd3;line-height:1.9;margin-top:20px}
+.references{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.references a{color:#ff9caf;text-decoration:none}
+.references a:hover{text-decoration:underline}
+@media(max-width:800px){
+ .site-nav{align-items:flex-start;flex-direction:column;gap:2px;padding-top:8px;padding-bottom:8px}
+ .nav-links{width:100%;gap:18px}
+ .section{padding:54px 24px}
+ .section.hero-section{min-height:auto}
+ .hero-layout,.split{grid-template-columns:1fr;gap:22px}
+ .visual{min-height:260px}.spectrum{height:170px}
+ .grid{grid-template-columns:1fr}.card{min-height:auto}
+ .references{grid-template-columns:1fr}
+ .orbit{height:210px}
+}
+@media(max-height:700px) and (min-width:801px){.visual{min-height:260px}.spectrum{height:170px}.card{padding:17px;min-height:140px}}
+
+.emission-wrap{margin-top:16px;padding:13px;border:1px solid #55d98b55;border-radius:14px;background:#07170f}.emission-head,.periodic-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:#dffff0}.emission-head span,.periodic-head span{color:#a8d9ba;font-size:.85rem}.emission-scale{height:65px;position:relative;border-radius:8px;overflow:hidden;background:linear-gradient(90deg,#7135a8,#3b55c8 13%,#277bd6 25%,#20b9c9 37%,#45c66b 50%,#c6d63b 62%,#f0d33a 73%,#f39b35 85%,#db3d3d);box-shadow:inset 0 0 16px #0008}.emission-line{position:absolute;top:0;bottom:0;width:3px;left:74.7%;background:#fff;box-shadow:0 0 8px 3px #fff,0 0 22px 7px #fff;z-index:2}.emission-ticks{display:flex;justify-content:space-between;direction:ltr;font:10px Arial;color:#a9cbb5;margin-top:5px}.periodic-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;direction:ltr;margin:15px 0}.element-tile{min-width:0;min-height:53px;padding:3px 1px;border:1px solid #4e936b66;border-radius:7px;background:linear-gradient(145deg,#173b29,#0c2116);color:#eaffef;cursor:pointer;text-align:center;font-family:inherit}.element-tile.selected,.element-tile:hover{background:#65d993;color:#062012;border-color:#c3ffd7}.element-tile .z{display:block;font:9px Arial;text-align:left;padding-left:3px}.element-tile .sym{display:block;font:bold 16px Arial}.element-tile .nm{display:block;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.element-info{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #55d98b55;border-radius:12px;background:#0b2116}.element-info h3{margin:0;color:#c9ffda}.element-info p{margin:4px 0 0;color:#b5d3bf}.element-spectrum{height:125px;min-height:125px;background:#030806;border:1px solid #376449;border-radius:10px;position:relative;overflow:hidden;margin-top:12px;direction:ltr}.visible-band{position:absolute;bottom:0;height:15px;left:0;right:0;background:linear-gradient(90deg,#7135a8,#3b55c8,#277bd6,#20b9c9,#45c66b,#c6d63b,#f0d33a,#f39b35,#db3d3d);opacity:.28}.spec-line{position:absolute;bottom:15px;height:80px;width:2px;box-shadow:0 0 8px currentColor,0 0 16px currentColor}.spec-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;color:#a8d9ba;direction:rtl}@media(max-width:850px){.periodic-grid{grid-template-columns:repeat(18,minmax(32px,1fr));overflow-x:auto;padding-bottom:6px}.element-tile{min-height:48px}.element-info{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <nav class="site-nav" aria-label="ناوبری اصلی">
+  <a class="nav-brand" href="index.html#home">طیف اتمی</a>
+  <div class="nav-links">
+   <a href="index.html#home">خانه</a><a href="index.html#why-spectra">مبانی</a><a href="bohr-model.html">مدل بور</a><a href="energy-relations.html">روابط</a><a href="hydrogen-series.html">سری‌ها</a><a href="applications.html">کاربردها</a><a href="index.html#lab">آزمایشگاه</a><a href="index.html#periodic-table">جدول عناصر</a><a href="index.html#summary">جمع‌بندی</a>
+  </div>
+ </nav>
+</header>
+<main class="page-content">
+<section class="section" id="hydrogen-series">
+ <div class="inner split">
+  <div>
+   <div class="kicker">04 · نقشه طیف هیدروژن</div>
+   <h2>هر سری،<br>یک مقصد انرژی</h2>
+   <p class="lead">نام سری‌ها از تراز نهایی گذارها می‌آید. به همین دلیل، هر سری در بخش متفاوتی از طیف الکترومغناطیسی قرار می‌گیرد.</p>
+   <div class="grid" style="grid-template-columns:1fr 1fr">
+    <article class="card"><h3>لایمن · n=1</h3><p>ناحیه فرابنفش</p></article>
+    <article class="card"><h3>بالمر · n=2</h3><p>مرئی و نزدیک فرابنفش</p></article>
+    <article class="card"><h3>پاشن · n=3</h3><p>ناحیه فروسرخ</p></article>
+    <article class="card"><h3>براکت · n=4</h3><p>ناحیه فروسرخ</p></article>
+   </div>
+  </div>
+  <div class="visual">
+   <div class="kicker">نمونه‌ای از خطوط بالمر</div>
+   <div class="spectrum" style="height:210px;margin-top:20px"><i style="color:#9b70ff"></i><i style="color:#7182ff"></i><i style="color:#45c7ff"></i><i style="color:#ff526d"></i></div>
+   <p class="small">خط Hα حاصل گذار 3 به 2 است و در بخش قرمز طیف مرئی قرار می‌گیرد.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+</body>
+</html>
