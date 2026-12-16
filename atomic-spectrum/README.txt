@@ -28,3 +28,13 @@ EVAN portal update:
 - The EVAN host loads the encyclopedia inside an iframe and owns the background audio player, so the same audio element remains alive while navigating between encyclopedia pages.
 - The simulator at atomic-spectrum/lab.html now provides an interactive 3D-style conceptual model for each of the 14 topic areas, with topic navigation, drag/slider rotation, scale parameter and display modes.
 - Simulator geometry is an educational visual representation, not a physically exact quantum-mechanical orbital solver. The models and controls run locally without a 3D library or external runtime dependency.
+
+
+Revision 2026-12-16 (v3 — real 3D):
+- lab.html rewritten with real WebGL (three.js r147, bundled locally in vendor/; works offline). Spheres are true spheres, with lighting, orbit/zoom/pan.
+- Atom models for ANY element Z=1..118: Dalton (solid sphere), Thomson (plum pudding), Rutherford, Bohr (shells from real ground-state configuration), Quantum (probability cloud from hydrogen-like radial functions with Slater effective Z).
+- Orbitals: Monte-Carlo samples of |psi|^2 for 1s,2s,2p,3s,3p,3d (real harmonics; blue/orange = phase sign).
+- Bohr transitions, hydrogen series (Rydberg formula, air-corrected), photon/EM wave (E=hf=hc/lambda), mass spectrometer (r = sqrt(2mV/q)/B, real isotope masses), blackbody (Planck, Wien, Rayleigh-Jeans).
+- periodic-table.html: all 118 elements (data: mendeleev package), click for info + 3D Bohr atom + emission-line spectrum.
+- spectrometer.html: type an element name -> 3D spectrometer (source, slit, 600 lines/mm grating, CCD) with real diffraction angles.
+- DATA NOTE: emission lines exist for ~40 elements (data/elements.js, EVAN_LINES). Hydrogen is computed exactly. Other values are typed from standard tables and should be spot-checked against NIST ASD before publication; elements without data show a notice.

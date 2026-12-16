@@ -1,0 +1,49 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>جدول تناوبی و طیف نشری خطی | EVAN</title><link rel="stylesheet" href="styles.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.wrap{width:min(1320px,96%);margin:20px auto 60px}.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input{background:#0a1024;color:#fff;border:1px solid #717bb5;border-radius:10px;padding:9px 14px;font:inherit;min-width:240px}
+.lg{display:flex;flex-wrap:wrap;gap:6px}.lg button{border:1px solid #ffffff30;background:#ffffff0a;color:#dfe5ff;border-radius:99px;padding:4px 11px;font:500 .74rem Vazirmatn,Tahoma;cursor:pointer}.lg button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px}.lg button.off{opacity:.35}
+.pt{direction:ltr;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;overflow-x:auto;padding-bottom:6px}
+.c{aspect-ratio:1/1.08;min-width:50px;border-radius:7px;border:1px solid #ffffff22;background:#0f1430;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Vazirmatn,Tahoma;position:relative;transition:transform .15s,box-shadow .15s;padding:2px}
+.c:hover,.c:focus-visible{transform:scale(1.18);z-index:5;box-shadow:0 0 18px #fff6;outline:none}.c .n{position:absolute;top:2px;left:4px;font-size:.6rem;opacity:.8}.c .s{font-size:1.05rem;font-weight:800;line-height:1.1}.c .f{font-size:.55rem;opacity:.9;white-space:nowrap;overflow:hidden;max-width:100%}.c .dot{position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
+.c.dim{opacity:.18}.c.hit{outline:2px solid #fff}.ph{aspect-ratio:1/1.08;min-width:50px;border:1px dashed #ffffff30;border-radius:7px;font-size:.62rem;color:#aab;display:flex;align-items:center;justify-content:center}
+.sp{grid-column:1/3;display:flex;align-items:flex-end;font-size:.7rem;color:#9fb0d8}
+#dlg{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:50;padding:12px}#dlg.on{display:flex}
+.card{width:min(980px,100%);max-height:94vh;overflow:auto;background:linear-gradient(145deg,#141934,#0a0d1f);border:1px solid #a6b5ff55;border-radius:18px;padding:18px;display:grid;grid-template-columns:300px 1fr;gap:18px}
+.card h2{margin:0;font-size:1.7rem}.card h2 small{font-size:.9rem;color:#aab4dd;font-weight:500;direction:ltr;display:inline-block;margin-right:8px}
+#mini{height:260px;border-radius:12px;overflow:hidden;background:#060814;border:1px solid #ffffff22}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}.g div{background:#ffffff0c;border-radius:8px;padding:6px 10px;font-size:.8rem;color:#cdd6f5}.g b{display:block;color:#fff;font-size:.92rem;direction:ltr;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:.8rem}td,th{padding:4px 8px;border-bottom:1px solid #ffffff18;text-align:right}th{color:#9fb0d8;font-weight:600}.sw{display:inline-block;width:34px;height:10px;border-radius:3px;vertical-align:middle}
+#sp{width:100%;border-radius:8px;border:1px solid #ffffff22;display:block}.x{position:absolute;top:10px;left:14px}.card{position:relative}.bt{background:#5d39d9;color:#fff;border:0;border-radius:99px;padding:8px 16px;font:600 .82rem Vazirmatn;cursor:pointer;text-decoration:none;display:inline-block;margin:8px 0 0 6px}.bt.g2{background:#ffffff18}.warn{color:#ffd9a0;font-size:.82rem;line-height:1.9}
+@media(max-width:820px){.card{grid-template-columns:1fr}}
+</style></head><body>
+<nav class="page-nav"><a href="index.html">← دانشنامه طیف اتمی</a>　|　<a href="lab.html">آزمایشگاه سه‌بعدی</a>　|　<a href="spectrometer.html">طیف‌سنج</a></nav>
+<div class="wrap"><h1 style="margin:0 0 4px">جدول تناوبی · طیف نشری خطی</h1><p style="color:#b9c3df;margin:0 0 14px">روی هر عنصر بزنید تا اطلاعات، مدل سه‌بعدی اتم و طیف نشری خطی آن را ببینید. نقطهٔ سفید = دارای داده طیفی.</p>
+<div class="tools"><input id="q" list="dl" placeholder="جست‌وجو: نام فارسی، انگلیسی یا نماد (مثلاً سدیم / Na)"><datalist id="dl"></datalist><div class="lg" id="lg"></div></div>
+<div class="pt" id="pt"></div></div>
+<div id="dlg"><div class="card"><button class="bt g2 x" id="cl">✕ بستن</button><div><div id="mini"></div><div class="g" id="gi"></div></div><div><h2 id="h"></h2><div id="gg" class="g"></div><h3 style="margin:10px 0 6px;font-size:1rem;color:#c7b6ff">طیف نشری خطی</h3><canvas id="sp" width="900" height="110"></canvas><div id="tb" style="margin-top:8px"></div><a class="bt" id="sl">بررسی در طیف‌سنج ←</a><a class="bt g2" id="lb">مدل سه‌بعدی در آزمایشگاه</a></div></div></div>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="data/elements.js"></script><script src="evan3d.js"></script>
+<script>
+const $=i=>document.getElementById(i),f=(v,d=2)=>(+v).toFixed(d),pt=$('pt'),off=new Set();
+const pos=e=>e.z>=57&&e.z<=71?[9,e.z-57+3]:e.z>=89&&e.z<=103?[10,e.z-89+3]:[e.p,e.g];
+const cells={};
+EV.EL.forEach(e=>{const[r,c]=pos(e),b=document.createElement('button');b.className='c';b.style.gridRow=r;b.style.gridColumn=c;b.style.background=EV.CATC[e.c]+'38';b.style.borderColor=EV.CATC[e.c]+'99';
+ b.innerHTML=`<span class="n">${e.z}</span><span class="s">${e.s}</span><span class="f">${e.f}</span>`+(EV.lines(e.s)?'<span class="dot"></span>':'');b.title=e.f+' · '+e.n;b.onclick=()=>open(e);pt.append(b);cells[e.z]=b});
+[[6,3,'۵۷–۷۱'],[7,3,'۸۹–۱۰۳']].forEach(([r,c,t])=>{const d=document.createElement('div');d.className='ph';d.style.gridRow=r;d.style.gridColumn=c;d.textContent=t;pt.append(d)});
+[[9,'لانتانیدها'],[10,'آکتینیدها']].forEach(([r,t])=>{const d=document.createElement('div');d.className='sp';d.style.gridRow=r;d.style.gridColumn='1/3';d.textContent=t;pt.append(d)});
+const lg=$('lg');Object.keys(EV.CATC).forEach(k=>{const b=document.createElement('button');b.innerHTML=`<i style="background:${EV.CATC[k]}"></i>${EV.CATF[k]}`;b.onclick=()=>{off.has(k)?off.delete(k):off.add(k);b.classList.toggle('off');EV.EL.forEach(e=>cells[e.z].classList.toggle('dim',off.has(e.c)))};lg.append(b)});
+const dl=$('dl');EV.EL.forEach(e=>{const o=document.createElement('option');o.value=e.f;o.label=e.s+' '+e.n;dl.append(o);const o2=document.createElement('option');o2.value=e.s;dl.append(o2)});
+$('q').addEventListener('change',()=>{const e=EV.el($('q').value);if(e){Object.values(cells).forEach(c=>c.classList.remove('hit'));cells[e.z].classList.add('hit');cells[e.z].scrollIntoView({block:'center',inline:'center'});open(e)}});
+let S,cur;const HL={'656':'Hα','486':'Hβ','434':'Hγ','410':'Hδ','397':'Hε','121':'Lyα','102':'Lyβ','1875':'Pα','1282':'Pβ'};
+function open(e){cur=e;$('dlg').classList.add('on');$('h').innerHTML=`${e.f} <small>${e.n} · ${e.s}</small>`;
+ const V=(l,v)=>`<div>${l}<b>${v==null?'—':v}</b></div>`,sh=EV.shells(e.e);
+ $('gg').innerHTML=V('عدد اتمی Z',e.z)+V('جرم اتمی (u)',e.m)+V('دستهٔ عنصر',EV.CATF[e.c])+V('گروه / دوره',(e.g||'—')+' / '+e.p)+V('بلوک',e.b)+V('الکترونگاتیوی (پاولینگ)',e.en)+V('انرژی یونش اول (eV)',e.ie)+V('نقطهٔ ذوب (K)',e.mp)+V('نقطهٔ جوش (K)',e.bp)+V('چگالی (g/cm³)',e.d)+V('آرایش الکترونی',e.e.split(' ').map(t=>t.slice(0,2)+'<sup>'+t.slice(2)+'</sup>').join(' '))+V('الکترون در لایه‌ها',sh.join(' , '));
+ $('gi').innerHTML='';const ln=EV.lines(e.s),sp=$('sp'),x=sp.getContext('2d');
+ if(ln){sp.style.display='block';x.drawImage(EV.specCanvas(ln,900,110,200,900),0,0);
+  $('tb').innerHTML='<table><tr><th>رنگ</th><th>λ (nm)</th><th>ناحیه</th><th>E (eV)</th><th>شدت نسبی</th><th>نام</th></tr>'+ln.slice().sort((a,b)=>a[0]-b[0]).map(([n,i])=>`<tr><td><span class="sw" style="background:${EV.hex(n)}"></span></td><td dir="ltr">${f(n,n>200?2:1)}</td><td>${EV.region(n)}</td><td dir="ltr">${f(EV.eV(n),3)}</td><td>${'█'.repeat(Math.round(i))}</td><td>${e.s==='H'?(HL[String(Math.round(n))]||''):''}</td></tr>`).join('')+'</table>'+(e.s==='H'?'<p class="warn">هیدروژن: طول‌موج‌ها از فرمول ریدبرگ محاسبه شده‌اند (۱/λ = R(1/n<sub>f</sub>² − 1/n<sub>i</sub>²)).</p>':'<p class="warn">شدت‌ها نسبی و تقریبی‌اند (۱۰ = قوی‌ترین). طول‌موج‌ها در هوا (برای λ>200 nm).</p>')}
+ else{sp.style.display='none';$('tb').innerHTML='<p class="warn">داده‌های طیف نشری خطی این عنصر هنوز در این نسخه وارد نشده است. مرجع کامل: پایگاه NIST Atomic Spectra Database.</p>'}
+ $('sl').href='spectrometer.html#'+e.s;$('lb').href='lab.html#atom-3d';
+ if(!S){S=EV.stage($('mini'),{cam:[0,3,14]});S.ctl.enablePan=false}
+ const w=S.reset(),a=EV.atom(e.z,'bohr');w.add(a.group);S.ticks.push(a.tick);S.view(a.R*2.8,.3)}
+$('cl').onclick=()=>$('dlg').classList.remove('on');$('dlg').addEventListener('click',ev=>{if(ev.target.id==='dlg')$('dlg').classList.remove('on')});document.addEventListener('keydown',ev=>{if(ev.key==='Escape')$('dlg').classList.remove('on')});
+</script></body></html>
