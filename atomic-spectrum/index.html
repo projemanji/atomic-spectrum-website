@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="دانشنامه طیف اتمی؛ آموزش و شبیه‌سازی طیف اتمی.">
+<title>SpectraLab | دانشنامه طیف اتمی</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060d;--ink:#f4f4ff;--muted:#b8bfd7;--cyan:#75eaff;--violet:#a98bff;--line:#a5a9ed35}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;overflow-x:hidden}
+.hero{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#03040a}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:1;visibility:visible}
+.hero-image{display:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,4,10,.48),rgba(3,4,10,.26) 52%,rgba(3,4,10,.62))}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 48% 44%,transparent 10%,rgba(3,4,10,.24) 100%),linear-gradient(180deg,rgba(3,4,10,.08),transparent 55%,#05060d)}
+.hero-content{position:relative;z-index:2;width:min(1160px,90%);min-height:100svh;margin:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:right;padding:70px 0 90px}
+.brand-name{font-size:clamp(2.8rem,7vw,5.4rem);font-weight:950;letter-spacing:-.04em;line-height:1.2;margin:0;text-shadow:0 0 35px #72eaff70;animation:rise-in .9s both}
+.brand-sub{font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:800;color:#e7faff;margin:12px 0 10px;animation:rise-in 1.1s both}
+.hero-description{max-width:590px;color:#e2e7f5;font-size:clamp(.95rem,1.35vw,1.08rem);line-height:2;margin:0 0 24px;text-shadow:0 2px 14px #0008;animation:rise-in 1.18s both}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;animation:rise-in 1.25s both}
+.quick-btn{min-width:125px;min-height:43px;padding:9px 23px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #a6eaff88;background:#ffffff12;color:#f5fcff;text-decoration:none;font-size:.9rem;font-weight:850;backdrop-filter:blur(14px);box-shadow:0 7px 24px #0005;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.quick-btn.primary{background:linear-gradient(110deg,#5d39d9,#256de3);border-color:#b4b5ff;box-shadow:0 7px 28px #563ce85c}
+.quick-btn:hover{transform:translateY(-3px);border-color:#fff;box-shadow:0 0 24px #8d8aff70,0 12px 28px #0006}
+.home-main{background:radial-gradient(ellipse at 50% 0%,#31245d40,transparent 40%),var(--bg)}
+.home-topic-index{margin-top:34px;padding:14px 0 16px}
+
+
+
+
+
+
+
+.home-wrap{width:min(1160px,90%);margin:auto;padding:65px 0 30px}
+.section-head{text-align:center;margin:0 auto 28px}
+.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:900;letter-spacing:.12em}
+.section-head h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:9px 0;color:#f6f4ff}
+.section-head p{max-width:780px;margin:0 auto;color:var(--muted);line-height:2}
+
+
+
+
+
+
+
+
+
+
+.massspec{display:flex;flex-direction:column;gap:14px;margin-top:62px;padding:0;border:0;background:transparent}
+.massspec img{width:100%;height:auto;max-height:580px;object-fit:contain;background:transparent}
+.massspec h2{font-size:1.25rem;color:#d9ddf4;margin:0}
+.intro{padding:58px 0 0}
+.site-footer{margin-top:60px;padding:25px 20px;text-align:center;color:#a9adc9;line-height:2;border-top:1px solid var(--line);font-size:.8rem}
+.site-footer strong{color:#f4f4ff}
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soft-glow{0%,100%{filter:drop-shadow(0 0 0 #8b72ff00)}50%{filter:drop-shadow(0 0 12px #8b72ff66)}}
+
+
+@media(max-width:600px){.hero-content{align-items:center;text-align:center}.hero-description{max-width:460px}.hero-content{width:88%;padding:55px 0 75px}.quick-btn{min-width:112px}.home-wrap{padding-top:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.spectroscopy-feature{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.8fr);align-items:center;gap:26px;margin-top:48px;padding:18px;border:1px solid #a5a9ed35;border-radius:18px;background:linear-gradient(125deg,#11152aee,#090b18ee);box-shadow:0 18px 55px #0005;overflow:hidden}
+.spectroscopy-image{overflow:hidden;border-radius:12px;background:#080a12}
+.spectroscopy-image img{display:block;width:100%;height:clamp(210px,32vw,370px);max-height:none;object-fit:cover;transition:transform .6s}
+.spectroscopy-feature:hover .spectroscopy-image img{transform:scale(1.025)}
+.spectroscopy-caption span{font-size:.68rem;letter-spacing:.16em;color:#8fc8ef;font-weight:800}
+.spectroscopy-caption h2{font-size:clamp(1.25rem,2.5vw,1.8rem);margin:8px 0;color:#e9edff}
+.spectroscopy-caption p{margin:0;color:#b9c2dc;font-size:.9rem;line-height:2.1}
+.home-topic-index h2{font-size:.92rem;margin:0 0 8px;color:#d9e2fa}
+.home-topic-index .topic-links{gap:2px 13px;line-height:1.8}
+.home-topic-index .topic-links a{font-size:.74rem;font-weight:500;color:#a9c7e8}
+.home-topic-index .topic-links a:before{margin-left:5px;color:#789bc4}
+@media(max-width:650px){.spectroscopy-feature{grid-template-columns:1fr;gap:13px;margin-top:32px;padding:12px}.spectroscopy-image img{height:auto;aspect-ratio:16/9}.home-topic-index{margin-top:24px}.home-topic-index .topic-links{gap:3px 10px}.home-topic-index .topic-links a{font-size:.72rem}}
+
+</style>
+</head>
+<body>
+<section class="hero" id="top" aria-label="صفحه آغازین دانشنامه طیف اتمی">
+ <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+  <source src="assets/homepage-background.mp4" type="video/mp4">
+ </video>
+ <div class="hero-content">
+  <h1 class="brand-name">دانشنامه طیف اتمی</h1>
+  <p class="brand-sub">از ساختار اتم تا رازهای نور</p>
+  <p class="hero-description">با دنیای اتم، ترازهای انرژی و رازهای نور آشنا شو؛ مفاهیم طیف اتمی را یاد بگیر و با شبیه‌سازی، رفتار الکترون‌ها و خطوط طیفی را تجربه کن.</p>
+  <div class="hero-actions">
+   <a class="quick-btn primary" href="lab.html">شبیه‌ساز</a>
+   <a class="quick-btn" href="theory.html">تئوری</a>
+  </div>
+ </div>
+</section>
+<main class="home-main" id="explore"><div class="home-wrap">
+ <section class="massspec spectroscopy-feature" aria-labelledby="massspec-title">
+  <div class="spectroscopy-image"><img src="assets/atomic-spectroscopy.webp" alt="آرایش آزمایشگاهی پرتوهای لیزر برای مطالعه پدیده‌های اتمی" loading="lazy"></div>
+  <div class="spectroscopy-caption"><span>ATOMIC SPECTROSCOPY</span><h2 id="massspec-title">طیف‌سنجی اتمی</h2><p>برهم‌کنش نور و ماده، از مسیر تحلیل تابش و خطوط طیفی، دریچه‌ای به شناخت ساختار اتم می‌گشاید.</p></div>
+ </section>
+ <section class="intro" id="intro"><div class="section-head"><span class="eyebrow">INTRODUCTION</span><h2>چرا طیف اتمی مهم است؟</h2><p>اتم‌ها نور را در طول موج‌های مشخصی گسیل یا جذب می‌کنند. این الگوها مانند اثر انگشت عمل می‌کنند و راهی برای شناخت ساختار اتم و ترکیب مواد فراهم می‌سازند.</p></div></section>
+ <section class="topic-index home-topic-index" aria-label="فهرست موضوعات دانشنامه">
+  <h2>فهرست موضوعات دانشنامه</h2>
+  <nav class="topic-links"><a href="introduction.html">آشنایی</a><a href="atom-3d.html">مدل سه‌بعدی</a><a href="orbitals.html">اوربیتال‌ها</a><a href="bohr-model.html">مدل اتمی بور</a><a href="emission-lines.html">قوانین خطوط نشری</a><a href="glossary.html">اصطلاحات</a><a href="photon.html">فوتون</a><a href="energy-relations.html">فرمول‌های تکمیلی</a><a href="mass-spectrometry.html">طیف‌سنج جرمی</a><a href="applications.html">کاربرد نشر خطی</a><a href="wavelength.html">لاندا (λ)</a><a href="planck.html">پلانک</a><a href="fact-check.html">فکت‌چک</a><a href="hydrogen-series.html">سری‌های طیفی هیدروژن</a></nav>
+ </section>
+</div></main>
+<footer class="site-footer"><div><strong>تهیه‌کننده:</strong> زهرا رضوانی · <strong>استاد راهنما:</strong> دکتر زینالی</div><div>تیم SpectraLab · مشارکت‌کنندگان GitHub · با سپاس از همراهان پروژه</div></footer>
+
+
+
+
+</body>
+</html>

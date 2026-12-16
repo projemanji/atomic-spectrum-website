@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="کاربردهای طیف‌سنجی اتمی در اخترفیزیک، پلاسما و آنالیز عنصری.">
+<title>از آزمایشگاه تا کیهان | SpectraLab</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.app-hero{position:relative;isolation:isolate;min-height:76vh;display:flex;align-items:center;overflow:hidden;background:#140913}
+.app-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url('assets/atomic-paths-wave.webp') center/cover no-repeat;opacity:.82}
+.app-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100713d9,#10071378 65%,#100713a8)}
+.app-hero .inner{width:min(1120px,90%);padding:80px 0}
+.app-hero h1{font-size:clamp(2.8rem,7vw,6rem);line-height:1.2;color:#fff;margin:22px 0;text-shadow:0 4px 35px #0009;animation:app-rise .9s both}
+.app-hero .lead{color:#f5eaf1;max-width:700px;animation:app-rise 1.15s both}
+.app-hero .kicker{color:#ffc5d5}
+.app-content{width:min(1120px,90%);margin:0 auto;padding:60px 0}
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.app-card{padding:25px 22px;border:1px solid #ff8ea833;border-radius:18px;background:linear-gradient(145deg,#241321,#120d19);box-shadow:0 18px 50px #0005;transition:transform .3s,border-color .3s,box-shadow .3s}
+.app-card:hover{transform:translateY(-7px);border-color:#ff8ea899;box-shadow:0 20px 55px #d83d7730}
+.app-card .num{color:#ff9ab7;font:800 .8rem Arial;letter-spacing:.1em}
+.app-card h2{font-size:1.5rem;color:#fff;margin:10px 0}
+.app-card p{color:#d0bac8;line-height:2;margin:0}
+.app-nav{width:min(1120px,90%);margin:0 auto;padding:22px 0}
+.app-nav a{color:#ffc1d4;text-decoration:none}
+@keyframes app-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.app-grid{grid-template-columns:1fr}.app-hero{min-height:66vh}.app-hero .inner{padding:55px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="app-nav"><a href="index.html">← بازگشت به دانشنامه طیف اتمی</a></header>
+<main>
+<section class="app-hero">
+ <div class="inner">
+  <div class="kicker">از آزمایشگاه تا کیهان</div>
+  <h1>نور، ابزار شناخت ماده</h1>
+  <p class="lead">طیف‌سنجی فقط یک آزمایش آموزشی نیست؛ روشی بنیادی برای شناخت ترکیب و شرایط فیزیکی ماده در مقیاس‌های بسیار متفاوت است.</p>
+ </div>
+</section>
+<section class="app-content">
+ <div class="app-grid">
+  <article class="app-card"><div class="num">01 / SPACE</div><h2>اخترفیزیک</h2><p>با مقایسه خطوط نور ستارگان و سحابی‌ها با طیف‌های مرجع، می‌توان عناصر موجود در آن‌ها را شناسایی کرد.</p></article>
+  <article class="app-card"><div class="num">02 / TECHNOLOGY</div><h2>پلاسما</h2><p>طیف گسیلی به بررسی گونه‌های اتمی و یونی و تحلیل شرایط پلاسما در آزمایشگاه کمک می‌کند.</p></article>
+  <article class="app-card"><div class="num">03 / CHEMISTRY</div><h2>آنالیز عنصری</h2><p>در روش‌های طیف‌سنجی گسیلی، نور نمونه برانگیخته‌شده برای شناسایی عناصر به کار می‌رود.</p></article>
+ </div>
+</section>
+</main>
+
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمایشگاه سه‌بعدی طیف اتمی | EVAN</title><link rel="stylesheet" href="styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.lab-layout{width:min(1200px,92%);margin:35px auto 70px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:22px}
+.lab-menu,.lab-work{border:1px solid #a6b5ff30;background:linear-gradient(145deg,#12162bee,#090c1aee);border-radius:18px;box-shadow:0 18px 55px #0005}
+.lab-menu{padding:18px;height:max-content}.lab-menu h2{font-size:1rem;margin:0 0 12px;color:#d7d4ff}
+.topic-choice{display:block;width:100%;text-align:right;padding:9px 11px;margin:3px 0;border:1px solid transparent;border-radius:9px;background:transparent;color:#bfc8e5;font:500 .82rem Vazirmatn,Tahoma;cursor:pointer}
+.topic-choice:hover,.topic-choice.active{background:#7167d326;border-color:#aaa1ff66;color:#fff}
+.lab-work{padding:22px;min-width:0}.lab-work h2{margin:0 0 5px;font-size:1.5rem;color:#f4f2ff}.lab-desc{color:#b9c3df;margin:0 0 18px;line-height:2}
+.model-stage{height:390px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:15px;border:1px solid #a4b9ff30;background:radial-gradient(ellipse at center,#22204a 0%,#10152c 44%,#070a16 100%);perspective:900px;touch-action:pan-y}
+.model-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse,#000 20%,transparent 78%)}
+.model{position:relative;width:250px;height:250px;transform-style:preserve-3d;transition:transform .15s;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.core{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:50%;transform:translate(-50%,-50%) translateZ(18px);background:radial-gradient(circle at 32% 28%,#fff5bd,#ff6a9d 35%,#8d46ff 70%,#28205e);box-shadow:0 0 24px #ff6abf,0 0 60px #7d6bff88}
+.ring{position:absolute;left:50%;top:50%;width:205px;height:85px;border:2px solid #8eeaffcc;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);box-shadow:0 0 13px #75dfff77}
+.ring.r2{transform:translate(-50%,-50%) rotateY(65deg) rotateX(18deg);border-color:#d2a6ff}
+.ring.r3{transform:translate(-50%,-50%) rotateY(-65deg) rotateX(18deg);border-color:#ff9ed3}
+.electron{position:absolute;width:15px;height:15px;border-radius:50%;background:#a9f5ff;box-shadow:0 0 18px #70eaff;left:50%;top:50%;transform:translate(75px,-30px) translateZ(25px)}
+.orbital{position:absolute;left:50%;top:50%;width:175px;height:78px;border-radius:50%;background:radial-gradient(ellipse,#b39bffb0,#8a78ff33 55%,transparent 72%);transform:translate(-50%,-50%) rotateY(55deg);filter:blur(1px)}
+.orbital.p{width:100px;height:180px;transform:translate(-50%,-50%) rotateY(70deg)}
+.wave{position:absolute;width:300px;height:100px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #83eaff;box-shadow:0 0 18px #83eaff88;clip-path:inset(0 0 48% 0)}
+.photon{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff,#9ff 35%,#6c5cff 70%);box-shadow:0 0 22px #9ff,0 0 65px #8a7dff;left:70%;top:42%}
+.device{position:absolute;inset:18% 8%;border:8px solid #8c9bb6;border-radius:20px;box-shadow:inset 0 0 30px #8aeaff22,0 0 18px #7eaaff44}
+.beam{position:absolute;left:8%;right:8%;top:49%;height:3px;background:linear-gradient(90deg,#f44,#ffe58c,#74f6a7,#7aeaff);box-shadow:0 0 18px #fff}
+.level{position:absolute;left:22%;right:22%;height:2px;background:#9cecff;box-shadow:0 0 10px #9cecff}.level.l1{top:67%}.level.l2{top:47%}.level.l3{top:27%}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:15px;margin-top:18px;padding:15px;border-radius:12px;background:#ffffff08}
+.controls label{display:flex;align-items:center;gap:8px;color:#c9d1e9;font-size:.82rem}
+.controls input{accent-color:#9c91ff;width:130px}.controls select{background:#0a1024;color:#fff;border:1px solid #717bb5;border-radius:8px;padding:7px;font:inherit}
+.readout{margin-top:15px;color:#9deaff;font-size:.9rem;min-height:28px}
+.model-note{color:#909bbd;font-size:.76rem;line-height:1.9;margin-top:10px}
+@media(max-width:850px){.lab-layout{grid-template-columns:1fr}.lab-menu{order:2}.lab-work{order:1}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 7px}.model-stage{height:320px}}
+@media(max-width:480px){.lab-work{padding:14px}.model-stage{height:280px}.model{scale:.82}.topic-list{grid-template-columns:1fr}.controls{gap:10px}.controls input{width:100px}}
+</style></head><body>
+<nav class="page-nav"><a href="index.html">← بازگشت به دانشنامه طیف اتمی</a>　|　<a href="theory.html">بخش تئوری</a></nav>
+<header class="page-hero"><div class="inner"><span class="eyebrow">EVAN · INTERACTIVE 3D LAB</span><h1>آزمایشگاه سه‌بعدی طیف اتمی</h1><p>هر موضوع را انتخاب کنید، مدل مفهومی آن را بچرخانید و پارامترهای آموزشی را تغییر دهید.</p></div></header>
+<main class="lab-layout"><aside class="lab-menu"><h2>موضوعات آزمایشگاه</h2><div class="topic-list" id="topic-list"></div></aside>
+<section class="lab-work"><h2 id="model-title">آشنایی</h2><p class="lab-desc" id="model-desc"></p>
+<div class="model-stage" id="model-stage"><div class="model" id="model"><div class="core"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="electron"></div></div></div>
+<div class="controls"><label>چرخش مدل <input id="rotation" type="range" min="-180" max="180" value="25"></label><label>پارامتر مدل <input id="parameter" type="range" min="1" max="7" value="3"></label><label>نمایش <select id="mode"><option value="normal">نمای معمولی</option><option value="wire">نمای خطوط</option><option value="glow">درخشش بیشتر</option></select></label></div>
+<div class="readout" id="readout" aria-live="polite"></div><p class="model-note">مدل‌ها نمایش‌های سه‌بعدی مفهومی و آموزشی هستند؛ ابعاد، شکل اوربیتال‌ها و مسیرها شماتیک‌اند و مقیاس واقعی اتم را بازنمایی نمی‌کنند.</p>
+</section></main>
+<script>
+const topics=[["introduction", "آشنایی", "نمای سه‌بعدی اتم؛ هسته در مرکز و الکترون‌ها در ناحیه پیرامونی."], ["atom-3d", "مدل سه‌بعدی", "ساختار فضایی اتم را با چرخش و تغییر زاویه مشاهده کنید."], ["orbitals", "اوربیتال‌ها", "نمایش حجمی ساده‌شده اوربیتال‌های s و p و شکل احتمالی حضور الکترون."], ["bohr-model", "مدل اتمی بور", "ترازهای انرژی گسسته و گذار الکترون میان آن‌ها."], ["emission-lines", "قوانین خطوط نشری", "گسیل فوتون در گذارهای رو به پایین و تشکیل خطوط طیفی."], ["glossary", "اصطلاحات", "نمای تعاملی اجزای پایه و کمیت‌های اتمی."], ["photon", "فوتون", "بسته کوانتومی نور با طول موج و انرژی قابل تنظیم."], ["energy-relations", "فرمول‌های تکمیلی", "ارتباط انرژی، فرکانس و طول موج در تابش الکترومغناطیسی."], ["mass-spectrometry", "طیف‌سنج جرمی", "مسیر یون‌ها در میدان و جداسازی برحسب نسبت جرم به بار."], ["applications", "کاربرد نشر خطی", "اثر انگشت طیفی عناصر و شناسایی آن‌ها."], ["wavelength", "لاندا (λ)", "موج نور و فاصله دو قله متوالی؛ طول موج قابل تنظیم."], ["planck", "پلانک", "کوانتیده بودن انرژی و وابستگی آن به فرکانس."], ["fact-check", "فکت‌چک", "مقایسه مدل ساده‌شده با شواهد و حدود اعتبار علمی."], ["hydrogen-series", "سری‌های طیفی هیدروژن", "گذارهای هیدروژن و دسته‌بندی سری‌های لایمن، بالمر و پاشن."]];
+const list=document.getElementById('topic-list'),model=document.getElementById('model'),stage=document.getElementById('model-stage'),title=document.getElementById('model-title'),desc=document.getElementById('model-desc'),readout=document.getElementById('readout'),rotation=document.getElementById('rotation'),parameter=document.getElementById('parameter'),mode=document.getElementById('mode');
+let current=0,drag=false,startX=0,angle=25;
+const scenes=[
+'<div class="core"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="electron"></div>',
+'<div class="core"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="electron"></div>',
+'<div class="core"></div><div class="orbital"></div><div class="orbital p"></div>',
+'<div class="core"></div><div class="level l1"></div><div class="level l2"></div><div class="level l3"></div><div class="electron"></div>',
+'<div class="core"></div><div class="ring"></div><div class="photon"></div><div class="beam"></div>',
+'<div class="device"></div><div class="core"></div><div class="ring r2"></div><div class="photon"></div>',
+'<div class="photon"></div><div class="wave"></div><div class="ring r2"></div>',
+'<div class="level l1"></div><div class="level l2"></div><div class="level l3"></div><div class="photon"></div>',
+'<div class="device"></div><div class="beam"></div><div class="photon"></div>',
+'<div class="core"></div><div class="beam"></div><div class="ring"></div>',
+'<div class="wave"></div><div class="wave" style="transform:translate(-50%,-50%) rotateY(60deg) scale(.72)"></div>',
+'<div class="core"></div><div class="photon"></div><div class="ring r2"></div>',
+'<div class="device"></div><div class="beam"></div><div class="level l2"></div>',
+'<div class="core"></div><div class="level l1"></div><div class="level l2"></div><div class="level l3"></div><div class="photon"></div>'
+];
+function render(i){current=i;const t=topics[i];title.textContent=t[1];desc.textContent=t[2];model.innerHTML=scenes[i];document.querySelectorAll('.topic-choice').forEach((b,j)=>b.classList.toggle('active',j===i));rotation.value=angle=25;parameter.value=3;update();history.replaceState(null,'','#'+t[0]);}
+topics.forEach((t,i)=>{const b=document.createElement('button');b.className='topic-choice';b.textContent=t[1];b.addEventListener('click',()=>render(i));list.appendChild(b);});
+function update(){const a=Number(rotation.value),p=Number(parameter.value);model.style.transform=`rotateX(${a*.48}deg) rotateY(${a}deg) scale(${.88+p*.04})`;if(mode.value==='glow')model.style.filter='drop-shadow(0 0 18px #a99bff)';else if(mode.value==='wire')model.style.filter='saturate(.5) contrast(1.4)';else model.style.filter='none';readout.textContent=`زاویه چرخش: ${a}°  |  پارامتر نمایشی: ${p}  |  موضوع: ${topics[current][1]}`;}
+rotation.addEventListener('input',update);parameter.addEventListener('input',update);mode.addEventListener('change',update);
+stage.addEventListener('pointerdown',e=>{drag=true;startX=e.clientX;stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointermove',e=>{if(!drag)return;rotation.value=Math.max(-180,Math.min(180,Number(rotation.value)+(e.clientX-startX)*.7));startX=e.clientX;update()});stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('pointercancel',()=>drag=false);
+const hash=location.hash.slice(1),idx=topics.findIndex(t=>t[0]===hash);render(idx>=0?idx:0);
+</script></body></html>
