@@ -8,17 +8,14 @@
 <nav class="library">
 <a class="library-link" href="atomic-spectrum/index.html"><span class="symbol">◉</span><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
 <a class="library-link" href="physics/index.html"><span class="symbol">⌁</span><strong>دانشنامه فیزیک</strong><small>به‌زودی · در حال توسعه</small></a>
-</nav><div class="portal-foot">EVAN SCIENCE LIBRARY</div></div></main>
+</nav><div class="portal-foot">EVAN SCIENCE LIBRARY</div>
+<div class="portal-music"><span>موسیقی منتخب EVAN · پخش اختیاری</span><audio controls preload="none"><source src="atomic-spectrum/assets/evan-theme.mp3" type="audio/mpeg"></audio></div></div></main>
 <section id="application" class="app-shell" hidden><header class="app-top"><a href="#" id="back-home">← صفحه آغازین</a><a class="brand" href="#">EVAN</a></header><iframe class="app-frame" id="app-frame" title="دانشنامه انتخاب‌شده"></iframe></section>
-<audio id="evan-audio" src="atomic-spectrum/assets/site-background-music.mp3" loop preload="auto"></audio><button class="music-control" id="music-toggle">▶ پخش موسیقی</button>
+
 <script>
-(()=>{const portal=document.getElementById('portal'),app=document.getElementById('application'),frame=document.getElementById('app-frame'),audio=document.getElementById('evan-audio'),btn=document.getElementById('music-toggle');
+(()=>{const portal=document.getElementById('portal'),app=document.getElementById('application'),frame=document.getElementById('app-frame');
 document.querySelectorAll('.library-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();frame.src=a.href;portal.hidden=true;app.hidden=false;history.pushState({app:true},'','#library');}));
 document.getElementById('back-home').addEventListener('click',e=>{e.preventDefault();app.hidden=true;portal.hidden=false;history.pushState({},'','#home');});
 window.addEventListener('popstate',()=>{if(location.hash==='#home'||!location.hash){app.hidden=true;portal.hidden=false;}});
-const sync=()=>btn.textContent=audio.paused?'▶ پخش موسیقی':'Ⅱ توقف موسیقی';
-btn.addEventListener('click',()=>{if(audio.paused)audio.play().then(sync).catch(sync);else{audio.pause();sync();}});
-audio.addEventListener('play',sync);audio.addEventListener('pause',sync);
-try{if(sessionStorage.getItem('evan-music')==='on')audio.play().catch(()=>{});}catch(e){}
 })();
 </script></body></html>

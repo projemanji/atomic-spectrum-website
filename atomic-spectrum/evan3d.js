@@ -1,6 +1,10 @@
 /* EVAN 3D + physics helpers (three.js r147 classic build). */
 (function(){
 const T=THREE,EL=window.EVAN_ELEMENTS,LN=window.EVAN_LINES,EV=window.EV={EL,LN,T};
+/* Representative isotope mass numbers from NIST Atomic Weights and Isotopic Compositions.
+   For elements with natural isotope abundances, the most abundant isotope is used;
+   for radioactive elements without a natural abundance, the NIST listed reference isotope is used. */
+EV.MASSNUM={1:1,2:4,3:7,4:9,5:11,6:12,7:14,8:16,9:19,10:20,11:23,12:24,13:27,14:28,15:31,16:32,17:35,18:40,19:39,20:40,21:45,22:48,23:51,24:52,25:55,26:56,27:59,28:58,29:63,30:64,31:69,32:74,33:75,34:80,35:79,36:84,37:85,38:88,39:89,40:90,41:93,42:98,43:98,44:102,45:103,46:106,47:107,48:114,49:115,50:120,51:121,52:130,53:127,54:132,55:133,56:138,57:139,58:140,59:141,60:142,61:145,62:152,63:153,64:158,65:159,66:164,67:165,68:166,69:169,70:174,71:175,72:180,73:181,74:184,75:187,76:192,77:193,78:195,79:197,80:202,81:205,82:208,83:209,84:209,85:210,86:222,87:223,88:226,89:227,90:232,91:231,92:238,93:237,94:244,95:243,96:247,97:247,98:251,99:252,100:257,101:258,102:259,103:262,104:267,105:268,106:271,107:272,108:270,109:276,110:281,111:280,112:285,113:284,114:289,115:288,116:293,117:292,118:294};
 const nrm=s=>String(s).trim().toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\s]/g,'');
 EV.el=k=>typeof k==='number'?EL[k-1]:EL.find(e=>[e.s,e.n,e.f].some(x=>nrm(x)===nrm(k)));
 EV.CATC={alkali:'#ff7a7a',alkaline:'#ffb066',transition:'#7fb2ff',post:'#6fd6c2',metalloid:'#b6d96a',nonmetal:'#8cf08c',halogen:'#f3e26b',noble:'#c79bff',lanthanide:'#ff8ad8',actinide:'#e86fa8'};
@@ -18,7 +22,7 @@ EV.region=nm=>nm<10?'پرتو ایکس':nm<380?'فرابنفش (UV)':nm<750?'م�
 /* spectrum strip */
 EV.specCanvas=(lines,w=900,h=110,lo=200,hi=900)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),X=n=>(n-lo)/(hi-lo)*w;
  x.fillStyle='#05060c';x.fillRect(0,0,w,h);for(let n=380;n<750;n+=2){x.fillStyle=EV.hex(n)+'30';x.fillRect(X(n),0,X(n+2)-X(n)+1,h-22)}
- (lines||[]).forEach(([n,i])=>{const px=X(n),a=.35+.65*i/10;x.globalAlpha=a;x.strokeStyle=EV.hex(n);x.lineWidth=2.4;x.shadowColor=EV.hex(n);x.shadowBlur=10;x.beginPath();x.moveTo(px,0);x.lineTo(px,h-22);x.stroke()});
+ (lines||[]).forEach(([n,i])=>{if(n<lo||n>hi)return;const px=Math.max(1,Math.min(w-2,X(n))),a=.35+.65*i/10,visible=n>=380&&n<=750,col=visible?EV.hex(n):'#9aa4b2';x.globalAlpha=a;x.strokeStyle=col;x.lineWidth=visible?2.4:1.8;x.shadowColor=col;x.shadowBlur=visible?10:0;x.setLineDash(visible?[]:[3,3]);x.beginPath();x.moveTo(px,0);x.lineTo(px,h-22);x.stroke();x.setLineDash([])});
  x.globalAlpha=1;x.shadowBlur=0;x.fillStyle='#9fb0d8';x.font='11px sans-serif';x.textAlign='center';for(let n=lo;n<=hi;n+=100){x.fillText(n,X(n),h-6);x.fillRect(X(n),h-22,1,5)}return c};
 /* shells from config */
 EV.occ=cfg=>cfg.split(' ').map(t=>({n:+t[0],l:'spdf'.indexOf(t[1]),k:+t.slice(2)}));
@@ -34,7 +38,7 @@ EV.R=(n,l,Z,r)=>{const p=2*Z*r/n;return Math.pow(p,l)*Math.exp(-p/2)*lag(n-l-1,2
 EV.radial=(n,l,Z,N)=>{const M=2400,rm=(5*n*n+7*n)/Z,cd=new Float64Array(M+1),sg=new Int8Array(M+1);let a=0;
  for(let i=1;i<=M;i++){const r=i/M*rm,v=EV.R(n,l,Z,r);a+=v*v*r*r;cd[i]=a;sg[i]=v<0?-1:1}
  const o=[];for(let j=0;j<N;j++){const u=Math.random()*a;let lo=0,hi=M;while(hi-lo>1){const m=(lo+hi)>>1;cd[m]<u?lo=m:hi=m}o.push([hi/M*rm,sg[hi]])}return o};
-const ANG={s:[(x,y,z)=>1,1],px:[(x)=>x,1],py:[(x,y)=>y,1],pz:[(x,y,z)=>z,1],dz2:[(x,y,z)=>3*z*z-1,2],dxz:[(x,y,z)=>x*z,.5],dyz:[(x,y,z)=>y*z,.5],dxy:[(x,y,z)=>x*y,.5],dx2y2:[(x,y,z)=>x*x-y*y,1]};
+const ANG={s:[(x,y,z)=>1,1],px:[(x)=>x,1],py:[(x,y)=>y,1],pz:[(x,y,z)=>z,1],dz2:[(x,y,z)=>3*z*z-1,2],dxz:[(x,y,z)=>x*z,.5],dyz:[(x,y,z)=>y*z,.5],dxy:[(x,y,z)=>x*y,.5],dx2y2:[(x,y,z)=>x*x-y*y,1],fxyz:[(x,y,z)=>x*y*z,.2],fz3:[(x,y,z)=>z*(5*z*z-3),2],fxz2:[(x,y,z)=>x*(5*z*z-1),2],fyz2:[(x,y,z)=>y*(5*z*z-1),2],fzx2y2:[(x,y,z)=>z*(x*x-y*y),.5],fxx2y2:[(x,y,z)=>x*(x*x-3*y*y),1],fyy2x2:[(x,y,z)=>y*(3*x*x-y*y),1]};
 EV.ORB={'1s':[1,0,'s'],'2s':[2,0,'s'],'2px':[2,1,'px'],'2py':[2,1,'py'],'2pz':[2,1,'pz'],'3s':[3,0,'s'],'3pz':[3,1,'pz'],'3dz2':[3,2,'dz2'],'3dxz':[3,2,'dxz'],'3dyz':[3,2,'dyz'],'3dxy':[3,2,'dxy'],'3dx2y2':[3,2,'dx2y2']};
 EV.dir=nm=>{const[f,m]=ANG[nm];for(;;){let x=Math.random()*2-1,y=Math.random()*2-1,z=Math.random()*2-1;const q=x*x+y*y+z*z;if(q>1||q<1e-4)continue;const d=Math.sqrt(q);x/=d;y/=d;z/=d;const v=f(x,y,z)/m;if(Math.random()<v*v)return[x,y,z,f(x,y,z)>=0?1:-1]}};
 EV.dot=(()=>{let t;return()=>{if(t)return t;const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.35,'#fffc');g.addColorStop(1,'#fff0');x.fillStyle=g;x.fillRect(0,0,64,64);return t=new T.CanvasTexture(c)}})();
@@ -57,10 +61,10 @@ EV.stage=(box,o={})=>{const r=new T.WebGLRenderer({antialias:true});r.setPixelRa
  const rs=()=>{const w=box.clientWidth||300,h=box.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();
  const ck=new T.Clock();r.setAnimationLoop(()=>{const dt=Math.min(ck.getDelta(),.05),t=ck.elapsedTime;S.ticks.forEach(f=>f(t,dt));ctl.update();r.render(sc,cam)});S.reset();return S};
 /* atoms: five historical models */
-EV.atom=(Z,model)=>{const e=EL[Z-1],A=Math.max(Z,Math.round(e.m)),g=new T.Group(),sh=EV.shells(e.e),col=new T.Color(EV.CATC[e.c]),an=[];
+EV.atom=(Z,model)=>{const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.round(e.m)),g=new T.Group(),sh=EV.shells(e.e),col=new T.Color(EV.CATC[e.c]),an=[];
  const Rn=.3+.17*Math.cbrt(A),em=new T.MeshStandardMaterial({color:0x7defff,emissive:0x2ab8d8,emissiveIntensity:.9,roughness:.3}),eg=new T.SphereGeometry(.14,16,12);
  const nuc=k=>{const R=Math.max(0,Rn*k-.17*k),m=new T.InstancedMesh(new T.SphereGeometry(.17*k,12,10),new T.MeshStandardMaterial({roughness:.4}),A),o=new T.Object3D(),c=new T.Color();
-  for(let i=0;i<A;i++){let v;do{v=new T.Vector3(Math.random()*2-1,Math.random()*2-1,Math.random()*2-1)}while(v.lengthSq()>1);o.position.copy(v).multiplyScalar(A>1?R:0);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(i<Z?0xff4d6d:0x9aa8c8))}m.instanceColor.needsUpdate=true;g.add(m);return m};
+  for(let i=0;i<A;i++){const u=(i+.5)/A,cz=1-2*u,phi=i*Math.PI*(3-Math.sqrt(5)),rr=(A>1?R*Math.cbrt(u):0),xy=Math.sqrt(Math.max(0,1-cz*cz));o.position.set(rr*xy*Math.cos(phi),rr*cz,rr*xy*Math.sin(phi));o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(i<Z?0xff4d6d:0x9aa8c8))}m.instanceColor.needsUpdate=true;g.add(m);return m};
  const orbiter=(r,tilt,az,ph,w)=>{const m=new T.Mesh(eg,em),pv=new T.Group();pv.rotation.set(tilt,az,0);pv.add(m);g.add(pv);an.push(t=>{const a=ph+t*w;m.position.set(r*Math.cos(a),0,r*Math.sin(a))});return m};
  const ring=(r,tilt,az,c,op=.35)=>{const m=new T.Mesh(new T.TorusGeometry(r,.015,8,120),new T.MeshBasicMaterial({color:c,transparent:true,opacity:op}));m.rotation.set(Math.PI/2+tilt,az,0);g.add(m)};
  if(model==='dalton'){const R=1.2+.45*Math.cbrt(Z);g.add(new T.Mesh(new T.SphereGeometry(R,64,48),new T.MeshStandardMaterial({color:col,roughness:.35,metalness:.15})));g.userData.R=R}
@@ -68,12 +72,38 @@ EV.atom=(Z,model)=>{const e=EL[Z-1],A=Math.max(Z,Math.round(e.m)),g=new T.Group(
   const P=[];for(let i=0;i<Z;i++){let v;do{v=new T.Vector3(Math.random()*2-1,Math.random()*2-1,Math.random()*2-1)}while(v.lengthSq()>1);P.push(v.multiplyScalar(R*.82))}
   for(let k=0;k<30;k++)for(let i=0;i<Z;i++)for(let j=i+1;j<Z;j++){const d=P[i].clone().sub(P[j]),L=d.length()+.01,f=.08/(L*L);d.multiplyScalar(f/L);P[i].add(d);P[j].sub(d);[P[i],P[j]].forEach(v=>{if(v.length()>R*.82)v.setLength(R*.82)})}
   P.forEach((p,i)=>{const m=new T.Mesh(eg,em);m.position.copy(p);g.add(m);an.push(t=>m.position.set(p.x+Math.sin(t*2+i)*.06,p.y+Math.cos(t*2.3+i)*.06,p.z+Math.sin(t*1.7+i*2)*.06))});g.userData.R=R}
- else if(model==='rutherford'){nuc(.8);const R=3+Math.cbrt(Z)*1.6;for(let i=0;i<Z;i++){const r=1.5+Math.random()*R;orbiter(r,Math.random()*Math.PI,Math.random()*Math.PI*2,Math.random()*6.28,(.9+Math.random()*.6)/Math.sqrt(r)*2.2*(Math.random()<.5?1:-1));if(i<24)ring(r,0,0,0x6fdfff,.12)}g.userData.R=R+1.5}
- else if(model==='bohr'){nuc(1);let r=Rn+1.1;sh.forEach((k,i)=>{r+=i?1.15:0;const tl=(i%2?1:-1)*i*.28,az=i*.7;ring(r,tl,az,0x8eeaff,.5);for(let j=0;j<k;j++)orbiter(r,tl,az,j/k*6.283,1.6/Math.pow(i+1,1.5));const lb=EV.label('n='+(i+1)+'  ·  '+k+'e⁻',{h:.5,fs:36,color:'#9deaff'});lb.position.set(r*.72,.25+i*.02,r*.72);g.add(lb)});g.userData.R=r}
+ else if(model==='rutherford'){
+  /* Rutherford's historical picture has no quantized shells. For a clear
+     classroom illustration only, electrons are placed ON visible classical
+     tracks in several tilted planes. The tracks are not stable quantum orbits. */
+  nuc(.8);
+  const tracks=6, trackR=Array.from({length:tracks},(_,i)=>2.45+i*.34);
+  const tilts=[0,.58,1.12,.34,-.72,1.42], az=[0,.85,1.7,2.55,3.35,4.2];
+  const counts=Array(tracks).fill(0);
+  for(let i=0;i<Z;i++)counts[i%tracks]++;
+  for(let k=0;k<tracks;k++){
+    const r=trackR[k],plane=new T.Group();
+    plane.rotation.set(tilts[k],az[k],0);g.add(plane);
+    const path=new T.Mesh(new T.TorusGeometry(r,.018,8,160),
+      new T.MeshBasicMaterial({color:0x6fdfff,transparent:true,opacity:.38}));
+    path.rotation.x=Math.PI/2;plane.add(path);
+    for(let j=0;j<counts[k];j++){
+      const m=new T.Mesh(eg,em),phase=(j/Math.max(1,counts[k]))*Math.PI*2;
+      plane.add(m);
+      an.push(t=>{const a=phase+t*(.75+.08*k);m.position.set(r*Math.cos(a),0,r*Math.sin(a))});
+    }
+  }
+  const lb=EV.label('مدارهای کلاسیکیِ شماتیک؛ نه ترازهای کوانتیده',{h:.52,fs:30,color:'#9deaff'});
+  lb.position.set(0,trackR[tracks-1]+1.0,0);g.add(lb);
+  const countLabel=EV.label('الکترون‌ها: '+Z,{h:.55,fs:34,color:'#ffffff'});
+  countLabel.position.set(0,-trackR[tracks-1]-.7,0);g.add(countLabel);
+  g.userData.R=trackR[tracks-1]+2.0
+ }
+ else if(model==='bohr'){nuc(1);let r=0;sh.forEach((k,i)=>{const n=i+1;r=1.1*(Z===1?n*n:n);const tl=0,az=0;ring(r,tl,az,0x8eeaff,.5);for(let j=0;j<k;j++)orbiter(r,tl,az,j/Math.max(1,k)*6.283,1.6/Math.pow(n,1.5));const label=Z===1?'n='+n+'  ·  '+k+'e⁻':'پوسته '+n+'  ·  '+k+'e⁻';const lb=EV.label(label,{h:.5,fs:36,color:'#9deaff'});lb.position.set(r*.72,.25+i*.02,r*.72);g.add(lb)});g.userData.R=r}
  else{nuc(.55);const oc=EV._occ=EV.occ(e.e);EV._Z=Z;const per=Math.max(50,Math.min(2400,Math.round(12000/Z))),pts=[];let out=1;
   const info=oc.map(o=>{const z=EV.slater(oc,o);out=Math.max(out,(3*o.n*o.n-o.l*(o.l+1))/(2*z));return[o,z]});const sc=3.4/out;
-  info.forEach(([o,z])=>EV.radial(o.n,o.l,z,o.k*per).forEach(([r,s])=>{const d=EV.dir('s');pts.push([d[0]*r,d[1]*r,d[2]*r,1,o.n])}));
-  const P=EV.cloud(pts,.1,sc,'#6aa8ff');const cs=P.geometry.attributes.color,cA=new T.Color('#4da3ff'),cB=new T.Color('#c58bff');pts.forEach((p,i)=>{const c=cA.clone().lerp(cB,Math.min(1,(p[4]-1)/6));cs.setXYZ(i,c.r,c.g,c.b)});g.add(P);g.userData.R=4.4}
+  info.forEach(([o,z])=>{const angular=o.l===0?['s']:o.l===1?['px','py','pz']:o.l===2?['dxy','dxz','dyz','dz2','dx2y2']:o.l===3?['fxyz','fz3','fxz2','fyz2','fzx2y2','fxx2y2','fyy2x2']:['s'];EV.radial(o.n,o.l,z,o.k*per).forEach(([r,radialSign],j)=>{const d=EV.dir(angular[j%angular.length]);pts.push([d[0]*r,d[1]*r,d[2]*r,d[3]*radialSign,o.n])})});
+  const P=EV.cloud(pts,.1,sc,'#4da3ff','#ff9a55');g.add(P);g.userData.R=4.4}
  if(model!=='dalton'&&model!=='thomson'&&model!=='quantum'){}
  return{group:g,tick:t=>an.forEach(f=>f(t)),R:g.userData.R||5,A,N:A-Z}};
 })();

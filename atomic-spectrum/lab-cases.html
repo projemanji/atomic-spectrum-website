@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="کارگاه تطبیق الگوهای خطوط طیفی سه عنصر مرجع با یک نمونه ناشناس.">
+<title>کارگاه تطبیق خطوط طیفی | EVAN</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="features.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.match-wrap{width:min(1200px,94%);margin:24px auto 60px}
+.match-intro{color:#c3cbe2;line-height:2;margin:0 0 18px}
+.match-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.match-card,.unknown-card{border:1px solid #a6b5ff30;background:linear-gradient(145deg,#12162bee,#090c1aee);border-radius:15px;padding:14px;min-width:0}
+.match-card h2,.unknown-card h2{margin:0 0 6px;font-size:1.05rem;color:#e8eaff}
+.match-card p,.unknown-card p{margin:0 0 8px;color:#aeb9d7;font-size:.82rem;line-height:1.8}
+.match-card canvas,.unknown-card canvas{width:100%;height:auto;display:block;background:#050812;border:1px solid #ffffff20;border-radius:9px}
+.lines{font-size:.78rem;color:#d4def5;line-height:2;margin-top:8px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.unknown-card{margin-top:16px;border-color:#9c8cff66;background:linear-gradient(145deg,#1b1a39,#0b1021)}
+.unknown-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}
+.choice-row{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.choice-row button{border:1px solid #8e9dcf55;background:#ffffff0b;color:#edf1ff;border-radius:10px;padding:10px 18px;font:700 .88rem Vazirmatn;cursor:pointer}
+.choice-row button:hover,.choice-row button:focus-visible{border-color:#b4a7ff;background:#7167d333;outline:none}
+.feedback{min-height:54px;color:#cbd8f5;line-height:1.9;font-size:.88rem;margin-top:8px}
+.method{color:#a7b3d2;font-size:.78rem;line-height:1.9;margin-top:12px}
+@media(max-width:850px){.match-grid{grid-template-columns:1fr}.unknown-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="page-nav"><a href="index.html">← دانشنامه طیف اتمی</a>　|　<a href="lab.html">آزمایشگاه سه‌بعدی</a>　|　<a href="bohr-model.html">مدل بور</a>　|　<a href="periodic-table.html">جدول تناوبی</a>　|　<a href="spectrometer.html">طیف‌سنج</a>　|　<a href="theory.html">تئوری</a></nav>
+<header class="page-hero"><div class="inner"><span class="eyebrow">SPECTRAL FINGERPRINT WORKSHOP</span><h1>کارگاه شناسایی عنصر از روی طیف</h1><p>سه طیف مرجع را بررسی کن؛ سپس الگوی نمونه ناشناس را با آن‌ها مقایسه کن.</p></div></header>
+<main class="match-wrap">
+<p class="match-intro">در کارت‌های زیر، خطوط شاخص سه عنصر مرجع را می‌بینی. بعد طیف نمونه X-04 را بررسی کن و انتخاب کن که الگوی آن به کدام عنصر نزدیک‌تر است. محور افقی طول موج بر حسب نانومتر است.</p>
+<section class="match-grid" aria-label="سه عنصر مرجع">
+<article class="match-card"><h2>مرجع A · هیدروژن (H I)</h2><p>خطوط مرئی سری بالمر</p><canvas id="refH" width="900" height="150"></canvas><div class="lines">410.17 · 434.05 · 486.13 · 656.28 nm</div></article>
+<article class="match-card"><h2>مرجع B · سدیم (Na I)</h2><p>خطوط شاخص سدیم خنثی، از جمله دوبلت D</p><canvas id="refNa" width="900" height="150"></canvas><div class="lines">568.82 · 589.00 · 589.59 · 615.42 · 616.07 nm</div></article>
+<article class="match-card"><h2>مرجع C · جیوه (Hg I)</h2><p>خطوط شاخص جیوه خنثی</p><canvas id="refHg" width="900" height="150"></canvas><div class="lines">404.66 · 435.83 · 546.07 · 576.96 · 579.07 nm</div></article>
+</section>
+<section class="unknown-card">
+<div class="unknown-layout">
+<div><span class="eyebrow">UNKNOWN SAMPLE · X-04</span><h2>طیف نمونه ناشناس</h2><p>این خطوط از یک اندازه‌گیری شبیه‌سازی‌شده به دست آمده‌اند. ممکن است دستگاه یک جابه‌جایی کالیبراسیون کوچک و مشترک داشته باشد؛ بنابراین فقط به یک عدد منفرد تکیه نکن و فاصله نسبی خطوط را هم مقایسه کن.</p><canvas id="unknown" width="900" height="190"></canvas><div class="lines">568.94 · 589.12 · 589.71 · 615.54 · 616.19 nm</div></div>
+<div><h2>این نمونه به کدام مرجع شبیه‌تر است؟</h2><div class="choice-row"><button data-choice="H">هیدروژن</button><button data-choice="Na">سدیم</button><button data-choice="Hg">جیوه</button></div><div id="feedback" class="feedback" aria-live="polite">یکی از سه گزینه را انتخاب کن تا نتیجه تطبیق نمایش داده شود.</div></div>
+</div>
+<p class="method">روش بررسی: جابه‌جایی مشترک طول موج را در نظر بگیر و فاصله بین خطوط را مقایسه کن. این نمونه آموزشی است؛ در تحلیل واقعی باید کالیبراسیون، عدم قطعیت، پهنای خط، شدت نسبی، گونه و مرحله یونش مشخص شوند. خطوط مرجع، طول موج‌های شاخص تقریبی‌اند و جایگزین فهرست کامل خطوط نیستند. مرجع داده: <a href="https://physics.nist.gov/asd" target="_blank" rel="noopener noreferrer">NIST Atomic Spectra Database</a>.</p>
+</section>
+</main>
+<script src="detective-lab.js"></script>
+</body></html>
