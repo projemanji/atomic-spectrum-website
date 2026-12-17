@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070914"><title>EVAN | دانشنامه‌های علمی</title><link rel="stylesheet" href="portal.css"></head>
+<body>
+<main id="portal" class="portal">
+<video class="portal-video" autoplay muted loop playsinline><source src="341ea41f409e49a6bf6fa01283cf8936.mp4" type="video/mp4"></video>
+<div class="portal-inner"><h1 class="wordmark">EVAN</h1><div class="tagline">KNOWLEDGE · EXPLORATION · DISCOVERY</div>
+<p class="lead">دروازه‌ای برای کاوش در جهان علم؛ مجموعه‌ای از دانشنامه‌های تعاملی که به‌مرور گسترش پیدا می‌کنند.</p>
+<nav class="library">
+<a class="library-link" href="atomic-spectrum/index.html"><span class="symbol">◉</span><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
+<a class="library-link" href="physics/index.html"><span class="symbol">⌁</span><strong>دانشنامه فیزیک</strong><small>به‌زودی · در حال توسعه</small></a>
+</nav><div class="portal-foot">EVAN SCIENCE LIBRARY</div></div></main>
+<section id="application" class="app-shell" hidden><header class="app-top"><a href="#" id="back-home">← صفحه آغازین</a><a class="brand" href="#">EVAN</a></header><iframe class="app-frame" id="app-frame" title="دانشنامه انتخاب‌شده"></iframe></section>
+<aside class="account-panel" aria-label="حساب کاربری"><div id="account-status" role="status" aria-live="polite">در حال اتصال به ورود گوگل…</div><div class="account-actions"><button id="google-sign-in" type="button" disabled>ورود / ثبت‌نام با گوگل</button><button id="google-sign-out" type="button" hidden>خروج</button></div></aside>
+<aside class="site-audio" aria-label="موسیقی سایت"><strong>موسیقی منتخب EVAN</strong><span id="music-status" role="status" aria-live="polite">در حال تلاش برای پخش خودکار</span><audio id="site-music" controls autoplay loop preload="metadata"><source src="atomic-spectrum/assets/evan-theme.mp3" type="audio/mpeg">مرورگر شما از پخش صوت پشتیبانی نمی‌کند.</audio></aside>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="auth.js"></script>
+<script>
+(()=>{const portal=document.getElementById('portal'),app=document.getElementById('application'),frame=document.getElementById('app-frame');
+document.querySelectorAll('.library-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();frame.src=a.href;portal.hidden=true;app.hidden=false;history.pushState({app:true},'','#library');}));
+document.getElementById('back-home').addEventListener('click',e=>{e.preventDefault();app.hidden=true;portal.hidden=false;history.pushState({},'','#home');});
+window.addEventListener('popstate',()=>{if(location.hash==='#home'||!location.hash){app.hidden=true;portal.hidden=false;}});
+const music=document.getElementById('site-music'),status=document.getElementById('music-status');
+let gestureUsed=false;
+music.addEventListener('playing',()=>{status.textContent='موسیقی در حال پخش است؛ هنگام جابه‌جایی در دانشنامه ادامه می‌یابد.'});
+music.addEventListener('error',()=>{status.textContent='فایل موسیقی بارگیری نشد.'});
+music.play().catch(error=>{if(!music.paused)return;status.textContent=error.name==='NotAllowedError'?'مرورگر پخش خودکار را مسدود کرد؛ با نخستین کلیک یا کلید، پخش آغاز می‌شود.':'پخش خودکار ممکن نشد؛ از کنترل پخش استفاده کنید.'});
+const startAfterGesture=()=>{if(gestureUsed)return;gestureUsed=true;if(music.paused)music.play().catch(()=>{status.textContent='پخش مسدود شد؛ از دکمهٔ پخش استفاده کنید.'})};
+document.addEventListener('pointerdown',startAfterGesture,{once:true});
+document.addEventListener('keydown',startAfterGesture,{once:true});
+})();
+</script></body></html>
