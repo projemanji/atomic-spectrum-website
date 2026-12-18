@@ -4,8 +4,8 @@ const $=id=>document.getElementById(id),C=window.EVAN_CONFIG||{},LS=(k,v)=>{try{
 if(window.top!==window){try{window.top.postMessage({evan:'home'},'*')}catch(e){}return}
 /* ---------- router ---------- */
 const portal=$('portal'),app=$('application'),frame=$('app-frame'),back=$('back-home');
-function openApp(href,push=true){frame.src=href;portal.hidden=true;app.hidden=false;back.hidden=false;stop3d();if(push)history.pushState({app:href},'','#library')}
-function goHome(push=true){app.hidden=true;portal.hidden=false;back.hidden=true;frame.removeAttribute('src');start3d();if(push)history.pushState({},'','#home')}
+function openApp(href,push=true){frame.src=href;portal.hidden=true;app.hidden=false;back.hidden=false;if(push)history.pushState({app:href},'','#library')}
+function goHome(push=true){app.hidden=true;portal.hidden=false;back.hidden=true;frame.removeAttribute('src');if(push)history.pushState({},'','#home')}
 document.querySelectorAll('.library-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.getAttribute('href').startsWith('physics')&&false)return;openApp(a.getAttribute('href'))}));
 back.onclick=()=>goHome();$('brand').onclick=e=>{e.preventDefault();goHome()};
 addEventListener('popstate',()=>{if(location.hash==='#home'||!location.hash)goHome(false)});
@@ -27,27 +27,17 @@ addEventListener('message',e=>{const d=e.data||{};if(d.evan==='gesture')unlock()
 mute.onclick=()=>{userMuted=!userMuted;LS('evan_muted',userMuted?'1':'0');if(userMuted){a.muted=true}else{a.muted=false;a.play().catch(()=>{})}hint.hidden=true;icon()};
 vol.oninput=()=>{a.volume=+vol.value;LS('evan_vol',vol.value);if(userMuted&&+vol.value>0){userMuted=false;LS('evan_muted','0');a.muted=false;a.play().catch(()=>{});icon()}};
 start();
-/* ---------- 3D portal scene ---------- */
-const T=window.THREE,cv=$('bg3d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let R,scene,cam,raf=0,mx=0,my=0,sx=0,sy=0,atom,stars,ok=!!T;
-function init3d(){try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));scene=new T.Scene();cam=new T.PerspectiveCamera(55,1,.1,500);cam.position.set(0,0,26);
- const N=1800,p=new Float32Array(N*3),c=new Float32Array(N*3);for(let i=0;i<N;i++){const r=40+Math.random()*160,u=Math.random()*2-1,ph=Math.random()*6.283,s=Math.sqrt(1-u*u);p.set([r*s*Math.cos(ph),r*u,r*s*Math.sin(ph)],i*3);const k=.55+Math.random()*.45;c.set([k*.8,k*.9,k],i*3)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('color',new T.BufferAttribute(c,3));
- const dot=(()=>{const x=document.createElement('canvas');x.width=x.height=32;const q=x.getContext('2d'),gr=q.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#fff0');q.fillStyle=gr;q.fillRect(0,0,32,32);return new T.CanvasTexture(x)})();
- stars=new T.Points(g,new T.PointsMaterial({size:1.6,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));scene.add(stars);
- atom=new T.Group();atom.position.set(0,0,-6);scene.add(atom);
- const nuc=new T.Group();for(let i=0;i<14;i++){const u=(i+.5)/14,cz=1-2*u,ph=i*2.399,rr=1.1*Math.cbrt(u),xy=Math.sqrt(1-cz*cz);const m=new T.Mesh(new T.SphereGeometry(.55,16,12),new T.MeshStandardMaterial({color:i%2?0xff5577:0x9fb0d8,roughness:.4,emissive:i%2?0x330a14:0x0b1020}));m.position.set(rr*xy*Math.cos(ph),rr*cz,rr*xy*Math.sin(ph));nuc.add(m)}atom.add(nuc);
- scene.add(new T.AmbientLight(0xffffff,.55));const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(5,8,10);scene.add(dl);const pl=new T.PointLight(0x6a8dff,1.6,80);pl.position.set(-12,-6,4);scene.add(pl);
- atom.userData.e=[];[[7,.3,0,1],[10.5,1.1,.9,.75],[14,-.6,1.8,.55]].forEach(([r,tx,az,sp],k)=>{const pv=new T.Group();pv.rotation.set(tx,az,0);atom.add(pv);const ring=new T.Mesh(new T.TorusGeometry(r,.035,8,160),new T.MeshBasicMaterial({color:0x7fb4ff,transparent:true,opacity:.35}));ring.rotation.x=Math.PI/2;pv.add(ring);
-  for(let j=0;j<(k+2);j++){const e=new T.Mesh(new T.SphereGeometry(.4,16,12),new T.MeshStandardMaterial({color:0x7defff,emissive:0x2ab8d8,emissiveIntensity:1}));pv.add(e);const gl=new T.Sprite(new T.SpriteMaterial({map:dot,color:0x7defff,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));gl.scale.set(3,3,1);e.add(gl);atom.userData.e.push([e,r,sp,j/(k+2)*6.283])}});
- new ResizeObserver(rs).observe(portal);rs()}catch(e){ok=false}}
-function rs(){if(!R)return;const w=portal.clientWidth||innerWidth,h=portal.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-const clk=T&&new T.Clock();
-function loop(){raf=requestAnimationFrame(loop);const t=clk.getElapsedTime();sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
- if(!reduce){stars.rotation.y=t*.012+sx*.15;stars.rotation.x=sy*.08;atom.rotation.y=t*.12+sx*.5;atom.rotation.x=.25+sy*.3;atom.userData.e.forEach(([e,r,sp,ph])=>{const x=ph+t*sp;e.position.set(r*Math.cos(x),0,r*Math.sin(x))})}
- cam.position.x=sx*3;cam.position.y=-sy*2;cam.lookAt(0,0,-4);R.render(scene,cam)}
-function start3d(){if(!ok)return;if(!R)init3d();if(ok&&!raf)loop()}function stop3d(){if(raf){cancelAnimationFrame(raf);raf=0}}
-addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2});
-document.addEventListener('visibilitychange',()=>{document.hidden?stop3d():(!portal.hidden&&start3d())});
+/* Homepage search and glass light/dark switch */
+const searchForm=$('portal-search'),searchInput=$('portal-query'),emptySearch=$('search-empty');
+const libraryLinks=[...document.querySelectorAll('.library-link')];
+function filterLibrary(){const term=(searchInput.value||'').trim().toLocaleLowerCase();let shown=0;libraryLinks.forEach(link=>{const hay=(link.innerText+' '+link.getAttribute('href')).toLocaleLowerCase();const match=!term||hay.includes(term);link.hidden=!match;if(match)shown++});emptySearch.hidden=shown!==0;}
+searchInput.addEventListener('input',filterLibrary);
+searchForm.addEventListener('submit',e=>{e.preventDefault();filterLibrary();const first=libraryLinks.find(link=>!link.hidden);if(first&&searchInput.value.trim())first.click();else if(!searchInput.value.trim())searchInput.blur()});
+const themeButton=$('theme-toggle');
+let lightMode=LS('evan_theme')==='light';
+function applyTheme(){document.body.classList.toggle('evan-light',lightMode);themeButton.setAttribute('aria-pressed',String(lightMode));themeButton.querySelector('.theme-word').textContent=lightMode?'Dark':'Light';}
+themeButton.addEventListener('click',()=>{lightMode=!lightMode;LS('evan_theme',lightMode?'light':'dark');applyTheme()});applyTheme();
+/* 3D atom background removed: the portal uses the supplied background video. */
 /* tilt cards */
 document.querySelectorAll('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${-x*16}deg) rotateX(${y*14}deg) translateY(-4px)`});el.addEventListener('pointerleave',()=>{el.style.transform=''})});
 /* ---------- auth ---------- */
@@ -78,5 +68,5 @@ function initGoogle(){const id=C.GOOGLE_CLIENT_ID,gm=$('gMsg');if(!id){gm.textCo
  if(gDone)return;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onerror=()=>{gm.textContent='بارگذاری سرویس گوگل ممکن نشد؛ اتصال اینترنت را بررسی کنید.'};
  s.onload=()=>{gDone=true;google.accounts.id.initialize({client_id:id,callback:r=>{try{const p=jwt(r.credential);if(p.aud!==id||p.exp*1000<Date.now()||!/accounts\.google\.com$/.test(p.iss))throw 0;setSession({provider:'google',email:p.email,name:p.name,picture:p.picture});show($('authModal'),false)}catch(e){gm.textContent='پاسخ گوگل معتبر نبود.'}}});google.accounts.id.renderButton($('gBtn'),{theme:'filled_black',size:'large',shape:'pill',text:'continue_with',locale:'fa',width:300})};document.head.append(s)}
 renderAcct();
-if(q){openApp(q,false);history.replaceState({},'','#library')}else{history.replaceState({},'','#home');start3d()}
+if(q){openApp(q,false);history.replaceState({},'','#library')}else{history.replaceState({},'','#home')}
 })();

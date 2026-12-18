@@ -12,16 +12,23 @@
 <div class="soundhint" id="soundhint" hidden>🎵 برای شنیدن موسیقی یک بار روی صفحه کلیک کنید</div>
 
 <main id="portal" class="portal">
- <canvas id="bg3d" class="bg3d" aria-hidden="true"></canvas>
  <video class="portal-video" autoplay muted loop playsinline><source src="341ea41f409e49a6bf6fa01283cf8936.mp4" type="video/mp4"></video>
  <div class="portal-inner"><h1 class="wordmark">EVAN</h1><div class="tagline">KNOWLEDGE · EXPLORATION · DISCOVERY</div>
+ <div class="portal-tools">
+  <form class="neumo-search" id="portal-search" role="search">
+   <input id="portal-query" type="search" placeholder="جست‌وجو در دانشنامه‌ها..." aria-label="جست‌وجو در دانشنامه‌ها" autocomplete="off">
+   <button type="submit" aria-label="جست‌وجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+  </form>
+  <button class="glass-theme" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-orb"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 1.8v2.1M12 20.1v2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5M1.8 12h2.1m16.2 0h2.1M4.8 19.2l1.5-1.5M17.7 6.3l1.5-1.5"></path></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"></path></svg></span><span class="theme-word">Light</span></button>
+ </div>
  <p class="lead">دروازه‌ای برای کاوش در جهان علم؛ مجموعه‌ای از دانشنامه‌های تعاملی سه‌بعدی که به‌مرور گسترش پیدا می‌کنند.</p>
  <nav class="library">
   <a class="library-link tilt" href="atomic-spectrum/index.html"><span class="symbol">◉</span><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
-  <a class="library-link tilt" href="maquette/index.html"><span class="symbol">🚀</span><strong>دانشنامه ماکت‌سازی</strong><small>شبیه‌ساز سه‌بعدی موشک و نمای داخلی</small></a>
+  <a class="library-link tilt" href="maquette/index.html"><strong>دانشنامه ماکت‌سازی</strong><small>شبیه‌ساز سه‌بعدی موشک و نمای داخلی</small></a>
   <a class="library-link tilt" href="physics/index.html"><span class="symbol">⌁</span><strong>دانشنامه فیزیک</strong><small>به‌زودی · در حال توسعه</small></a>
- </nav><div class="portal-foot">EVAN SCIENCE LIBRARY</div></div>
+ </nav><p class="search-empty" id="search-empty" hidden>موردی با این عبارت پیدا نشد.</p><div class="portal-foot">EVAN SCIENCE LIBRARY</div></div>
 </main>
+<footer class="portal-contact"><span>ارتباط با ما</span><a href="contact.html">مشاهده اطلاعات سازندگان و راه‌های ارتباطی</a></footer>
 
 <section id="application" class="app-shell" hidden><iframe class="app-frame" id="app-frame" title="دانشنامه انتخاب‌شده" allow="autoplay"></iframe></section>
 
@@ -47,6 +54,5 @@
 </div></div>
 
 <script src="config.js"></script>
-<script src="atomic-spectrum/vendor/three.min.js"></script>
 <script src="shell.js"></script>
 </body></html>

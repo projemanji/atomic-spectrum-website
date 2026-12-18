@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09091a">
+<title>ارتباط با ما | EVAN</title>
+<link rel="stylesheet" href="portal.css">
+<style>
+.contact-page{min-height:100svh;position:relative;isolation:isolate;display:grid;place-items:center;padding:88px 20px 36px;overflow:hidden;background:#080817}
+.contact-page:before{content:"";position:absolute;inset:0;z-index:-2;background:url('contact-background.webp') center/cover no-repeat;filter:saturate(1.12)}
+.contact-page:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#050615c9,#08091bc2 48%,#080817d9)}
+.contact-card{width:min(780px,100%);padding:clamp(24px,5vw,48px);border:1px solid #c5b5ff66;border-radius:26px;background:linear-gradient(145deg,#11152dcc,#0b1025d9);backdrop-filter:blur(16px);box-shadow:0 25px 90px #0008;color:#f8f6ff;text-align:center}
+.contact-brand{font-size:.78rem;letter-spacing:.3em;color:#a8eaff;font-weight:900;margin-bottom:8px}
+.contact-card h1{font-size:clamp(1.8rem,5vw,2.7rem);margin:0 0 28px;color:#fff}
+.contact-english,.contact-persian{display:grid;gap:17px}
+.contact-row{padding:13px 10px;border-bottom:1px solid #ffffff20;line-height:1.9}
+.contact-row:last-child{border-bottom:0}
+.contact-label{display:block;color:#aebeff;font-size:.83rem;font-weight:700;letter-spacing:.035em}
+.contact-value{display:block;color:#fff;font-size:clamp(1rem,2.4vw,1.18rem);font-weight:700;direction:ltr;unicode-bidi:isolate}
+.telegram{color:#67dfff;text-decoration:none;border-bottom:1px solid #67dfff88;transition:.2s}
+.telegram:hover{color:#fff;border-color:#fff;text-shadow:0 0 18px #65dfff}
+.contact-divider{height:1px;background:linear-gradient(90deg,transparent,#a6b5ff99,transparent);margin:26px 0}
+.contact-persian .contact-value{direction:rtl;font-weight:500;font-size:1rem}
+.contact-back{display:inline-flex;margin-top:28px;padding:10px 24px;border:1px solid #a6cfff88;border-radius:999px;color:#eff8ff;text-decoration:none;background:#ffffff12;transition:.2s}
+.contact-back:hover{background:#ffffff24;border-color:#fff;transform:translateY(-2px)}
+@media(max-width:560px){.contact-page{padding-inline:14px}.contact-card{border-radius:20px}.contact-row{padding:10px 2px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">EVAN</a><span class="grow"></span><a class="tb-btn" href="index.html">صفحهٔ آغازین</a></header>
+<main class="contact-page">
+<section class="contact-card" aria-labelledby="contact-title">
+ <div class="contact-brand">EVAN SCIENCE LIBRARY</div>
+ <h1 id="contact-title">Contact & Acknowledgements</h1>
+ <div class="contact-english" lang="en" dir="ltr">
+  <div class="contact-row"><span class="contact-label">Created &amp; Produced by</span><span class="contact-value">Z. REZVANI</span></div>
+  <div class="contact-row"><span class="contact-label">Telegram</span><span class="contact-value"><a class="telegram" href="https://t.me/ivan_oipv1" target="_blank" rel="noopener noreferrer">@ivan_oipv1</a></span></div>
+  <div class="contact-row"><span class="contact-label">With thanks to our supervisors</span><span class="contact-value">Dr. Zeynali &amp; Dr. Brhmn</span></div>
+  <div class="contact-row"><span class="contact-label">With the collaboration of</span><span class="contact-value">R. Golali</span></div>
+ </div>
+ <div class="contact-divider" role="separator"></div>
+ <div class="contact-persian">
+  <div class="contact-row"><span class="contact-label">سازنده و تهیه‌کننده</span><span class="contact-value">Z. REZVANI ـ زهرا رضوانی</span></div>
+  <div class="contact-row"><span class="contact-label">ارتباط از طریق تلگرام</span><span class="contact-value"><a class="telegram" href="https://t.me/ivan_oipv1" target="_blank" rel="noopener noreferrer">@ivan_oipv1</a></span></div>
+  <div class="contact-row"><span class="contact-label">با سپاس از استادان راهنما</span><span class="contact-value">دکتر زینالی و دکتر برهمن</span></div>
+  <div class="contact-row"><span class="contact-label">با همراهی</span><span class="contact-value">R. Golali</span></div>
+ </div>
+ <a class="contact-back" href="index.html">بازگشت به صفحهٔ اصلی</a>
+</section>
+</main>
+</body>
+</html>
