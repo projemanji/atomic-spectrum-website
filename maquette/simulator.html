@@ -1,7 +1,7 @@
 <!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="maquette.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet"><title>شبیه‌ساز | دانشنامه ماکت‌سازی</title></head><body>
 <nav class="nav"><a href="index.html">← دانشنامه ماکت‌سازی</a><a id="toInt" href="interior.html">نمای داخلی این مدل ▸</a></nav>
 <header class="hero" style="padding:10px 0 14px"><span class="eyebrow" id="sType"></span><h1 id="sName" style="margin:4px 0"></h1><p id="sInfo"></p></header>
-<main class="wrap"><div class="split"><div><div class="stage" id="stage"><div class="hud"><div>T+ <b id="clock">00:00</b></div><div id="evNow"></div></div></div>
+<main class="wrap"><div class="split"><div><div class="stage" id="stage"><div class="hud"><div>T+ <b id="clock">00:00</b></div><div id="evNow"></div><div class="tele"><span>ارتفاع (نمایشی)</span><b id="alt">0.0</b> km<span>سرعت (نمایشی)</span><b id="vel">0</b> m/s</div></div></div>
 <div class="ctl"><button class="btn" id="go">▶ شروع پرتاب</button><button class="btn alt" id="reset">↺ بازنشانی</button><label>نمای منفجرشده<input type="range" id="exp" min="0" max="1" step=".01" value="0"></label><label>سرعت<input type="range" id="spd" min=".4" max="3" step=".1" value="1"></label></div>
 <p class="note">مسیر و ارتفاع فقط برای نمایش بصری‌اند. زمان‌بندی رویدادها نمونه و تقریبی است و در مأموریت‌های مختلف فرق می‌کند. این شبیه‌ساز، مدل فیزیکی دقیق پرواز نیست.</p></div>
 <div class="panel"><h3 style="margin-top:0">رویدادهای پرتاب</h3><ul class="ev" id="evs"></ul><p class="note"><a class="btn" id="toInt2" href="interior.html">دیدن فضای داخلی و اجزا ◂</a></p></div></div></main>
@@ -9,9 +9,9 @@
 <script>
 const {T,CATALOG}=MAQ,id=new URLSearchParams(location.search).get('m')||'atlas5',c=CATALOG[id]||CATALOG.atlas5,$=i=>document.getElementById(i);
 $('sType').textContent=c.type+' · '+c.en;$('sName').textContent=c.name;$('sInfo').textContent=c.info;$('toInt').href=$('toInt2').href='interior.html?m='+c.id;
-const S=MAQ.stage($('stage')),m=MAQ.load(c.id,S);m.frame();
-const gnd=new T.Mesh(new T.CircleGeometry(600,96),new T.MeshStandardMaterial({color:0x151b2b,roughness:.95,metalness:0}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.05;S.sc.add(gnd);const grid=new T.GridHelper(400,40,0x2b3a66,0x1a2447);grid.material.transparent=true;grid.material.opacity=.45;S.sc.add(grid);
-const padM=new T.MeshStandardMaterial({color:0x3a4256,roughness:.8,metalness:.3});const pad=new T.Mesh(new T.CylinderGeometry(9,10,.9,64),padM);pad.position.y=-.5;S.sc.add(pad);
+const S=MAQ.stage($('stage'),{shadows:true}),m=MAQ.load(c.id,S);m.frame();
+const gnd=new T.Mesh(new T.CircleGeometry(600,96),new T.MeshStandardMaterial({color:0x151b2b,roughness:.95,metalness:0}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;gnd.position.y=-.05;S.sc.add(gnd);const grid=new T.GridHelper(400,40,0x2b3a66,0x1a2447);grid.material.transparent=true;grid.material.opacity=.45;S.sc.add(grid);
+const padM=new T.MeshStandardMaterial({color:0x3a4256,roughness:.8,metalness:.3});const pad=new T.Mesh(new T.CylinderGeometry(9,10,.9,64),padM);pad.position.y=-.5;pad.receiveShadow=true;pad.castShadow=true;S.sc.add(pad);
 const tw=new T.Group();[[-7,0],[7,0]].forEach(([x,z])=>{const g=new T.Group(),H=m.height*.62;[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].forEach(([a,b])=>{const p=new T.Mesh(new T.CylinderGeometry(.07,.07,H,8),padM);p.position.set(a,H/2,b);g.add(p)});for(let y=1;y<H;y+=2.2){const c=new T.Mesh(new T.BoxGeometry(1.1,.06,.06),padM);c.position.set(0,y,.5);g.add(c);const c2=c.clone();c2.position.z=-.5;g.add(c2)}g.position.set(x,0,z);tw.add(g)});S.sc.add(tw);
 const gtex=(()=>{const c=document.createElement('canvas');c.width=4;c.height=128;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,214,140,.95)');g.addColorStop(.6,'rgba(255,120,40,.55)');g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.fillRect(0,0,4,128);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
 const plume=new T.Group();const mk=(r,h,op)=>{const g=new T.CylinderGeometry(r*.55,r*1.05,h,28,1,true);g.translate(0,-h/2,0);return new T.Mesh(g,new T.MeshBasicMaterial({map:gtex,transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}))};
@@ -38,4 +38,12 @@ S.ticks.push((t,dt)=>{const sp=+$('spd').value;
  if(sim.solar&&solar&&solar.obj.scale.x<1)solar.obj.scale.x=Math.min(1,solar.obj.scale.x+dt*.5);
  sim.sep.forEach(s=>{if(!sim.run)return;s.life+=dt;const o=s.p.obj;o.position.addScaledVector(s.v,dt);s.v.y-=dt*3;o.rotation.x+=s.w.x*dt;o.rotation.z+=s.w.z*dt;if(s.life>10)o.visible=false});
  if(plume.visible){const f=1+.12*Math.sin(t*40);plume.scale.y=(plume.userData.s=plume.scale.x)*f;pl.intensity=(1.4+.5*Math.sin(t*37))*plume.scale.x*2.2}});
+
+const sTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+const puffs=[];for(let i=0;i<90;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:sTex,color:0xcfd3dd,transparent:true,opacity:0,depthWrite:false}));sp.visible=false;S.sc.add(sp);puffs.push({sp,age:99,life:1,v:new T.Vector3()})}
+let pIdx=0,pAcc=0;
+function emit(){const q=puffs[pIdx++%puffs.length],a=Math.random()*6.283,r=1.5+Math.random()*2;q.age=0;q.life=5+Math.random()*4;q.sp.position.set(Math.cos(a)*r,.6,Math.sin(a)*r);q.v.set(Math.cos(a)*(2.5+Math.random()*3),.6+Math.random()*1.2,Math.sin(a)*(2.5+Math.random()*3));q.sp.scale.setScalar(3);q.sp.visible=true}
+S.ticks.push((t,dt)=>{if(sim.run&&sim.plumeOn&&sim.ry<45&&id!=='orion'){pAcc+=dt*(id==='atlas5'?26:12);while(pAcc>1){pAcc--;emit()}}
+ puffs.forEach(q=>{if(!q.sp.visible)return;q.age+=dt;const u=q.age/q.life;if(u>=1){q.sp.visible=false;return}q.sp.position.addScaledVector(q.v,dt);q.v.multiplyScalar(1-dt*.35);q.sp.scale.setScalar(3+u*(id==='atlas5'?14:7));q.sp.material.opacity=.55*(1-u)*(u<.08?u/.08:1)});
+ const alt=Math.max(0,sim.ry)*.9,vel=sim.run?Math.sqrt(2*(m.accel?.05:.02)*Math.max(0,sim.ry))*60:0;const A=document.getElementById('alt'),V=document.getElementById('vel');if(A){A.textContent=alt.toFixed(1);V.textContent=Math.round(vel)}});
 </script><script src="../guard.js"></script></body></html>
