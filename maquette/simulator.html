@@ -10,9 +10,13 @@
 const {T,CATALOG}=MAQ,id=new URLSearchParams(location.search).get('m')||'atlas5',c=CATALOG[id]||CATALOG.atlas5,$=i=>document.getElementById(i);
 $('sType').textContent=c.type+' · '+c.en;$('sName').textContent=c.name;$('sInfo').textContent=c.info;$('toInt').href=$('toInt2').href='interior.html?m='+c.id;
 const S=MAQ.stage($('stage')),m=MAQ.load(c.id,S);m.frame();
-const gnd=new T.Mesh(new T.CircleGeometry(400,64),new T.MeshStandardMaterial({color:0x1a2236,roughness:1}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.05;S.sc.add(gnd);S.sc.add(new T.GridHelper(400,40,0x2b3a66,0x1a2447));
-const tw=new T.Group();[[-7,0],[7,0]].forEach(([x,z])=>{const b=new T.Mesh(new T.BoxGeometry(.6,m.height*.6,.6),new T.MeshStandardMaterial({color:0x586079}));b.position.set(x,m.height*.3,z);tw.add(b)});S.sc.add(tw);
-const plume=new T.Group();const pc=new T.Mesh(new T.ConeGeometry(.9,5,20,1,true),new T.MeshBasicMaterial({color:0xffa24d,transparent:true,opacity:.85,side:T.DoubleSide}));pc.position.y=-2.5;pc.rotation.x=Math.PI;const pi=new T.Mesh(new T.ConeGeometry(.5,3.4,16,1,true),new T.MeshBasicMaterial({color:0xfff3c0,transparent:true,opacity:.9,side:T.DoubleSide}));pi.position.y=-1.7;pi.rotation.x=Math.PI;plume.add(pc,pi);plume.visible=false;m.R.add(plume);
+const gnd=new T.Mesh(new T.CircleGeometry(600,96),new T.MeshStandardMaterial({color:0x151b2b,roughness:.95,metalness:0}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.05;S.sc.add(gnd);const grid=new T.GridHelper(400,40,0x2b3a66,0x1a2447);grid.material.transparent=true;grid.material.opacity=.45;S.sc.add(grid);
+const padM=new T.MeshStandardMaterial({color:0x3a4256,roughness:.8,metalness:.3});const pad=new T.Mesh(new T.CylinderGeometry(9,10,.9,64),padM);pad.position.y=-.5;S.sc.add(pad);
+const tw=new T.Group();[[-7,0],[7,0]].forEach(([x,z])=>{const g=new T.Group(),H=m.height*.62;[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].forEach(([a,b])=>{const p=new T.Mesh(new T.CylinderGeometry(.07,.07,H,8),padM);p.position.set(a,H/2,b);g.add(p)});for(let y=1;y<H;y+=2.2){const c=new T.Mesh(new T.BoxGeometry(1.1,.06,.06),padM);c.position.set(0,y,.5);g.add(c);const c2=c.clone();c2.position.z=-.5;g.add(c2)}g.position.set(x,0,z);tw.add(g)});S.sc.add(tw);
+const gtex=(()=>{const c=document.createElement('canvas');c.width=4;c.height=128;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,214,140,.95)');g.addColorStop(.6,'rgba(255,120,40,.55)');g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.fillRect(0,0,4,128);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
+const plume=new T.Group();const mk=(r,h,op)=>{const g=new T.CylinderGeometry(r*.55,r*1.05,h,28,1,true);g.translate(0,-h/2,0);return new T.Mesh(g,new T.MeshBasicMaterial({map:gtex,transparent:true,opacity:op,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}))};
+const pc=mk(1.0,7,.9),pi=mk(.55,4.6,1);pc.rotation.x=0;plume.add(pc,pi);const pl=new T.PointLight(0xffa24d,0,160);pl.position.y=-3;plume.add(pl);plume.visible=false;m.R.add(plume);
+pc.material.color=new T.Color(0xffffff);
 const solar=m.byId('solar');if(solar)solar.obj.scale.x=.05;
 let sim={t:0,run:false,done:new Set(),sep:[],plumeOn:false,ry:0,ex:0},evs=m.eventsTL;
 const ul=$('evs');evs.forEach(e=>{const li=document.createElement('li');li.textContent=e[1];ul.append(li)});
@@ -33,5 +37,5 @@ S.ticks.push((t,dt)=>{const sp=+$('spd').value;
   const mm=Math.floor(sim.t),mn=Math.floor(mm/60),ss=mm%60;clock.textContent=String(mn).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
  if(sim.solar&&solar&&solar.obj.scale.x<1)solar.obj.scale.x=Math.min(1,solar.obj.scale.x+dt*.5);
  sim.sep.forEach(s=>{if(!sim.run)return;s.life+=dt;const o=s.p.obj;o.position.addScaledVector(s.v,dt);s.v.y-=dt*3;o.rotation.x+=s.w.x*dt;o.rotation.z+=s.w.z*dt;if(s.life>10)o.visible=false});
- if(plume.visible){const f=1+.12*Math.sin(t*40);plume.scale.y=(plume.userData.s=plume.scale.x)*f}});
+ if(plume.visible){const f=1+.12*Math.sin(t*40);plume.scale.y=(plume.userData.s=plume.scale.x)*f;pl.intensity=(1.4+.5*Math.sin(t*37))*plume.scale.x*2.2}});
 </script><script src="../guard.js"></script></body></html>
