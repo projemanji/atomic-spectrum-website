@@ -61,7 +61,7 @@ EV.stage=(box,o={})=>{const r=new T.WebGLRenderer({antialias:true});r.setPixelRa
  const rs=()=>{const w=box.clientWidth||300,h=box.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();
  const ck=new T.Clock();r.setAnimationLoop(()=>{const dt=Math.min(ck.getDelta(),.05),t=ck.elapsedTime;S.ticks.forEach(f=>f(t,dt));ctl.update();r.render(sc,cam)});S.reset();return S};
 /* atoms: five historical models */
-EV.atom=(Z,model)=>{const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.round(e.m)),g=new T.Group(),sh=EV.shells(e.e),col=new T.Color(EV.CATC[e.c]),an=[];
+EV.atom=function(Z,model,opt){const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.round(e.m)),g=new T.Group(),sh=EV.shells(e.e),col=new T.Color(EV.CATC[e.c]),an=[];
  const Rn=.3+.17*Math.cbrt(A),em=new T.MeshStandardMaterial({color:0x7defff,emissive:0x2ab8d8,emissiveIntensity:.9,roughness:.3}),eg=new T.SphereGeometry(.14,16,12);
  const nuc=k=>{const R=Math.max(0,Rn*k-.17*k),m=new T.InstancedMesh(new T.SphereGeometry(.17*k,12,10),new T.MeshStandardMaterial({roughness:.4}),A),o=new T.Object3D(),c=new T.Color();
   for(let i=0;i<A;i++){const u=(i+.5)/A,cz=1-2*u,phi=i*Math.PI*(3-Math.sqrt(5)),rr=(A>1?R*Math.cbrt(u):0),xy=Math.sqrt(Math.max(0,1-cz*cz));o.position.set(rr*xy*Math.cos(phi),rr*cz,rr*xy*Math.sin(phi));o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(i<Z?0xff4d6d:0x9aa8c8))}m.instanceColor.needsUpdate=true;g.add(m);return m};
@@ -69,7 +69,7 @@ EV.atom=(Z,model)=>{const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.round(e.m))
  const ring=(r,tilt,az,c,op=.35)=>{const m=new T.Mesh(new T.TorusGeometry(r,.015,8,120),new T.MeshBasicMaterial({color:c,transparent:true,opacity:op}));m.rotation.set(Math.PI/2+tilt,az,0);g.add(m)};
  if(model==='dalton'){const R=1.2+.45*Math.cbrt(Z);g.add(new T.Mesh(new T.SphereGeometry(R,64,48),new T.MeshStandardMaterial({color:col,roughness:.35,metalness:.15})));g.userData.R=R}
  else if(model==='thomson'){const R=1.6+.5*Math.cbrt(Z);g.add(new T.Mesh(new T.SphereGeometry(R,48,36),new T.MeshStandardMaterial({color:0xff6a8a,transparent:true,opacity:.28,depthWrite:false,roughness:.5})));
-  const P=[];for(let i=0;i<Z;i++){let v;do{v=new T.Vector3(Math.random()*2-1,Math.random()*2-1,Math.random()*2-1)}while(v.lengthSq()>1);P.push(v.multiplyScalar(R*.82))}
+  let sd=Z*7919+13;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};const P=[];for(let i=0;i<Z;i++){let v;do{v=new T.Vector3(rnd()*2-1,rnd()*2-1,rnd()*2-1)}while(v.lengthSq()>1);P.push(v.multiplyScalar(R*.82))}
   for(let k=0;k<30;k++)for(let i=0;i<Z;i++)for(let j=i+1;j<Z;j++){const d=P[i].clone().sub(P[j]),L=d.length()+.01,f=.08/(L*L);d.multiplyScalar(f/L);P[i].add(d);P[j].sub(d);[P[i],P[j]].forEach(v=>{if(v.length()>R*.82)v.setLength(R*.82)})}
   P.forEach((p,i)=>{const m=new T.Mesh(eg,em);m.position.copy(p);g.add(m);an.push(t=>m.position.set(p.x+Math.sin(t*2+i)*.06,p.y+Math.cos(t*2.3+i)*.06,p.z+Math.sin(t*1.7+i*2)*.06))});g.userData.R=R}
  else if(model==='rutherford'){
@@ -77,7 +77,7 @@ EV.atom=(Z,model)=>{const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.round(e.m))
      classroom illustration only, electrons are placed ON visible classical
      tracks in several tilted planes. The tracks are not stable quantum orbits. */
   nuc(.8);
-  const tracks=6, trackR=Array.from({length:tracks},(_,i)=>2.45+i*.34);
+  const tracks=Math.max(1,Math.min(6,Z)), trackR=Array.from({length:tracks},(_,i)=>2.45+i*.34);
   const tilts=[0,.58,1.12,.34,-.72,1.42], az=[0,.85,1.7,2.55,3.35,4.2];
   const counts=Array(tracks).fill(0);
   for(let i=0;i<Z;i++)counts[i%tracks]++;
@@ -99,7 +99,18 @@ EV.atom=(Z,model)=>{const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.round(e.m))
   countLabel.position.set(0,-trackR[tracks-1]-.7,0);g.add(countLabel);
   g.userData.R=trackR[tracks-1]+2.0
  }
- else if(model==='bohr'){nuc(1);let r=0;sh.forEach((k,i)=>{const n=i+1;r=1.1*(Z===1?n*n:n);const tl=0,az=0;ring(r,tl,az,0x8eeaff,.5);for(let j=0;j<k;j++)orbiter(r,tl,az,j/Math.max(1,k)*6.283,1.6/Math.pow(n,1.5));const label=Z===1?'n='+n+'  ·  '+k+'e⁻':'پوسته '+n+'  ·  '+k+'e⁻';const lb=EV.label(label,{h:.5,fs:36,color:'#9deaff'});lb.position.set(r*.72,.25+i*.02,r*.72);g.add(lb)});g.userData.R=r}
+ else if(model==='bohr'){
+  /* Bohr model: exactly ONE electron (H or a hydrogen-like ion with nuclear charge Z).
+     Real radii r_n = n^2 a0 / Z; the drawing multiplies every radius by the same factor so
+     the picture stays readable (n^2 proportions are kept). Angular speed ~ Z^2/n^3. */
+  const U=1.25,nMax=4,sel=Math.max(1,Math.min(nMax,(opt&&opt.n)||1));
+  const nu=new T.Mesh(new T.SphereGeometry(.32,24,18),new T.MeshStandardMaterial({color:0xff4d6d,emissive:0x551122}));g.add(nu);
+  for(let n=1;n<=nMax;n++){const r=U*n*n;ring(r,0,0,n===sel?0x8eeaff:0x3d5f8a,n===sel?.9:.5);
+   const lb=EV.label('n='+n+' · r='+(52.918*n*n/Z).toFixed(Z>9?2:1)+' pm',{h:.55,fs:34,color:n===sel?'#d8f6ff':'#7fb3d9'});lb.position.set(r*.71,.45,r*.71);g.add(lb)}
+  const rs=U*sel*sel,el=new T.Mesh(new T.SphereGeometry(.2,20,16),em);g.add(el);
+  an.push(t=>{const a=t*1.8/Math.pow(sel,3);el.position.set(rs*Math.cos(a),0,rs*Math.sin(a))});
+  const tl=EV.label('مدل بور · یک الکترون'+(Z>1?' · یون هیدروژن‌مانند (Z='+Z+')':' · H'),{h:.6,fs:34,color:'#ffffff'});tl.position.set(0,-(U*nMax*nMax)*.18-2.2,0);g.add(tl);
+  g.userData.R=U*nMax*nMax*1.05}
  else{nuc(.55);const oc=EV._occ=EV.occ(e.e);EV._Z=Z;const per=Math.max(50,Math.min(2400,Math.round(12000/Z))),pts=[];let out=1;
   const info=oc.map(o=>{const z=EV.slater(oc,o);out=Math.max(out,(3*o.n*o.n-o.l*(o.l+1))/(2*z));return[o,z]});const sc=3.4/out;
   info.forEach(([o,z])=>{const angular=o.l===0?['s']:o.l===1?['px','py','pz']:o.l===2?['dxy','dxz','dyz','dz2','dx2y2']:o.l===3?['fxyz','fz3','fxz2','fyz2','fzx2y2','fxx2y2','fyy2x2']:['s'];EV.radial(o.n,o.l,z,o.k*per).forEach(([r,radialSign],j)=>{const d=EV.dir(angular[j%angular.length]);pts.push([d[0]*r,d[1]*r,d[2]*r,d[3]*radialSign,o.n])})});

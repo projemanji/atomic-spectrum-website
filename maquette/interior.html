@@ -1,0 +1,26 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="maquette.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet"><title>نمای داخلی | دانشنامه ماکت‌سازی</title></head><body>
+<nav class="nav"><a href="index.html">← دانشنامه ماکت‌سازی</a><a id="toSim" href="simulator.html">◂ شبیه‌ساز این مدل</a></nav>
+<header class="hero" style="padding:10px 0 14px"><span class="eyebrow" id="sType"></span><h1 id="sName" style="margin:4px 0"></h1><p>فضای داخلی و اجزای اصلی. روی هر بخش در فهرست یا روی برچسب بزنید تا در مدل روشن شود.</p></header>
+<main class="wrap"><div class="split"><div><div class="stage" id="stage"></div>
+<div class="ctl"><label>شفافیت پوسته<input type="range" id="op" min="0" max="1" step=".02" value=".16"></label><label>برش مقطع<input type="checkbox" id="clip" checked></label><label>نمای منفجرشده<input type="range" id="exp" min="0" max="1" step=".01" value="0"></label><label>برچسب‌ها<input type="checkbox" id="lbl" checked></label><button class="btn alt" id="all">نمایش همه</button></div>
+<p class="note">مدل نمادین و غیرمهندسی است؛ نسبت‌ها و جای اجزا تقریبی‌اند.</p></div>
+<div><div class="panel detail" id="detail"><h3>یک بخش را انتخاب کنید</h3><p>فهرست اجزا را در پایین ببینید.</p></div><div class="panel" style="margin-top:12px"><h3 style="margin-top:0">اجزای مدل</h3><ul class="plist" id="plist"></ul></div></div></div></main>
+<script src="../atomic-spectrum/vendor/three.min.js"></script><script src="../atomic-spectrum/vendor/OrbitControls.js"></script><script src="maquette.js"></script><script src="view.js"></script>
+<script>
+const {T,CATALOG}=MAQ,id=new URLSearchParams(location.search).get('m')||'atlas5',c=CATALOG[id]||CATALOG.atlas5,$=i=>document.getElementById(i);
+$('sType').textContent=c.type+' · '+c.en;$('sName').textContent=c.name;$('toSim').href='simulator.html?m='+c.id;
+const S=MAQ.stage($('stage')),m=MAQ.load(c.id,S);m.frame();
+const plane=new T.Plane(new T.Vector3(0,0,-1),0);let sel=null;
+const lab=new T.Group();S.sc.add(lab);
+const lpos=(p,k,i)=>{const side=i%2?1:-1;p.lab.position.copy(p.at).add(new T.Vector3(...p.explode).multiplyScalar(k));p.lab.position.x+=side*m.height*(p.kind==='shell'?.2:.13);p.lab.position.z=m.height*.25};
+m.P.forEach((p,i)=>{p.mats.forEach(x=>{x.clippingPlanes=[plane]});
+ const s=MAQ.label(p.name.split(' (')[0],{h:m.height*.03,fs:34});p.lab=s;lpos(p,0,i);lab.add(s)});
+function paint(){const op=+$('op').value,pick=sel;m.P.forEach(p=>{const isSel=pick===p;let o=p.kind==='shell'?op:1;if(pick&&!isSel)o=Math.min(o,p.kind==='shell'?op*.4:.18);if(isSel)o=1;MAQ.setOpacity(p,o);MAQ.glow(p,isSel);p.mats.forEach(x=>x.clippingPlanes=$('clip').checked?[plane]:[]);p.lab.visible=$('lbl').checked&&(!pick||isSel||p.kind!=='shell')})}
+function pickPart(p){sel=p;paint();const d=$('detail');d.innerHTML='<h3><span class="dot" style="background:'+p.color+'"></span>'+p.name+'</h3><p>'+p.desc+'</p><p class="note">نوع: '+(p.kind==='shell'?'پوستهٔ بیرونی':'جزء داخلی')+'</p>';
+ [...$('plist').children].forEach((li,i)=>li.firstChild.classList.toggle('on',m.P[i]===p));const w=new T.Vector3();p.obj.updateMatrixWorld();w.copy(p.at).add(new T.Vector3(...p.explode).multiplyScalar(+$('exp').value));S.ctl.target.lerp(w,1);}
+m.P.forEach(p=>{const li=document.createElement('li'),b=document.createElement('button');b.innerHTML='<span class="dot" style="background:'+p.color+'"></span>'+p.name;b.onclick=()=>pickPart(p);li.append(b);$('plist').append(li)});
+$('all').onclick=()=>{sel=null;paint();[...$('plist').children].forEach(li=>li.firstChild.classList.remove('on'));m.frame()};
+['op','clip','lbl'].forEach(i=>$(i).addEventListener('input',paint));$('exp').oninput=()=>{m.explode(+$('exp').value);m.P.forEach((p,i)=>lpos(p,+$('exp').value,i))};
+const ray=new T.Raycaster(),pt=new T.Vector2();$('stage').addEventListener('click',e=>{const r=S.r.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,S.cam);let best=null,bd=1e9;m.P.forEach(p=>{const h=ray.intersectObject(p.obj,true);if(h.length&&h[0].distance<bd&&(p.kind!=='shell'||!m.P.some(q=>q.kind==='inner'&&ray.intersectObject(q.obj,true).length))){bd=h[0].distance;best=p}});if(best)pickPart(best)});
+paint();
+</script><script src="../guard.js"></script></body></html>

@@ -11,18 +11,18 @@ table{border-collapse:collapse;width:100%;font-size:.78rem}td,th{padding:3px 6px
 #sc{width:100%;border-radius:8px;border:1px solid #ffffff22}.warn{color:#ffd9a0;line-height:1.9;font-size:.86rem}.big{font-size:1.1rem;color:#fff}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<nav class="page-nav"><a href="index.html">← دانشنامه طیف اتمی</a>　|　<a href="periodic-table.html">جدول تناوبی</a>　|　<a href="lab.html">آزمایشگاه سه‌بعدی</a></nav>
+<nav class="page-nav"><a href="index.html">← دانشنامه طیف اتمی</a>　|　<a href="periodic-table.html">جدول تناوبی</a>　|　<a href="lab.html">آزمایشگاه سه‌بعدی</a>　|　<a href="compare-spectrum.html">مقایسه طیف</a>　|　<a href="orbital-lab.html">اوربیتال‌ها</a>　|　<a href="spectrometer-designer.html">طراحی طیف‌سنج</a>　|　<a href="stellar-detective.html">کارآگاه ستاره‌ای</a>　|　<a href="quantum-transitions.html">گذارها</a>　|　<a href="lab-cases.html">پرونده‌ها</a>　|　<a href="wavelength-explorer.html">طول موج</a>　|　</nav>
 <div class="wrap"><h1 style="margin:0">طیف‌سنج نشری (Atomic Emission Spectrometer)</h1><p style="color:#b9c3df;margin:4px 0">نام یک عنصر را بنویسید تا ببینید دستگاه چگونه نشر آن را تشخیص می‌دهد: برانگیختگی → نشر فوتون → شکاف → توری پراش → آشکارساز.</p>
 <div class="top"><input id="q" list="dl" placeholder="نام عنصر: سدیم، Neon، Hg …" autocomplete="off"><datalist id="dl"></datalist><button id="go">تحلیل نمونه ▶</button><span id="qs"></span></div>
-<div class="grid"><div><div id="stage"></div><p class="note" style="color:#909bbd;font-size:.76rem;margin:6px 0">توری پراش ۶۰۰ خط بر میلی‌متر، مرتبهٔ ۱. زوایا و طول‌موج‌ها واقعی‌اند؛ فاصله‌های دستگاه برای نمایش فشرده شده‌اند. بچرخانید و زوم کنید.</p></div>
-<div><div class="box" id="res"></div><div class="box"><h2>طیف ثبت‌شده توسط آشکارساز</h2><canvas id="sc" width="900" height="110"></canvas><div id="tb" style="margin-top:8px;max-height:210px;overflow:auto"></div></div></div></div>
+<div class="grid"><div><div id="stage"></div><p class="note" style="color:#909bbd;font-size:.76rem;margin:6px 0">توری ۶۰۰ خط بر میلی‌متر، تابش عمود و مرتبهٔ اول فرض شده است. زاویه از رابطه پراش محاسبه می‌شود؛ طول‌های هندسی شماتیک‌اند. فقط پرتوهایی که روی سطح محدود آشکارساز می‌افتند رسم می‌شوند.</p></div>
+<div><div class="box" id="res"></div><div class="box"><h2>طیف ثبت‌شده توسط آشکارساز</h2><canvas id="sc" width="900" height="110"></canvas><p class="note" style="color:#909bbd;font-size:.75rem">پنجرهٔ نمودار: ۲۰۰ تا ۹۰۰ نانومتر. خطوط UV/IR با خط‌چین خنثی نمایش داده می‌شوند، نه با رنگ قابل‌دیدن؛ خطوط بیرون از پنجره فقط در جدول می‌مانند.</p><div id="tb" style="margin-top:8px;max-height:210px;overflow:auto"></div></div></div></div>
 <div class="box" style="margin-top:4px"><h2>دستگاه چطور نشر عنصر را می‌فهمد؟</h2><ol>
 <li><b>برانگیختگی:</b> شعله، پلاسمای ICP (≈۶۰۰۰–۱۰۰۰۰ K)، قوس یا لولهٔ تخلیه به اتم‌های نمونه انرژی می‌دهد و الکترون‌ها به ترازهای بالاتر می‌روند.</li>
-<li><b>نشر:</b> الکترون پس از حدود ۱۰⁻⁸ ثانیه به تراز پایین‌تر برمی‌گردد و فوتونی با انرژی E = E<sub>بالا</sub> − E<sub>پایین</sub> = hc/λ می‌تاباند. چون ترازهای هر عنصر یکتاست، مجموعهٔ λ‌ها «اثر انگشت» آن است.</li>
+<li><b>نشر:</b> در یک گذار تابشی، فوتونی با انرژی E = E<sub>بالا</sub> − E<sub>پایین</sub> = hc/λ گسیل می‌شود. عمر حالت برانگیخته به نوع گذار وابسته است؛ ۱۰⁻⁸ ثانیه فقط یک مرتبه بزرگی نمونه برای برخی گذارهای مجاز است.</li>
 <li><b>شکاف ورودی و عدسی:</b> نور باریک و موازی می‌شود تا خطوط تیز بمانند.</li>
-<li><b>پاشنده (توری پراش یا منشور):</b> طبق d·sinθ = mλ هر طول‌موج در زاویهٔ مخصوص خود منحرف می‌شود (در شکل: پرتوهای رنگی).</li>
-<li><b>آشکارساز (CCD یا PMT):</b> محل برخورد پرتو ⇒ طول‌موج؛ ارتفاع سیگنال ⇒ شدت ⇒ غلظت عنصر (قانون کالیبراسیون).</li>
-<li><b>شناسایی:</b> نرم‌افزار خطوط اندازه‌گیری‌شده را با پایگاه داده (مثل NIST ASD) مقایسه می‌کند؛ اگر چند خط قوی یک عنصر هم‌زمان دیده شود، حضور آن تأیید می‌شود.</li></ol></div></div>
+<li><b>پاشنده:</b> برای توری با تابش عمود، d·sinθ = mλ است؛ در حالت کلی زاویه تابش نیز وارد معادله می‌شود. رنگ فقط برای طول موج مرئی معنای دیداری دارد؛ UV و IR را نمی‌توان با رنگ واقعی چشم نشان داد.</li>
+<li><b>آشکارساز (CCD یا PMT):</b> محل برخورد به طول موج کالیبره‌شده نگاشت می‌شود. شدت سیگنال به‌تنهایی غلظت نیست؛ برای غلظت به کالیبراسیون و کنترل تداخل‌ها نیاز است.</li>
+<li><b>شناسایی:</b> چند خط مشاهده‌شده با خطوط مرجع همان گونه و مرحله یونش مقایسه می‌شوند. هم‌پوشانی خطوط و شرایط منبع باید بررسی شوند؛ یک یا چند خط به‌تنهایی بدون کالیبراسیون و کنترل تداخل، اثبات قطعی نیست.</li></ol><p class="warn">دامنه داده: خطوط عناصر در این نسخه یک زیرمجموعه آموزشی (۳۸ عنصر با خطوط نمونه؛ هیدروژن جداگانه از رابطه ریدبرگ محاسبه می‌شود) است. اعداد شدت ۱ تا ۱۰ شاخص نمایشی‌اند، نه شدت مطلق یا داده قابل استفاده برای محاسبه غلظت. برای کار پژوهشی، گونه/مرحله یونش و داده‌های به‌روز را مستقیماً از NIST ASD انتخاب کنید.</p></div></div>
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="data/elements.js"></script><script src="evan3d.js"></script>
 <script>
 const {T}=EV,$=i=>document.getElementById(i),f=(v,d=2)=>(+v).toFixed(d),D=1e6/600; // grating period d (nm)
@@ -36,36 +36,37 @@ function run(e){cur=e;const ln=EV.lines(e.s);location.hash=e.s;const w=S.reset()
  const fl=new T.Mesh(new T.ConeGeometry(.7,3,20),new T.MeshBasicMaterial({color:gc,transparent:true,opacity:.85}));fl.position.set(-14,.2,0);w.add(fl);const hs=new T.Sprite(new T.SpriteMaterial({map:EV.dot(),color:gc,transparent:true,blending:T.AdditiveBlending}));hs.scale.set(9,9,1);hs.position.set(-14,.2,0);w.add(hs);
  S.ticks.push(t=>{fl.scale.set(1+.06*Math.sin(t*9),1+.1*Math.sin(t*7),1+.06*Math.cos(t*8))});
  const lb=(t,x,y,z,c)=>{const l=EV.label(t,{h:.8,color:c||'#cfe0ff'});l.position.set(x,y,z);w.add(l)};
- lb('① نمونه + برانگیختگی',-14,3.6,0);lb('② شکاف',-8,2.6,0);lb('③ توری پراش',-2,3.2,0);lb('④ آشکارساز CCD',10,3.2,-9);
+ lb('① نمونه + برانگیختگی',-14,3.6,0);lb('② شکاف',-8,2.6,0);lb('عدسی هم‌گرا / موازی‌ساز',-5.1,2.8,0);lb('③ توری پراش',-2,3.2,0);lb('عدسی کانونی',4.2,2.8,0);lb('④ آشکارساز CCD',10,3.2,-9);
  // slit
  [-1,1].forEach(s=>{const b=new T.Mesh(new T.BoxGeometry(.2,2.4,1.4),new T.MeshStandardMaterial({color:0x777f99}));b.position.set(-8,0,s*(.15+.7));w.add(b)});
- // lens-ish beam
- const beam=new T.Mesh(new T.CylinderGeometry(.08,.08,12,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6}));beam.rotation.z=Math.PI/2;beam.position.set(-8,0,0);w.add(beam);
+ // Collimating and camera lenses (schematic thin-lens elements)
+ const lensMat=new T.MeshPhysicalMaterial({color:0x8edcff,transparent:true,opacity:.22,roughness:.08,metalness:0,transmission:.25,side:T.DoubleSide});
+ [-5.1,4.2].forEach(xp=>{const lens=new T.Mesh(new T.SphereGeometry(1,24,16),lensMat.clone());lens.scale.set(.22,1.55,1.55);lens.position.set(xp,0,0);w.add(lens)});
+ const beam=new T.Mesh(new T.CylinderGeometry(.08,.08,12,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.35}));beam.rotation.z=Math.PI/2;beam.position.set(-8,0,0);w.add(beam);
  // grating (striped plate)
  const cv=document.createElement('canvas');cv.width=256;cv.height=256;const x=cv.getContext('2d');x.fillStyle='#223';x.fillRect(0,0,256,256);x.fillStyle='#8cf';for(let i=0;i<256;i+=4)x.fillRect(i,0,1.5,256);
  const gr=new T.Mesh(new T.BoxGeometry(.25,4,4),new T.MeshStandardMaterial({map:new T.CanvasTexture(cv),transparent:true,opacity:.9}));gr.position.set(-2,0,0);w.add(gr);
  // detector
  const det=new T.Mesh(new T.BoxGeometry(.3,2.2,22),new T.MeshStandardMaterial({color:0x20263f,metalness:.4}));det.position.set(10,0,0);w.add(det);
  const x0=-2,xd=10,zs=[];
- const ray=(nm,I)=>{const th=Math.asin(Math.min(.99,nm/D)),zt=(xd-x0)*Math.tan(th),c=new T.Color(EV.hex(nm)),p=[new T.Vector3(x0,0,0),new T.Vector3(xd,0,zt)];
-  w.add(new T.Line(new T.BufferGeometry().setFromPoints(p),new T.LineBasicMaterial({color:c,transparent:true,opacity:.35+.65*I/10})));
+ const ray=(nm,I)=>{const ratio=nm/D;if(!Number.isFinite(ratio)||ratio<0||ratio>=1)return[null,null,ratio===1?'زاویهٔ مماسی؛ روی آشکارساز محدود ثبت نمی‌شود':'مرتبهٔ اول ناممکن (λ>d)'];const th=Math.asin(ratio),zt=(xd-x0)*Math.tan(th);if(Math.abs(zt)>10.5)return[th,zt,'خارج از سطح آشکارساز'];const visible=nm>=380&&nm<=750,c=new T.Color(visible?EV.hex(nm):0x9aa4b2),p=[new T.Vector3(x0,0,0),new T.Vector3(4.2,0,zt*.5),new T.Vector3(xd,0,zt)],line=new T.Line(new T.BufferGeometry().setFromPoints(p),visible?new T.LineBasicMaterial({color:c,transparent:true,opacity:.35+.65*I/10}):new T.LineDashedMaterial({color:c,transparent:true,opacity:.45,dashSize:.35,gapSize:.22}));if(!visible)line.computeLineDistances();w.add(line);
   const h=.4+I*.28,bar=new T.Mesh(new T.BoxGeometry(.25,h,.16),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.8}));bar.position.set(xd+.2,1.1+h/2,zt);w.add(bar);
-  const ph=new T.Mesh(new T.SphereGeometry(.14,10,8),new T.MeshBasicMaterial({color:c}));w.add(ph);pulses.push([ph,zt,Math.random()]);return[th,zt]};
+  const ph=new T.Mesh(new T.SphereGeometry(.14,10,8),new T.MeshBasicMaterial({color:c}));w.add(ph);pulses.push([ph,zt,Math.random()]);return[th,zt,'ثبت‌شدنی']};
  const dirs=L.map(([n,i])=>[n,i,...ray(n,i)]);
  const zero=new T.Mesh(new T.SphereGeometry(.3,12,10),new T.MeshBasicMaterial({color:0xffffff}));zero.position.set(xd,0,0);w.add(zero);lb('مرتبهٔ صفر (سفید)',xd+3.8,.6,0,'#fff');
- st.slice(0,4).forEach(([n,i])=>{const z=(xd-x0)*Math.tan(Math.asin(Math.min(.99,n/D)));lb(f(n,1)+' nm',xd+3.6,1.8+i*.28,z,EV.hex(n))});
+ st.filter(([n])=>n<=D&&Math.abs((xd-x0)*Math.tan(Math.asin(n/D)))<=10.5).slice(0,4).forEach(([n,i])=>{const z=(xd-x0)*Math.tan(Math.asin(n/D));lb(f(n,1)+' nm',xd+3.6,1.8+i*.28,z,EV.region(n)==='مرئی'?EV.hex(n):'#cbd5e1')});
  S.ticks.push(t=>pulses.forEach(([p,z,o])=>{const u=((t*.35+o)%1);p.position.set(-2+12*u,0,z*u)}));
  S.cam.position.set(-2,15,36);S.ctl.target.set(-1,0,-1);S.ctl.update();
  // outputs
  const sorted=L.slice().sort((a,b)=>a[0]-b[0]);let mind=1e9,pair=null;for(let i=1;i<sorted.length;i++){const d=sorted[i][0]-sorted[i-1][0];if(d<mind){mind=d;pair=[sorted[i-1][0],sorted[i][0]]}}
  let h=`<h2>نتیجه: <span class="big">${e.f} (${e.s})</span></h2>`;
- if(!ln)h+='<p class="warn">داده‌ٔ خطوط نشری این عنصر هنوز در پایگاه داخلی این نسخه نیست؛ دستگاه روی آن کار می‌کند ولی نمایش خطوط نیاز به افزودن داده (NIST ASD) دارد.</p>';
- else{const top=st[0],vis=L.filter(a=>a[0]>=380&&a[0]<=750).length,E=EV.eV(top[0]);
-  h+=`<p style="margin:0;line-height:2;font-size:.88rem">قوی‌ترین خط: <b style="color:${EV.hex(top[0])}">${f(top[0],2)} nm</b> (${EV.region(top[0])}) · E=hc/λ=${f(E,3)} eV<br>${L.length} خط نمونه، ${vis} خط مرئی. زاویهٔ پراش خط قوی: θ=asin(λ/d)=<b>${f(Math.asin(top[0]/D)*180/Math.PI,2)}°</b><br>`+(pair&&mind<3?`نزدیک‌ترین جفت خط: ${f(pair[0],2)} و ${f(pair[1],2)} nm (Δλ=${f(mind,2)} nm) ⇒ توان تفکیک لازم R=λ/Δλ ≈ <b>${Math.round(pair[0]/mind)}</b><br>`:'')+`روش معمول: ${METH[e.c]}</p>`}
+ if(!ln)h+='<p class="warn">داده‌ٔ خطوط نشری این عنصر هنوز در پایگاه داخلی این نسخه نیست؛ برای نمایش معتبر باید داده همان گونه و مرحله یونش از NIST ASD افزوده شود.</p>';
+ else{const top=st[0],vis=L.filter(a=>a[0]>=380&&a[0]<=750).length,uv=L.filter(a=>a[0]<380).length,ir=L.filter(a=>a[0]>750).length,E=EV.eV(top[0]),topDir=dirs.find(d=>d[0]===top[0]),angle=topDir&&topDir[2]!=null?f(topDir[2]*180/Math.PI,2)+'°':'در مرتبهٔ اول/سطح آشکارساز ثبت نمی‌شود';
+  h+=`<p style="margin:0;line-height:2;font-size:.88rem">قوی‌ترین خط: <b style="color:${EV.region(top[0])==='مرئی'?EV.hex(top[0]):'#d6d9e5'}">${f(top[0],2)} nm</b> (${EV.region(top[0])}) · E=hc/λ=${f(E,3)} eV<br>${L.length} خط نمونه: ${vis} مرئی، ${uv} فرابنفش و ${ir} فروسرخ. زاویهٔ پراش خط قوی: <b>${angle}</b><br>`+(pair&&mind<3?`نزدیک‌ترین جفت خط: ${f(pair[0],2)} و ${f(pair[1],2)} nm (Δλ=${f(mind,2)} nm) ⇒ R ایده‌آل لازم≈<b>${Math.round(pair[0]/mind)}</b>؛ این مقدار تضمین تفکیک واقعی نیست.<br>`:'')+`روش معمول: ${METH[e.c]}</p>`}
  $('res').innerHTML=h;const c=$('sc').getContext('2d');c.fillStyle='#05060c';c.fillRect(0,0,900,110);if(ln)c.drawImage(EV.specCanvas(ln,900,110,200,900),0,0);
- $('tb').innerHTML=ln?'<table><tr><th>رنگ</th><th>λ (nm)</th><th>زاویه θ</th><th>موقعیت روی آشکارساز</th><th>شدت</th></tr>'+dirs.sort((a,b)=>a[0]-b[0]).map(([n,i,th,z])=>`<tr><td><span class="sw" style="background:${EV.hex(n)}"></span></td><td dir="ltr">${f(n,2)}</td><td dir="ltr">${f(th*180/Math.PI,2)}°</td><td dir="ltr">${f(z,2)}</td><td>${'█'.repeat(Math.round(i))}</td></tr>`).join('')+'</table>':''}
+ $('tb').innerHTML=ln?'<table><tr><th>نمایش</th><th>λ (nm)</th><th>ناحیه</th><th>زاویه θ</th><th>موقعیت روی آشکارساز</th><th>شدت نسبی</th></tr>'+dirs.sort((a,b)=>a[0]-b[0]).map(([n,i,th,z,status])=>`<tr><td><span class="sw" style="background:${EV.region(n)==='مرئی'?EV.hex(n):'#64748b'}"></span></td><td dir="ltr">${f(n,2)}</td><td>${EV.region(n)}</td><td dir="ltr">${th==null?'—':f(th*180/Math.PI,2)+'°'}</td><td dir="ltr">${z==null?'—':f(z,2)}</td><td>${status||'—'} · ${'█'.repeat(Math.round(i))}</td></tr>`).join('')+'</table>':''}
 function go(){const e=EV.el($('q').value);$('qs').textContent=e?'':'عنصر پیدا نشد؛ نام فارسی/انگلیسی یا نماد را بنویسید.';if(e)run(e)}
 $('go').onclick=go;$('q').addEventListener('keydown',ev=>{if(ev.key==='Enter')go()});$('q').addEventListener('change',go);
 ['Na','Hg','Ne','He','H','Ca'].forEach(s=>{const b=document.createElement('button');b.className='q';b.textContent=s;b.onclick=()=>{$('q').value=EV.el(s).f;run(EV.el(s))};$('qs').before(b)});
 const h0=EV.el(location.hash.slice(1)||'Na');$('q').value=h0.f;run(h0);
-</script></body></html>
+</script><script src="../guard.js"></script></body></html>

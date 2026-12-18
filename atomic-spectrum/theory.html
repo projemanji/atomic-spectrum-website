@@ -1,148 +1,261 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="تئوری کامل طیف اتمی در ۱۴ بخش، همراه با رابطه‌ها، مثال‌ها و منابع معتبر.">
-<title>تئوری؛ مسیرهای شناخت دنیای اتم | دانشنامه طیف اتمی</title><link rel="stylesheet" href="styles.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theory.css"></head>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="تئوری طیف اتمی در ۱۳ بخش، همراه با رابطه‌ها، مثال‌ها و منابع معتبر." name="description"/>
+<title>تئوری؛ مسیرهای شناخت دنیای اتم | دانشنامه طیف اتمی</title><link href="styles.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="theory.css" rel="stylesheet"/><style>
+.layout{width:min(1320px,94%);margin:24px auto 60px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;align-items:start}
+.rail{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:#10152a;border:1px solid #a8b4ff30;border-radius:14px;padding:14px}
+.rail h2{font-size:.95rem;margin:0 0 10px}.rail ol{margin:0;padding-right:20px}.rail li{margin:4px 0}.rail a{color:#bfc9e5;text-decoration:none;font-size:.78rem}.rail a.active{color:#8eeaff;font-weight:800}
+.reading{min-width:0}.sec{display:none;opacity:0;transform:translateY(12px);transition:opacity .32s ease,transform .32s ease;background:linear-gradient(145deg,#11172c,#090d1c);border:1px solid #a8b4ff30;border-radius:17px;padding:clamp(16px,3vw,30px);max-height:calc(100vh - 150px);overflow:auto;overscroll-behavior:contain}.sec.active{display:block;opacity:1;transform:translateY(0)}.sec header{display:flex;align-items:center;gap:12px}.sec header h2{margin:0}.chapter-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 18px}.chapter-controls button{border:1px solid #a6b5ff66;background:#5c48bd;color:white;border-radius:10px;padding:9px 16px;font:600 .85rem Vazirmatn;cursor:pointer}.chapter-controls button:disabled{opacity:.35;cursor:not-allowed}.chapter-count{color:#9eafd1;font-size:.8rem}.chapter-progress{height:5px;background:#ffffff16;border-radius:99px;overflow:hidden;margin-bottom:12px}.chapter-progress span{display:block;height:100%;background:linear-gradient(90deg,#4ecbdf,#a18bff);transition:width .3s}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.rail{position:relative;top:auto;max-height:170px}.rail ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 15px}.sec{max-height:calc(100vh - 310px)}}
+@media(prefers-reduced-motion:reduce){.sec{transition:none}}
+.theory-hero{min-height:22vh}.theory-hero .inner{padding:24px 0}.layout{margin-top:0;padding-top:16px}
+</style>
+</head>
 <body><nav class="page-nav"><a href="index.html">← بازگشت به صفحه اصلی</a>　|　<a href="references.html">منابع و تطابق</a></nav>
-<main><section class="theory-hero"><div class="inner"><span class="eyebrow">THEORY</span><h1>مسیرهای شناخت دنیای اتم</h1><p>چهارده بخش پیوسته، از مدل‌های اتم و اوربیتال‌ها تا فوتون، خطوط نشری و سری‌های هیدروژن. زیر هر بخش، سه منبع برای مطالعه بیشتر آمده است.</p></div></section>
-<div class="layout"><aside class="rail" aria-label="فهرست بخش‌ها"><h2>فهرست بخش‌ها</h2><ol id="toc"><li><a href="#introduction">آشنایی با طیف اتمی</a></li><li><a href="#atom-3d">مدل سه‌بعدی ساختار اتم</a></li><li><a href="#orbitals">اوربیتال‌های اتمی</a></li><li><a href="#bohr-model">مدل اتمی بور</a></li><li><a href="#emission-lines">قوانین و ویژگی‌های خطوط نشری</a></li><li><a href="#glossary">واژه‌نامه</a></li><li><a href="#photon">فوتون و انرژی نور</a></li><li><a href="#energy-relations">روابط انرژی، فرکانس و طول موج</a></li><li><a href="#mass-spectrometry">طیف‌سنج جرمی</a></li><li><a href="#applications">کاربرد نشر خطی</a></li><li><a href="#wavelength">طول موج و نماد لاندا</a></li><li><a href="#planck">ثابت پلانک و کوانتیده‌بودن انرژی</a></li><li><a href="#fact-check">راستی‌آزمایی علمی</a></li><li><a href="#hydrogen-series">سری‌های طیفی اتم هیدروژن</a></li></ol></aside>
-<div class="reading"><article class="sec" id="introduction"><header><span class="num">۱</span><h2>آشنایی با طیف اتمی</h2></header>
+<main><section class="theory-hero"><div class="inner"><span class="eyebrow">THEORY</span><h1>مسیرهای شناخت دنیای اتم</h1><p>سیزده بخش پیوسته، از ساختار اتم و اوربیتال‌ها تا فوتون، خطوط نشری و سری‌های هیدروژن. مدل بور به‌عنوان زیرشاخهٔ ساختار اتم در صفحهٔ مستقل آن ارائه شده است.</p></div></section>
+<div class="layout"><aside aria-label="فهرست بخش‌ها" class="rail"><h2>فهرست بخش‌ها</h2><ol id="toc"><li><a href="#introduction">آشنایی با طیف اتمی</a></li><li><a href="#atom-3d">مدل سه‌بعدی ساختار اتم</a></li><li><a href="#orbitals">اوربیتال‌های اتمی</a></li><li><a href="#emission-lines">قوانین و ویژگی‌های خطوط نشری</a></li><li><a href="#glossary">واژه‌نامه</a></li><li><a href="#photon">فوتون و انرژی نور</a></li><li><a href="#energy-relations">روابط انرژی، فرکانس و طول موج</a></li><li><a href="#mass-spectrometry">طیف‌سنج جرمی</a></li><li><a href="#applications">کاربرد نشر خطی</a></li><li><a href="#wavelength">طول موج و نماد لاندا</a></li><li><a href="#planck">ثابت پلانک و کوانتیده‌بودن انرژی</a></li><li><a href="#fact-check">راستی‌آزمایی علمی</a></li><li><a href="#hydrogen-series">سری‌های طیفی اتم هیدروژن</a></li></ol></aside>
+<div class="reading"><div class="chapter-progress"><span id="chapterProgress" style="width:7.14%"></span></div><div class="chapter-controls"><button id="prevChapter" type="button">→ فصل قبلی</button><span class="chapter-count" id="chapterCount">فصل ۱ از ۱۳</span><button id="nextChapter" type="button">فصل بعدی ←</button></div><article class="sec" id="introduction"><header><span class="num">1</span><h2>آشنایی با طیف اتمی</h2></header>
 <p class="lead">طیف اتمی اثر انگشت نوری اتم‌هاست: هر عنصر فقط در طول موج‌های مشخصی نور گسیل یا جذب می‌کند.</p><p>انرژی الکترون‌ها در اتم گسسته (کوانتیده) است؛ یعنی الکترون فقط می‌تواند در ترازهای انرژی معین باشد، نه در هر مقدار دلخواه. وقتی الکترونی از تراز بالاتر (E₂) به تراز پایین‌تر (E₁) می‌رود، اختلاف انرژی به شکل یک فوتون آزاد می‌شود. چون ترازهای انرژی هر عنصر مخصوص همان عنصر است، مجموعه طول موج‌های آن هم منحصربه‌فرد است و برای شناسایی عنصر به کار می‌رود.</p><div class="formula">ΔE = E₂ − E₁ = hν = hc/λ</div><p>سه نوع طیف را باید از هم جدا کرد: <b>طیف پیوسته</b> (جسم جامد یا گاز بسیار چگال و داغ؛ همه طول موج‌ها)، <b>طیف نشری خطی</b> (گاز رقیق برانگیخته؛ چند خط روشن روی زمینه تاریک) و <b>طیف جذبی</b> (نور پیوسته‌ای که از گاز سردتر می‌گذرد؛ خطوط تیره دقیقاً در طول موج‌های نشری همان گاز). این سه حالت را کیرشهوف در حدود سال ۱۸۵۹ توصیف کرد.</p>
- <p>در تاریخ، فراونهوفر در ۱۸۱۴ خطوط تیره طیف خورشید را فهرست کرد؛ بونزن و کیرشهوف با طیف‌سنجی شعله، سزیم (۱۸۶۰) و روبیدیم (۱۸۶۱) را کشف کردند؛ و هلیوم نخست در ۱۸۶۸ از خطوط طیف خورشید شناخته شد، حدود ۲۷ سال پیش از جداسازی آن روی زمین (۱۸۹۵).</p>
- <p class="note">خط نشری و خط جذبیِ یک گذار مشخص، طول موج یکسان دارند؛ فقط جهت گذار فرق می‌کند (رفتن به تراز بالاتر یا بازگشت به تراز پایین‌تر).</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Emission_spectrum" target="_blank" rel="noopener noreferrer">Wikipedia — Emission spectrum</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://www.britannica.com/science/spectroscopy" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica — Spectroscopy</a><span dir="ltr">britannica.com</span></li><li><a href="https://physics.nist.gov/PhysRefData/ASD/Html/help.html" target="_blank" rel="noopener noreferrer">NIST ASD — راهنما و معرفی پایگاه</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
+<p>در تاریخ، فراونهوفر در ۱۸۱۴ خطوط تیره طیف خورشید را فهرست کرد؛ بونزن و کیرشهوف با طیف‌سنجی شعله، سزیم (۱۸۶۰) و روبیدیم (۱۸۶۱) را کشف کردند؛ و هلیوم نخست در ۱۸۶۸ از خطوط طیف خورشید شناخته شد، حدود ۲۷ سال پیش از جداسازی آن روی زمین (۱۸۹۵).</p>
+<p class="note">خط نشری و خط جذبیِ یک گذار مشخص، طول موج یکسان دارند؛ فقط جهت گذار فرق می‌کند (رفتن به تراز بالاتر یا بازگشت به تراز پایین‌تر).</p>
+<h3>فوتون، گسیل، طول موج و فرکانس</h3>
+<ul class="simple-list">
+<li><b>فوتون:</b> کوانتوم یا بستهٔ گسستهٔ انرژی تابش الکترومغناطیسی است.</li>
+<li><b>گسیل (نشر):</b> آزادشدن فوتون هنگام گذار از حالت پرانرژی‌تر به حالت کم‌انرژی‌تر است.</li>
+<li><b>طول موج (λ):</b> فاصلهٔ دو نقطهٔ هم‌فاز متوالی موج است.</li>
+<li><b>فرکانس (ν):</b> تعداد نوسان‌های کامل موج در هر ثانیه است و با هرتز (Hz) بیان می‌شود.</li>
+</ul>
+<p>در خلأ، طول موج و فرکانس نسبت وارون دارند؛ در نتیجه فوتون با طول موج کوتاه‌تر، فرکانس و انرژی بیشتری دارد.</p>
+<div class="formula">c = λν　　E = hν = hc/λ　　|ΔE| = hν</div>
+<p>در این روابط، c سرعت نور در خلأ و h ثابت پلانک است. هنگام گسیل، انرژی اتم کاهش می‌یابد و فوتون انرژی متناظر با اختلاف دو حالت را حمل می‌کند؛ در جذب، همین مقدار انرژی از فوتون دریافت می‌شود.</p>
+
+<h3>از برانگیختگی تا ثبت طیف</h3>
+<p>در یک منبع نوری، انرژی می‌تواند از راه گرما، برخورد الکترونی، تخلیه الکتریکی یا جذب فوتون به اتم‌ها و یون‌ها منتقل شود. پس از برانگیختگی، سامانه می‌تواند از راه گذارهای تابشی یا برخوردی به حالت‌های کم‌انرژی‌تر بازگردد. فقط گذارهای تابشیِ مجاز یا به‌اندازه کافی محتمل، فوتون‌هایی با انرژی‌های مشخص تولید می‌کنند. بنابراین طیف واقعی به ساختار ترازها، احتمال گذار، جمعیت حالت‌ها و شرایط منبع وابسته است.</p>
+<p>در گاز رقیق، برخورد و برهم‌کنش میان ذرات کمتر است و خطوط جداگانه دیده می‌شوند. در جامد داغ یا گاز چگال، برهم‌کنش‌ها و پهن‌شدگی می‌توانند خطوط را به هم نزدیک کنند تا طیفی تقریباً پیوسته بسازند. طیف جذبی نیز هنگامی شکل می‌گیرد که تابش زمینه از گاز یا ماده‌ای با جمعیت مناسب در ترازهای پایین‌تر عبور کند؛ شدت خطوط جذبی به دما، چگالی، طول مسیر و شرایط انتقال تابش وابسته است.</p>
+<h3>عنصر، اتم خنثی و یون یکسان نیستند</h3>
+<p>خطوط متعلق به یک عنصر، با مرحله یونش آن نیز تغییر می‌کنند. برای نمونه، H I به اتم خنثی هیدروژن و H II به یون هیدروژن (پروتون) اشاره دارد؛ He I هلیوم خنثی و He II هلیوم یک‌بار یونیده است. هنگام شناسایی طیف باید گونه دقیق، یعنی عنصر و مرحله یونش، ثبت شود. همچنین طیف مولکولی با طیف اتمی یکی نیست: مولکول‌ها علاوه بر ترازهای الکترونی، ترازهای ارتعاشی و چرخشی دارند.</p>
+<p class="note">قاعده آموزشی این دانشنامه: مثال‌های هیدروژن برای آموزش مدل بور و سری ریدبرگ استفاده می‌شوند؛ داده‌ها و نتیجه‌گیری‌های مربوط به عناصر دیگر باید بر خطوط اندازه‌گیری‌شده یا داده‌های مرجع همان اتم/یون متکی باشند.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Emission_spectrum" rel="noopener noreferrer" target="_blank">Wikipedia — Emission spectrum</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://www.britannica.com/science/spectroscopy" rel="noopener noreferrer" target="_blank">Encyclopaedia Britannica — Spectroscopy</a><span dir="ltr">britannica.com</span></li><li><a href="https://physics.nist.gov/PhysRefData/ASD/Html/help.html" rel="noopener noreferrer" target="_blank">NIST ASD — راهنما و معرفی پایگاه</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://physics.nist.gov/asd" rel="noopener noreferrer" target="_blank">NIST — Atomic Spectra Database</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://openstax.org/books/college-physics-2e/pages/29-3-photon-energies-and-the-electromagnetic-spectrum" rel="noopener noreferrer" target="_blank">OpenStax — Photon Energies and the Electromagnetic Spectrum</a><span dir="ltr">openstax.org</span></li><li><a href="https://physics.nist.gov/cuu/Constants/" rel="noopener noreferrer" target="_blank">NIST — Fundamental Physical Constants</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
 <a class="more" href="introduction.html">صفحه موضوع</a></article>
-<article class="sec" id="atom-3d"><header><span class="num">۲</span><h2>مدل سه‌بعدی ساختار اتم</h2></header>
+<article class="sec" id="atom-3d"><header><span class="num">2</span><h2>مدل سه‌بعدی ساختار اتم</h2></header>
 <p class="lead">مدل اتم در حدود یک قرن از کره توپر به ابر احتمال رسید؛ هر مدل بخشی از مشاهدات را توضیح می‌دهد.</p><dl class="timeline">
- <dt>دالتون، ۱۸۰۳</dt><dd>اتم ذره‌ای کروی، توپر و تقسیم‌ناپذیر است و هر عنصر اتم‌های مخصوص خود را دارد.</dd>
- <dt>تامسون، ۱۸۹۷ و ۱۹۰۴</dt><dd>الکترون در ۱۸۹۷ کشف شد. مدل «کیک کشمشی» (۱۹۰۴) الکترون‌ها را درون کره‌ای با بار مثبت پخش‌شده قرار می‌دهد.</dd>
- <dt>رادرفورد، ۱۹۱۱</dt><dd>آزمایش گایگر و مارسدن (۱۹۰۹) نشان داد بیشتر ذره‌های آلفا از ورقه طلا مستقیم می‌گذرند و تعداد اندکی با زاویه بزرگ پراکنده می‌شوند. نتیجه: بار مثبت و تقریباً همه جرم در هسته‌ای بسیار کوچک و چگال است.</dd>
- <dt>بور، ۱۹۱۳</dt><dd>الکترون در ترازهای انرژی گسسته؛ توضیح خطوط هیدروژن.</dd>
- <dt>کوانتومی، ۱۹۲۵–۱۹۲۶</dt><dd>هایزنبرگ و شرودینگر: الکترون با تابع موج توصیف می‌شود و مربع آن، چگالی احتمال حضور را می‌دهد.</dd></dl>
- <p>اندازه‌ها: شعاع اتم از مرتبه ۱۰⁻¹⁰ متر و شعاع هسته از مرتبه ۱۰⁻¹⁵ متر است؛ نسبت قطرها حدود ۱۰⁴ تا ۱۰⁵ است. به همین دلیل در تصویرهای آموزشی هسته ناچار بزرگ‌نمایی می‌شود و اتم، بیشتر فضایی خالی از ماده است که ابر الکترونی آن را پر می‌کند.</p>
- <p class="note">«مدار» در مدل کوانتومی مسیر حرکت نیست. نمایش ابری یا نقطه‌ای در آزمایشگاه سه‌بعدی، توزیع احتمال را نشان می‌دهد، نه مسیر.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Rutherford_model" target="_blank" rel="noopener noreferrer">Wikipedia — Rutherford model</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Plum_pudding_model" target="_blank" rel="noopener noreferrer">Wikipedia — Plum pudding model</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://www.britannica.com/science/atom" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica — Atom</a><span dir="ltr">britannica.com</span></li></ol></footer>
+<dt>دالتون، ۱۸۰۳</dt><dd>اتم ذره‌ای کروی، توپر و تقسیم‌ناپذیر است و هر عنصر اتم‌های مخصوص خود را دارد.</dd>
+<dt>تامسون، ۱۸۹۷ و ۱۹۰۴</dt><dd>الکترون در ۱۸۹۷ کشف شد. مدل «کیک کشمشی» (۱۹۰۴) الکترون‌ها را درون کره‌ای با بار مثبت پخش‌شده قرار می‌دهد.</dd>
+<dt>رادرفورد، ۱۹۱۱</dt><dd>آزمایش گایگر و مارسدن (۱۹۰۹) نشان داد بیشتر ذره‌های آلفا از ورقه طلا مستقیم می‌گذرند و تعداد اندکی با زاویه بزرگ پراکنده می‌شوند. نتیجه: بار مثبت و تقریباً همه جرم در هسته‌ای بسیار کوچک و چگال است.</dd>
+<dt>بور، ۱۹۱۳</dt><dd>الکترون در ترازهای انرژی گسسته؛ توضیح خطوط هیدروژن.</dd>
+<dt>کوانتومی، ۱۹۲۵–۱۹۲۶</dt><dd>هایزنبرگ و شرودینگر: الکترون با تابع موج توصیف می‌شود و مربع آن، چگالی احتمال حضور را می‌دهد.</dd></dl>
+<p class="note">زیرشاخهٔ این بخش: <a href="bohr-model.html">مدل اتمی بور</a>؛ این مدل برای توضیح ترازهای انرژی و طیف هیدروژن بررسی می‌شود.</p>
+<p>اندازه‌ها: شعاع اتم از مرتبه ۱۰⁻¹⁰ متر و شعاع هسته از مرتبه ۱۰⁻¹⁵ متر است؛ نسبت قطرها حدود ۱۰⁴ تا ۱۰⁵ است. به همین دلیل در تصویرهای آموزشی هسته ناچار بزرگ‌نمایی می‌شود و اتم، بیشتر فضایی خالی از ماده است که ابر الکترونی آن را پر می‌کند.</p>
+<p class="note">«مدار» در مدل کوانتومی مسیر حرکت نیست. نمایش ابری یا نقطه‌ای در آزمایشگاه سه‌بعدی، توزیع احتمال را نشان می‌دهد، نه مسیر.</p>
+
+<h3>پنج تصویر تاریخی و دامنه اعتبار آن‌ها</h3>
+<ul class="simple-list">
+<li><b>دالتون:</b> اتم را واحدی بنیادی و تقسیم‌ناپذیر در واکنش‌های شیمیایی می‌دید؛ وجود الکترون، هسته و ایزوتوپ‌ها در آن مدل شناخته نشده بود.</li>
+<li><b>تامسون:</b> پس از کشف الکترون، بار مثبت را در حجمی گسترده و الکترون‌ها را درون آن فرض کرد. این مدل هسته متمرکز را پیش‌بینی نمی‌کرد.</li>
+<li><b>رادرفورد:</b> پراکندگی ذرات آلفا نشان داد بار مثبت و بیشتر جرم اتم در هسته‌ای کوچک متمرکز است. مدل کلاسیکی او به‌تنهایی پایداری اتم و خطوط گسسته را توضیح نمی‌داد.</li>
+<li><b>بور:</b> برای هیدروژن و گونه‌های تک‌الکترونی، ترازهای انرژی گسسته و خطوط طیفی را توضیح داد؛ مدارهای آن تصویر تاریخی‌اند، نه مسیرهای کوانتومی واقعی.</li>
+<li><b>مدل کوانتومی:</b> حالت الکترون با تابع موج و احتمال نتایج اندازه‌گیری توصیف می‌شود. شکل ابر به حالت کوانتومی، اتم/یون و تقریب محاسباتی وابسته است.</li>
+</ul>
+<p>در نمایش سه‌بعدی، اندازه هسته، فاصله الکترون‌ها و ضخامت مدارها معمولاً برای دیده‌شدن تغییر مقیاس داده می‌شوند. هر تصویر باید صریحاً مشخص کند کدام ابعاد واقعی، کدام‌ها نرمال‌شده و کدام‌ها صرفاً شماتیک‌اند. نقاط یک ابر احتمال به معنای ذراتی نیستند که همگی در یک لحظه روی مسیرهای مشخص حرکت کنند.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Rutherford_model" rel="noopener noreferrer" target="_blank">Wikipedia — Rutherford model</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Plum_pudding_model" rel="noopener noreferrer" target="_blank">Wikipedia — Plum pudding model</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://www.britannica.com/science/atom" rel="noopener noreferrer" target="_blank">Encyclopaedia Britannica — Atom</a><span dir="ltr">britannica.com</span></li></ol></footer>
 <a class="more" href="atom-3d.html">صفحه موضوع</a></article>
-<article class="sec" id="orbitals"><header><span class="num">۳</span><h2>اوربیتال‌های اتمی</h2></header>
+<article class="sec" id="orbitals"><header><span class="num">3</span><h2>اوربیتال‌های اتمی</h2></header>
 <p class="lead">اوربیتال تابع موجی است که حالت کوانتومی الکترون را می‌دهد؛ مربع قدر مطلق آن چگالی احتمال حضور الکترون است.</p><p>برای اتم‌های هیدروژن‌مانند، تابع موج به بخش شعاعی و زاویه‌ای تفکیک می‌شود. هر اوربیتال با سه عدد کوانتومی مشخص می‌شود و الکترون یک عدد کوانتومی اسپین هم دارد.</p><div class="formula">ψₙₗₘ(r, θ, φ) = Rₙₗ(r) · Yₗᵐ(θ, φ)　　P(r) = r² |Rₙₗ(r)|²</div><ul class="simple-list">
- <li><b>n</b> (اصلی): ۱، ۲، ۳، … ؛ اندازه و انرژی اصلی را تعیین می‌کند.</li>
- <li><b>l</b> (اوربیتالی): ۰ تا n−۱ ؛ شکل را تعیین می‌کند (۰=s، ۱=p، ۲=d، ۳=f).</li>
- <li><b>mₗ</b> (مغناطیسی): از −l تا +l ؛ جهت‌گیری در فضا.</li>
- <li><b>mₛ</b> (اسپین): ‎+½ یا ‎−½.</li></ul>
- <p>تعداد گره‌های شعاعی n−l−1 و گره‌های زاویه‌ای l است. s کروی است؛ p دو لوب دارد؛ d بیشتر چهاربرگی است (به‌جز d<sub>z²</sub> که دو لوب و یک حلقه دارد). ظرفیت هر زیرلایه 2(2l+1) الکترون و ظرفیت هر لایه 2n² است.</p>
- <p>پر شدن اوربیتال‌ها از سه قاعده پیروی می‌کند: ترتیب انرژی (قاعده مادلونگ، n+l)، اصل طرد پائولی (دو الکترون با چهار عدد کوانتومی یکسان نداریم) و قاعده هوند (در اوربیتال‌های هم‌انرژی، نخست یک‌یک با اسپین موازی). استثناهای معروف مثل Cr (‏[Ar]3d⁵4s¹) و Cu (‏[Ar]3d¹⁰4s¹) به پایداری ویژه زیرلایه نیمه‌پر و پر مربوط‌اند.</p>
- <p class="note">برای 1s هیدروژن، محتمل‌ترین فاصله شعاعی برابر a₀ است ولی فاصله متوسط ⟨r⟩ برابر 1.5 a₀ است؛ این دو کمیت یکی نیستند.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Atomic_orbital" target="_blank" rel="noopener noreferrer">Wikipedia — Atomic orbital</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/quantum/qnum.html" target="_blank" rel="noopener noreferrer">HyperPhysics — Quantum Numbers</a><span dir="ltr">hyperphysics.phy-astr.gsu.edu</span></li><li><a href="https://en.wikipedia.org/wiki/Electron_configuration" target="_blank" rel="noopener noreferrer">Wikipedia — Electron configuration</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
+<li><b>n</b> (اصلی): ۱، ۲، ۳، … ؛ اندازه و انرژی اصلی را تعیین می‌کند.</li>
+<li><b>l</b> (اوربیتالی): ۰ تا n−۱ ؛ شکل را تعیین می‌کند (۰=s، ۱=p، ۲=d، ۳=f).</li>
+<li><b>mₗ</b> (مغناطیسی): از −l تا +l ؛ جهت‌گیری در فضا.</li>
+<li><b>mₛ</b> (اسپین): ‎+½ یا ‎−½.</li></ul>
+<p>تعداد گره‌های شعاعی n−l−1 و گره‌های زاویه‌ای l است. s کروی است؛ p دو لوب دارد؛ d بیشتر چهاربرگی است (به‌جز d<sub>z²</sub> که دو لوب و یک حلقه دارد). ظرفیت هر زیرلایه 2(2l+1) الکترون و ظرفیت هر لایه 2n² است.</p>
+<p>پر شدن اوربیتال‌ها از سه قاعده پیروی می‌کند: ترتیب انرژی (قاعده مادلونگ، n+l)، اصل طرد پائولی (دو الکترون با چهار عدد کوانتومی یکسان نداریم) و قاعده هوند (در اوربیتال‌های هم‌انرژی، نخست یک‌یک با اسپین موازی). استثناهای معروف مثل Cr (‏[Ar]3d⁵4s¹) و Cu (‏[Ar]3d¹⁰4s¹) به پایداری ویژه زیرلایه نیمه‌پر و پر مربوط‌اند.</p>
+<p class="note">برای 1s هیدروژن، محتمل‌ترین فاصله شعاعی برابر a₀ است ولی فاصله متوسط ⟨r⟩ برابر 1.5 a₀ است؛ این دو کمیت یکی نیستند.</p>
+
+<h3>چهار عدد کوانتومی و معنای اوربیتال</h3>
+<p>برای یک الکترون در اتم هیدروژن‌مانند، حالت‌های پایا با اعداد کوانتومی اصلی <b>n</b>، سمتی <b>l</b>، مغناطیسی <b>m</b> و اسپین <b>m<sub>s</sub></b> مشخص می‌شوند: n=1,2,…؛ l=0,…,n−1؛ m=−l,…,+l؛ و m<sub>s</sub>=±1/2. نام‌های s، p، d و f به‌ترتیب l=0,1,2,3 هستند. هر اوربیتال فضایی حداکثر دو الکترون با اسپین مخالف می‌پذیرد.</p>
+<p>تابع موج نرمال‌شده است، یعنی انتگرال |ψ|² روی تمام فضا برابر یک است. احتمال یافتن الکترون در یک ناحیه، انتگرال چگالی احتمال روی همان ناحیه است. نمودارهای ابر نقطه‌ای معمولاً از این توزیع نمونه‌گیری می‌کنند؛ تعداد نقاط یا اندازه آن‌ها به‌خودی‌خود کمیت قابل‌اندازه‌گیری نیست.</p>
+<p>در اتم هیدروژن‌مانند، انرژی در تقریب غیرنسبیتی عمدتاً به n وابسته است. در اتم‌های چندالکترونی، پوشش هسته‌ای، دافعه الکترون–الکترون، هم‌بستگی، اسپین–مدار و ساختار ریز باعث می‌شوند انرژی به l و سایر برهم‌کنش‌ها نیز وابسته شود. شکل‌های هیدروژنی برای چندالکترونی‌ها فقط الگوهای آموزشی یا تقریب‌های آغازین‌اند؛ برای پیش‌بینی کمی باید از روش‌هایی مانند میدان خودسازگار هارتری–فاک یا روش‌های پیشرفته‌تر استفاده کرد.</p>
+<p>گره شعاعی جایی است که بخش شعاعی تابع موج صفر می‌شود و گره زاویه‌ای سطحی است که بخش زاویه‌ای صفر می‌شود. تعداد گره‌های شعاعی n−l−1 و تعداد گره‌های زاویه‌ای l است. این گره‌ها مرز فیزیکی سخت نیستند؛ احتمال در آن سطح صفر است.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Atomic_orbital" rel="noopener noreferrer" target="_blank">Wikipedia — Atomic orbital</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/quantum/qnum.html" rel="noopener noreferrer" target="_blank">HyperPhysics — Quantum Numbers</a><span dir="ltr">hyperphysics.phy-astr.gsu.edu</span></li><li><a href="https://en.wikipedia.org/wiki/Electron_configuration" rel="noopener noreferrer" target="_blank">Wikipedia — Electron configuration</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/asd" rel="noopener noreferrer" target="_blank">NIST — Atomic Spectra Database</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
 <a class="more" href="orbitals.html">صفحه موضوع</a></article>
-<article class="sec" id="bohr-model"><header><span class="num">۴</span><h2>مدل اتمی بور</h2></header>
-<p class="lead">بور با افزودن شرط کوانتایی به مدل رادرفورد، خطوط طیفی هیدروژن را با دقت بالا توضیح داد.</p><p>فرض‌های بور: الکترون در مدارهای دایره‌ای مجاز (حالت‌های مانا) بدون تابش حرکت می‌کند؛ تکانه زاویه‌ای فقط مضرب صحیحی از ħ است؛ و هنگام گذار بین دو مدار، فوتونی با انرژی برابر اختلاف دو تراز گسیل یا جذب می‌شود.</p><div class="formula">L = nħ　　rₙ = n² a₀ / Z　　a₀ ≈ 52.918 pm</div><div class="formula">Eₙ = −13.6057 · Z² / n²  eV　　hν = Eᵢ − E_f</div><p>برای هیدروژن (Z=1) تراز پایه ‎−13.6 eV است، یعنی انرژی یونش هیدروژن برابر 13.6 eV. مدل برای یون‌های تک‌الکترونی مثل He⁺ و Li²⁺ هم با ضریب Z² کار می‌کند.</p>
- <p>محدودیت‌ها: برای اتم‌های چندالکترونی (از هلیوم به بعد) پیش‌بینی درستی نمی‌دهد؛ ساختار ریز، شدت خطوط و شکافتگی زیمان را توضیح نمی‌دهد؛ برای حالت پایه تکانه زاویه‌ای ħ می‌دهد در حالی که مقدار درست صفر است؛ و با اصل عدم قطعیت هایزنبرگ سازگار نیست چون مسیر و تکانه را هم‌زمان دقیق فرض می‌کند.</p>
- <p class="note">مدل بور هنوز برای درک مفهومی ترازها و محاسبه سریع طیف هیدروژن مفید است، اما توصیف دقیق اتم از مکانیک کوانتومی می‌آید.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Bohr_model" target="_blank" rel="noopener noreferrer">Wikipedia — Bohr model</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="http://hyperphysics.phy-astr.gsu.edu/hbase/Bohr.html" target="_blank" rel="noopener noreferrer">HyperPhysics — Bohr Model</a><span dir="ltr">hyperphysics.phy-astr.gsu.edu</span></li><li><a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener noreferrer">NIST CODATA — ثابت‌های بنیادی</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
-<a class="more" href="bohr-model.html">صفحه موضوع</a></article>
-<article class="sec" id="emission-lines"><header><span class="num">۵</span><h2>قوانین و ویژگی‌های خطوط نشری</h2></header>
+<article class="sec" id="emission-lines"><header><span class="num">4</span><h2>قوانین و ویژگی‌های خطوط نشری</h2></header>
 <p class="lead">هر خط نشری یک گذار مشخص است؛ طول موج آن از ساختار انرژی و شدت آن از جمعیت ترازها و احتمال گذار می‌آید.</p><p>برای دیدن طیف نشری، اتم‌ها باید برانگیخته شوند: با شعله، قوس یا جرقه الکتریکی، لوله تخلیه گاز، یا پلاسمای القایی (ICP، حدود ۶۰۰۰ تا ۱۰۰۰۰ کلوین). اتم برانگیخته معمولاً پس از حدود ۱۰⁻⁸ ثانیه با گسیل فوتون به تراز پایین‌تر می‌افتد.</p>
- <p><b>قواعد گزینش.</b> همه گذارها رخ نمی‌دهند. برای گذار دوقطبی الکتریکی در اتم تک‌الکترونی Δl = ±1 است؛ در اتم‌های چندالکترونی پاریته باید عوض شود و ΔJ = 0، ±1 باشد (گذار J=0↔0 ممنوع است). گذارهای «ممنوع» با احتمال بسیار کم و خطوط ضعیف دیده می‌شوند.</p>
- <p><b>شدت خط</b> (برای گاز نازک و بدون جذب مجدد) متناسب است با تعداد اتم‌های تراز بالایی، احتمال گذار (ضریب A انیشتین) و انرژی فوتون. در تعادل گرمایی، جمعیت ترازها از توزیع بولتزمان می‌آید:</p><div class="formula">Nᵤ / N₀ = (gᵤ / g₀) · e<sup>−ΔE / kT</sup>　　Iᵤₗ ∝ Nᵤ · Aᵤₗ · hν</div><p><b>پهن‌شدگی و جابه‌جایی.</b> هر خط پهنای محدودی دارد: پهنای طبیعی (از عمر تراز)، پهنای دوپلر (از حرکت گرمایی اتم‌ها) و پهنای فشاری/اشتارک (از برخورد و میدان‌های الکتریکی در پلاسما). از همین رو پهنای خط ابزار تشخیص دما و چگالی الکترونی پلاسماست.</p>
- <p class="note">طول موج‌های بالای حدود ۲۰۰ نانومتر در منابع معمولاً «در هوا» و زیر آن «در خلأ» گزارش می‌شوند؛ اختلاف این دو در ناحیه مرئی از مرتبه ۰٫۱۵ تا ۰٫۲ نانومتر است.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Spectral_line" target="_blank" rel="noopener noreferrer">Wikipedia — Spectral line</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Selection_rule" target="_blank" rel="noopener noreferrer">Wikipedia — Selection rule</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/asd" target="_blank" rel="noopener noreferrer">NIST Atomic Spectra Database (ASD)</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
+<p><b>قواعد گزینش.</b> همه گذارها رخ نمی‌دهند. برای گذار دوقطبی الکتریکی در اتم تک‌الکترونی Δl = ±1 است؛ در اتم‌های چندالکترونی پاریته باید عوض شود و ΔJ = 0، ±1 باشد (گذار J=0↔0 ممنوع است). گذارهای «ممنوع» با احتمال بسیار کم و خطوط ضعیف دیده می‌شوند.</p>
+<p><b>شدت خط</b> (برای گاز نازک و بدون جذب مجدد) متناسب است با تعداد اتم‌های تراز بالایی، احتمال گذار (ضریب A انیشتین) و انرژی فوتون. در تعادل گرمایی، جمعیت ترازها از توزیع بولتزمان می‌آید:</p><div class="formula">Nᵤ / N₀ = (gᵤ / g₀) · e<sup>−ΔE / kT</sup>　　Iᵤₗ ∝ Nᵤ · Aᵤₗ · hν</div><p><b>پهن‌شدگی و جابه‌جایی.</b> هر خط پهنای محدودی دارد: پهنای طبیعی (از عمر تراز)، پهنای دوپلر (از حرکت گرمایی اتم‌ها) و پهنای فشاری/اشتارک (از برخورد و میدان‌های الکتریکی در پلاسما). از همین رو پهنای خط ابزار تشخیص دما و چگالی الکترونی پلاسماست.</p>
+<p class="note">طول موج‌های بالای حدود ۲۰۰ نانومتر در منابع معمولاً «در هوا» و زیر آن «در خلأ» گزارش می‌شوند؛ اختلاف این دو در ناحیه مرئی از مرتبه ۰٫۱۵ تا ۰٫۲ نانومتر است.</p>
+
+<h3>چرا بعضی خطوط روشن‌ترند؟</h3>
+<p>احتمال یک گذار با ضریب گذار تابشی (مانند ضریب A انیشتین) توصیف می‌شود. شدت مشاهده‌شده علاوه بر احتمال گذار، به تعداد اتم‌ها یا یون‌های موجود در تراز بالایی، دما، چگالی، زمان مشاهده، خودجذبی و پاسخ طیفی دستگاه وابسته است. بنابراین شدت‌های نسبی یک جدول مرجع را نباید بدون توجه به شرایط منبع، مستقیماً به غلظت تبدیل کرد.</p>
+<p>عمر حالت برانگیخته یک مقدار ثابت برای همه گذارها نیست؛ گذارهای مجاز معمولاً سریع‌تر از گذارهای ممنوع یا بسیار کم‌احتمال‌اند. مقدار حدود 10⁻⁸ ثانیه فقط یک مرتبه بزرگی آموزشی برای برخی گذارهای مجاز است، نه قانون عمومی همه اتم‌ها.</p>
+<h3>پهنای خط و تفکیک دستگاه</h3>
+<p>خط ایده‌آل ریاضی بی‌نهایت باریک نیست. عمر محدود حالت، حرکت گرمایی (پهن‌شدگی دوپلر)، برخوردها و میدان‌های الکتریکی/مغناطیسی می‌توانند شکل و پهنای خط را تغییر دهند. خود دستگاه نیز تابع پاسخ و پهنای شکاف دارد. برای جداکردن دو خط نزدیک، توان تفکیک R=λ/Δλ لازم است؛ در توری پراش ایده‌آل R=mN است، اما تفکیک واقعی به اپتیک، شکاف، آشکارساز و کیفیت تنظیم نیز وابسته است.</p>
+<p>قواعد گزینش به نوع برهم‌کنش بستگی دارند. برای گذار دوقطبی الکتریکی در تقریب LS، تغییر پاریته لازم است و قواعدی مانند ΔJ=0,±1 (به‌جز 0↔0) و ΔS=0 اعمال می‌شوند. برای اتم تک‌الکترونی، قاعده ساده Δl=±1 نیز بیان می‌شود. گذارهای ممنوع در این تقریب می‌توانند از راه سازوکارهای ضعیف‌تر رخ دهند؛ «ممنوع» به معنای ناممکن مطلق نیست.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Spectral_line" rel="noopener noreferrer" target="_blank">Wikipedia — Spectral line</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Selection_rule" rel="noopener noreferrer" target="_blank">Wikipedia — Selection rule</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/asd" rel="noopener noreferrer" target="_blank">NIST Atomic Spectra Database (ASD)</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
 <a class="more" href="emission-lines.html">صفحه موضوع</a></article>
-<article class="sec" id="glossary"><header><span class="num">۶</span><h2>واژه‌نامه</h2></header>
+<article class="sec" id="glossary"><header><span class="num">5</span><h2>واژه‌نامه</h2></header>
 <p class="lead">تعریف دقیق اصطلاحات، پیش‌شرط درک درست روابط است.</p><dl class="gloss">
- <dt>تراز انرژی</dt><dd>یکی از مقدارهای مجاز انرژی یک سامانه کوانتومی.</dd>
- <dt>حالت پایه / برانگیخته</dt><dd>پایین‌ترین تراز انرژی اتم / هر تراز بالاتر از آن.</dd>
- <dt>گذار</dt><dd>تغییر حالت اتم از یک تراز به تراز دیگر، همراه با گسیل یا جذب فوتون.</dd>
- <dt>طول موج (λ)</dt><dd>فاصله دو نقطه هم‌فاز متوالی موج.</dd>
- <dt>فرکانس (ν)</dt><dd>تعداد نوسان‌های موج در یک ثانیه، با یکای هرتز.</dd>
- <dt>عدد موج (σ̃)</dt><dd>وارون طول موج، 1/λ؛ در طیف‌سنجی معمولاً بر حسب cm⁻¹.</dd>
- <dt>فوتون</dt><dd>کوانتوم تابش الکترومغناطیسی با انرژی hν.</dd>
- <dt>طیف نشری</dt><dd>طول موج‌های گسیل‌شده از یک منبع.</dd>
- <dt>طیف جذبی</dt><dd>طول موج‌هایی که ماده از نور پیوسته جذب می‌کند.</dd>
- <dt>ثابت ریدبرگ (R)</dt><dd>ثابتی که در رابطه طول موج خطوط هیدروژن می‌آید؛ R∞ ≈ 1.0973731568×10⁷ m⁻¹ و برای هیدروژن R<sub>H</sub> ≈ 1.0967758×10⁷ m⁻¹.</dd>
- <dt>انرژی یونش</dt><dd>کمترین انرژی لازم برای جدا کردن یک الکترون از اتم (در حالت پایه).</dd>
- <dt>توان تفکیک (R)</dt><dd>توانایی دستگاه در جدا کردن دو خط نزدیک: R = λ/Δλ.</dd>
- <dt>ایزوتوپ</dt><dd>اتم‌های یک عنصر با تعداد نوترون متفاوت.</dd>
- <dt>m/z</dt><dd>نسبت جرم به بار یون؛ کمیتی که طیف‌سنج جرمی اندازه می‌گیرد.</dd></dl>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://goldbook.iupac.org/" target="_blank" rel="noopener noreferrer">IUPAC Gold Book</a><span dir="ltr">goldbook.iupac.org</span></li><li><a href="https://en.wikipedia.org/wiki/Spectroscopy" target="_blank" rel="noopener noreferrer">Wikipedia — Spectroscopy</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/PhysRefData/ASD/Html/help.html" target="_blank" rel="noopener noreferrer">NIST ASD — راهنما و معرفی پایگاه</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
+<dt>تراز انرژی</dt><dd>یکی از مقدارهای مجاز انرژی یک سامانه کوانتومی.</dd>
+<dt>حالت پایه / برانگیخته</dt><dd>پایین‌ترین تراز انرژی اتم / هر تراز بالاتر از آن.</dd>
+<dt>گذار</dt><dd>تغییر حالت اتم از یک تراز به تراز دیگر، همراه با گسیل یا جذب فوتون.</dd>
+<dt>طول موج (λ)</dt><dd>فاصله دو نقطه هم‌فاز متوالی موج.</dd>
+<dt>فرکانس (ν)</dt><dd>تعداد نوسان‌های موج در یک ثانیه، با یکای هرتز.</dd>
+<dt>عدد موج (σ̃)</dt><dd>وارون طول موج، 1/λ؛ در طیف‌سنجی معمولاً بر حسب cm⁻¹.</dd>
+<dt>فوتون</dt><dd>کوانتوم تابش الکترومغناطیسی با انرژی hν.</dd>
+<dt>طیف نشری</dt><dd>طول موج‌های گسیل‌شده از یک منبع.</dd>
+<dt>طیف جذبی</dt><dd>طول موج‌هایی که ماده از نور پیوسته جذب می‌کند.</dd>
+<dt>ثابت ریدبرگ (R)</dt><dd>ثابتی که در رابطه طول موج خطوط هیدروژن می‌آید؛ R∞ ≈ 1.0973731568×10⁷ m⁻¹ و برای هیدروژن R<sub>H</sub> ≈ 1.0967758×10⁷ m⁻¹.</dd>
+<dt>انرژی یونش</dt><dd>کمترین انرژی لازم برای جدا کردن یک الکترون از اتم (در حالت پایه).</dd>
+<dt>توان تفکیک (R)</dt><dd>توانایی دستگاه در جدا کردن دو خط نزدیک: R = λ/Δλ.</dd>
+<dt>ایزوتوپ</dt><dd>اتم‌های یک عنصر با تعداد نوترون متفاوت.</dd>
+<dt>m/z</dt><dd>نسبت جرم به بار یون؛ کمیتی که طیف‌سنج جرمی اندازه می‌گیرد.</dd></dl>
+
+<p class="lead">واژه‌نامه زیر معنای اصطلاحات را در همان زمینه‌ای که در طیف‌سنجی به کار می‌روند مشخص می‌کند.</p>
+<div class="tablewrap"><table class="t"><tr><th>اصطلاح</th><th>تعریف دقیق</th></tr>
+<tr><td>طیف اتمی</td><td>مجموعه طول موج‌ها/فرکانس‌های مربوط به گذارهای کوانتومی یک گونه اتمی یا یونی.</td></tr>
+<tr><td>گونه طیفی</td><td>عنصر به‌همراه مرحله یونش مشخص؛ مانند Na I یا Ca II.</td></tr>
+<tr><td>تراز انرژی</td><td>مقدار انرژی مجاز یک حالت کوانتومی؛ ترازها با حالت پایه و انرژی یونش سنجیده می‌شوند.</td></tr>
+<tr><td>گذار</td><td>تغییر حالت اتم یا یون؛ اختلاف انرژی آن با انرژی فوتون جذب‌شده یا گسیل‌شده مرتبط است.</td></tr>
+<tr><td>طول موج خلأ</td><td>طول موجی که با سرعت نور در خلأ تعریف می‌شود؛ برای مقایسه‌های دقیق باید قرارداد گزارش روشن باشد.</td></tr>
+<tr><td>طول موج هوا</td><td>طول موج در هوا؛ به ضریب شکست هوا و شرایط محیط وابسته است و اندکی از مقدار خلأ تفاوت دارد.</td></tr>
+<tr><td>شدت نسبی</td><td>مقیاس شدت خط در یک مجموعه داده؛ معمولاً به شرایط تحریک و پاسخ ابزار وابسته است و مقیاس جهانی یکسانی ندارد.</td></tr>
+<tr><td>پهنای نیمه‌بیشینه (FWHM)</td><td>عرض خط در نصف بیشینه شدت؛ معیاری رایج برای پهنای خط و تفکیک.</td></tr>
+<tr><td>توان تفکیک R</td><td>توانایی جداکردن دو طول موج نزدیک؛ معمولاً R=λ/Δλ تعریف می‌شود.</td></tr>
+<tr><td>توری پراش</td><td>عنصر اپتیکی دارای شیارهای دوره‌ای که طول موج‌ها را در زاویه‌های متفاوت پراش می‌دهد.</td></tr>
+<tr><td>آشکارساز</td><td>حسگری مانند CCD یا PMT که فوتون‌ها را به سیگنال الکتریکی تبدیل می‌کند.</td></tr>
+<tr><td>خودجذبی</td><td>جذب دوباره بخشی از تابش گسیل‌شده توسط اتم‌های همان گونه در مسیر خروج نور.</td></tr>
+<tr><td>کالیبراسیون</td><td>تعیین رابطه سیگنال دستگاه با استانداردهای معلوم برای تبدیل اندازه‌گیری به کمیت معتبر.</td></tr>
+</table></div>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://goldbook.iupac.org/" rel="noopener noreferrer" target="_blank">IUPAC Gold Book</a><span dir="ltr">goldbook.iupac.org</span></li><li><a href="https://en.wikipedia.org/wiki/Spectroscopy" rel="noopener noreferrer" target="_blank">Wikipedia — Spectroscopy</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/PhysRefData/ASD/Html/help.html" rel="noopener noreferrer" target="_blank">NIST ASD — راهنما و معرفی پایگاه</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://physics.nist.gov/asd" rel="noopener noreferrer" target="_blank">NIST — Atomic Spectra Database</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
 <a class="more" href="glossary.html">صفحه موضوع</a></article>
-<article class="sec" id="photon"><header><span class="num">۷</span><h2>فوتون و انرژی نور</h2></header>
+<article class="sec" id="photon"><header><span class="num">6</span><h2>فوتون و انرژی نور</h2></header>
 <p class="lead">فوتون کوانتوم میدان الکترومغناطیسی است؛ انرژی آن فقط به فرکانس وابسته است، نه به شدت نور.</p><p>فوتون جرم ندارد، با سرعت نور در خلأ حرکت می‌کند و اسپین ۱ دارد. انرژی و تکانه آن از این روابط می‌آید:</p><div class="formula">E = hν = hc/λ　　p = h/λ = E/c</div><div class="formula">E (eV) ≈ 1239.84 / λ (nm)</div><p>مثال: نور سبز ۵۵۰ نانومتر انرژی ≈ 2.254 eV دارد و خط Hα هیدروژن (۶۵۶٫۲۸ nm) ≈ 1.889 eV. هرچه طول موج کوتاه‌تر باشد، انرژی هر فوتون بیشتر است؛ به همین دلیل فوتون فرابنفش از فوتون فروسرخ پرانرژی‌تر است.</p>
- <p>شاهد تجربی این تصویر، اثر فوتوالکتریک است: الکترون‌ها فقط وقتی از فلز کنده می‌شوند که hν از تابع کار φ بیشتر باشد، و انرژی جنبشی بیشینه آنها از شدت نور مستقل است. این را انیشتین در ۱۹۰۵ توضیح داد.</p><div class="formula">K<sub>max</sub> = hν − φ</div><p class="note">نور هم رفتار موجی دارد (تداخل، پراش) و هم ذره‌ای (فوتوالکتریک، کامپتون). نمایش موجی E و B در آزمایشگاه، تصویر کلاسیک میدان است، نه شکل «واقعی» یک فوتون.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Photon" target="_blank" rel="noopener noreferrer">Wikipedia — Photon</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Photoelectric_effect" target="_blank" rel="noopener noreferrer">Wikipedia — Photoelectric effect</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?h" target="_blank" rel="noopener noreferrer">NIST — مقدار ثابت پلانک</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
+<p>شاهد تجربی این تصویر، اثر فوتوالکتریک است: الکترون‌ها فقط وقتی از فلز کنده می‌شوند که hν از تابع کار φ بیشتر باشد، و انرژی جنبشی بیشینه آنها از شدت نور مستقل است. این را انیشتین در ۱۹۰۵ توضیح داد.</p><div class="formula">K<sub>max</sub> = hν − φ</div><p class="note">نور هم رفتار موجی دارد (تداخل، پراش) و هم ذره‌ای (فوتوالکتریک، کامپتون). نمایش موجی E و B در آزمایشگاه، تصویر کلاسیک میدان است، نه شکل «واقعی» یک فوتون.</p>
+
+<h3>انرژی فوتون با شدت نور فرق دارد</h3>
+<p>رابطه E=hν انرژی هر فوتون را تعیین می‌کند. شدت تابش، در ساده‌ترین حالت، به تعداد فوتون‌های عبوری در واحد زمان و سطح (و انرژی هر یک) وابسته است. بنابراین افزایش شدت نور تک‌فام، لزوماً انرژی هر فوتون را زیاد نمی‌کند؛ بلکه شار فوتونی را افزایش می‌دهد. این تمایز برای فهم اثر فوتوالکتریک و شدت خطوط طیفی ضروری است.</p>
+<p>فوتون در خلأ جرم سکون ندارد و تکانه‌اش p=h/λ است. در محیط مادی، برهم‌کنش نور با ماده سرعت فاز و طول موج را تغییر می‌دهد؛ فرکانس در مرز ثابت می‌ماند. از این رو برای محاسبه انرژی فوتون، فرکانس یا طول موج خلأ را به کار ببرید.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Photon" rel="noopener noreferrer" target="_blank">Wikipedia — Photon</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Photoelectric_effect" rel="noopener noreferrer" target="_blank">Wikipedia — Photoelectric effect</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?h" rel="noopener noreferrer" target="_blank">NIST — مقدار ثابت پلانک</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
 <a class="more" href="photon.html">صفحه موضوع</a></article>
-<article class="sec" id="energy-relations"><header><span class="num">۸</span><h2>روابط انرژی، فرکانس و طول موج</h2></header>
+<article class="sec" id="energy-relations"><header><span class="num">7</span><h2>روابط انرژی، فرکانس و طول موج</h2></header>
 <p class="lead">با چند رابطه ساده می‌توان اختلاف انرژی ترازها را به فرکانس، طول موج یا عدد موج تبدیل کرد.</p><div class="formula">c = λν　　ν̃ = 1/λ　　ΔE = |E₂ − E₁| = hν = hc/λ</div><p>مثال: گذار n=۳ → n=۲ در هیدروژن:</p><div class="formula">ΔE = 13.6057 (1/2² − 1/3²) ≈ 1.89 eV　⇒　λ ≈ 1239.84 / 1.89 ≈ 656 nm</div><p>جدول تبدیل برای ۱ الکترون‌ولت:</p>
- <div class="tablewrap"><table class="t"><tr><th>کمیت</th><th>مقدار</th></tr>
- <tr><td>انرژی</td><td dir="ltr">1 eV = 1.602176634×10⁻¹⁹ J</td></tr>
- <tr><td>طول موج</td><td dir="ltr">1239.84 nm</td></tr>
- <tr><td>عدد موج</td><td dir="ltr">8065.54 cm⁻¹</td></tr>
- <tr><td>فرکانس</td><td dir="ltr">241.799 THz</td></tr></table></div>
- <p>نکته محاسباتی: اگر h را بر حسب J·s به کار می‌برید، انرژی بر حسب ژول و فرکانس بر حسب هرتز و طول موج بر حسب متر باشد. برای ورودی‌های نانومتر و الکترون‌ولت، فرم hc ≈ 1239.84 eV·nm سریع‌تر و کم‌خطاتر است.</p>
- <p class="note">در محیط غیرخلأ، سرعت نور و در نتیجه طول موج تغییر می‌کند اما فرکانس (و انرژی فوتون) ثابت می‌ماند؛ همین است که انرژی فوتون باید با فرکانس یا طول موج در خلأ گزارش شود.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener noreferrer">NIST CODATA — ثابت‌های بنیادی</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://www.bipm.org/en/publications/si-brochure" target="_blank" rel="noopener noreferrer">BIPM — SI Brochure</a><span dir="ltr">bipm.org</span></li><li><a href="https://en.wikipedia.org/wiki/Planck%E2%80%93Einstein_relation" target="_blank" rel="noopener noreferrer">Wikipedia — Planck–Einstein relation</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
+<div class="tablewrap"><table class="t"><tr><th>کمیت</th><th>مقدار</th></tr>
+<tr><td>انرژی</td><td dir="ltr">1 eV = 1.602176634×10⁻¹⁹ J</td></tr>
+<tr><td>طول موج</td><td dir="ltr">1239.84 nm</td></tr>
+<tr><td>عدد موج</td><td dir="ltr">8065.54 cm⁻¹</td></tr>
+<tr><td>فرکانس</td><td dir="ltr">241.799 THz</td></tr></table></div>
+<p>نکته محاسباتی: اگر h را بر حسب J·s به کار می‌برید، انرژی بر حسب ژول و فرکانس بر حسب هرتز و طول موج بر حسب متر باشد. برای ورودی‌های نانومتر و الکترون‌ولت، فرم hc ≈ 1239.84 eV·nm سریع‌تر و کم‌خطاتر است.</p>
+<p class="note">در محیط غیرخلأ، سرعت نور و در نتیجه طول موج تغییر می‌کند اما فرکانس (و انرژی فوتون) ثابت می‌ماند؛ همین است که انرژی فوتون باید با فرکانس یا طول موج در خلأ گزارش شود.</p>
+
+<h3>قرارداد علامت را فراموش نکنید</h3>
+<p>اگر E<sub>i</sub> انرژی حالت آغازین و E<sub>f</sub> انرژی حالت نهایی باشد، در نشر E<sub>i</sub>&gt;E<sub>f</sub> و انرژی فوتون برابر E<sub>i</sub>−E<sub>f</sub> است. در جذب، اتم از حالت کم‌انرژی به حالت پرانرژی می‌رود و انرژی جذب‌شده E<sub>f</sub>−E<sub>i</sub> است. وقتی فقط مقدار انرژی فوتون را می‌خواهیم، از قدر مطلق اختلاف استفاده می‌کنیم.</p>
+<p>برای نمونه گذار هیدروژن 3→2، اختلاف انرژی تقریباً 1.889 eV است و طول موج آن نزدیک 656.3 nm به دست می‌آید؛ این خط Hα و در ناحیه قرمز است. محاسبه با مقدار دقیق‌تر جرم کاهیده و ساختار ریز می‌تواند اندکی با این تقریب تفاوت داشته باشد.</p>
+<p>عدد موج طیفی معمولاً با نماد ν̃ و واحد cm⁻¹ گزارش می‌شود؛ در تعریف رایج ν̃=1/λ، طول موج باید بر حسب سانتی‌متر وارد شود. این کمیت را با فرکانس ν اشتباه نگیرید.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://physics.nist.gov/cuu/Constants/" rel="noopener noreferrer" target="_blank">NIST CODATA — ثابت‌های بنیادی</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://www.bipm.org/en/publications/si-brochure" rel="noopener noreferrer" target="_blank">BIPM — SI Brochure</a><span dir="ltr">bipm.org</span></li><li><a href="https://en.wikipedia.org/wiki/Planck%E2%80%93Einstein_relation" rel="noopener noreferrer" target="_blank">Wikipedia — Planck–Einstein relation</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
 <a class="more" href="energy-relations.html">صفحه موضوع</a></article>
-<article class="sec" id="mass-spectrometry"><header><span class="num">۹</span><h2>طیف‌سنج جرمی</h2></header>
+<article class="sec" id="mass-spectrometry"><header><span class="num">8</span><h2>طیف‌سنج جرمی</h2></header>
 <p class="lead">طیف‌سنج جرمی یون‌ها را بر پایه نسبت جرم به بار (m/z) جدا می‌کند؛ سیگنال آن نور نیست، شمارش یون است.</p><p>مراحل کار: ۱) یونش نمونه (برخورد الکترون، ESI، MALDI یا پلاسمای ICP)، ۲) شتاب دادن یون‌ها با ولتاژ V، ۳) جداسازی بر پایه m/z (مثلاً میدان مغناطیسی)، ۴) آشکارسازی و ثبت طیف جرمی. در جداساز مغناطیسی، یون با بار q پس از شتاب وارد میدان B می‌شود و روی نیم‌دایره‌ای می‌چرخد:</p><div class="formula">qV = ½mv²　　qvB = mv²/r　⇒　r = (1/B)·√(2mV/q)　　m/q = B²r²/(2V)</div><p>مثال با V=۲۰۰۰ ولت، B=۰٫۶ تسلا و یون تک‌بار: برای ²⁰Ne شعاع ≈ 4.80 cm و برای ²²Ne ≈ 5.03 cm است؛ یون سنگین‌تر شعاع بزرگ‌تری دارد (r ∝ √m) و جدا ثبت می‌شود.</p>
- <p>از فراوانی ایزوتوپی می‌توان جرم اتمی میانگین را حساب کرد. برای کلر: ‎0.7576×34.9689 + 0.2424×36.9659 ≈ 35.45 u که با مقدار جدول‌ها (۳۵٫۴۵) سازگار است.</p>
- <p class="note">این روش با طیف‌سنجی نوری فرق دارد: طیف نشری از گذار الکترونی (فوتون) می‌آید و اطلاعات «کدام عنصر» می‌دهد، ولی طیف جرمی اطلاعات «کدام جرم/ایزوتوپ» می‌دهد. ICP-MS هر دو دنیا را ترکیب می‌کند: پلاسما یونیده می‌کند و جرم‌سنج می‌شمارد.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Mass_spectrometry" target="_blank" rel="noopener noreferrer">Wikipedia — Mass spectrometry</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/PhysRefData/Compositions/index.html" target="_blank" rel="noopener noreferrer">NIST — Atomic Weights and Isotopic Compositions</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://ciaaw.org/" target="_blank" rel="noopener noreferrer">CIAAW — وزن اتمی و فراوانی ایزوتوپی</a><span dir="ltr">ciaaw.org</span></li></ol></footer>
+<p>از فراوانی ایزوتوپی می‌توان جرم اتمی میانگین را حساب کرد. برای کلر: ‎0.7576×34.9689 + 0.2424×36.9659 ≈ 35.45 u که با مقدار جدول‌ها (۳۵٫۴۵) سازگار است.</p>
+<p class="note">این روش با طیف‌سنجی نوری فرق دارد: طیف نشری از گذار الکترونی (فوتون) می‌آید و اطلاعات «کدام عنصر» می‌دهد، ولی طیف جرمی اطلاعات «کدام جرم/ایزوتوپ» می‌دهد. ICP-MS هر دو دنیا را ترکیب می‌کند: پلاسما یونیده می‌کند و جرم‌سنج می‌شمارد.</p>
+
+<h3>چه چیزی در طیف جرمی دیده می‌شود؟</h3>
+<p>محور افقی طیف جرمی نسبت جرم به بار (m/z) و محور عمودی فراوانی نسبی یون‌های ثبت‌شده است. برای یون تک‌بار، مقدار m/z تقریباً با جرم یون بر حسب u برابر است؛ برای یون چندبار، قله در m/z کوچک‌تری ظاهر می‌شود. در مولکول‌ها ممکن است قطعات شکسته‌شده نیز قله‌های جداگانه بسازند.</p>
+<p>تحلیل‌گرهای جرمی می‌توانند مغناطیسی، چهارقطبی، زمان‌پرواز (TOF)، تله یونی یا Orbitrap باشند. مدل نیم‌دایره مغناطیسی این آزمایشگاه فقط یک نمونه آموزشی است و رفتار همه دستگاه‌های تجاری را نمایش نمی‌دهد. خلأ، بازده یونش، تفکیک جرمی، فراوانی ایزوتوپی و الگوهای شکست در نتیجه نهایی اثر دارند.</p>
+<p class="note">طیف‌سنجی نوری و طیف‌سنجی جرمی دو روش مکمل‌اند: اولی گذارهای الکترونی و فوتون‌ها را می‌سنجد؛ دومی یون‌ها را بر اساس m/z جدا می‌کند. از یکی نمی‌توان محور یا شدت دیگری را نتیجه گرفت.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Mass_spectrometry" rel="noopener noreferrer" target="_blank">Wikipedia — Mass spectrometry</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/PhysRefData/Compositions/index.html" rel="noopener noreferrer" target="_blank">NIST — Atomic Weights and Isotopic Compositions</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://ciaaw.org/" rel="noopener noreferrer" target="_blank">CIAAW — وزن اتمی و فراوانی ایزوتوپی</a><span dir="ltr">ciaaw.org</span></li></ol></footer>
 <a class="more" href="mass-spectrometry.html">صفحه موضوع</a></article>
-<article class="sec" id="applications"><header><span class="num">۱۰</span><h2>کاربرد نشر خطی</h2></header>
+<article class="sec" id="applications"><header><span class="num">9</span><h2>کاربرد نشر خطی</h2></header>
 <p class="lead">از ستاره‌ها تا نمونه آب، طیف نشری روشی برای شناخت ترکیب و شرایط فیزیکی ماده است.</p><ul class="simple-list">
- <li><b>اخترفیزیک:</b> مقایسه خطوط ستارگان و سحابی‌ها با طیف‌های مرجع، عناصر موجود را نشان می‌دهد. جابه‌جایی خطوط (z = Δλ/λ₀) سرعت و انتقال به سرخ را می‌دهد. سیسیلیا پین در ۱۹۲۵ نشان داد ستارگان عمدتاً از هیدروژن و هلیوم‌اند.</li>
- <li><b>تجزیه عنصری:</b> در ICP-OES نمونه در پلاسمای حدود ۶۰۰۰ تا ۱۰۰۰۰ کلوین برانگیخته می‌شود؛ طول موج خط، عنصر را و ارتفاع سیگنال، غلظت را (با کالیبراسیون) می‌دهد. شعله‌سنجی برای فلزات قلیایی نمونه ساده‌تر آن است.</li>
- <li><b>پلاسما:</b> نسبت شدت خطوط به دمای برانگیختگی و پهنای اشتارک به چگالی الکترونی اشاره دارد.</li>
- <li><b>LIBS:</b> لیزر پلاسمای کوچکی روی سطح می‌سازد و نور آن تحلیل می‌شود؛ روش مورد استفاده در سنجش‌های میدانی و ابزار ChemCam مریخ‌نورد کیوریاسیتی.</li>
- <li><b>روشنایی:</b> لامپ بخار سدیم عمدتاً دوتایی ۵۸۹ نانومتر و لامپ جیوه خط ۲۵۳٫۷ نانومتر می‌تابد.</li></ul>
- <p class="note">برای شناسایی مطمئن، به چند خط قوی از یک عنصر نیاز است، نه یک خط تنها؛ زیرا خطوط عناصر مختلف ممکن است روی هم بیفتند.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Astronomical_spectroscopy" target="_blank" rel="noopener noreferrer">Wikipedia — Astronomical spectroscopy</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Inductively_coupled_plasma_atomic_emission_spectroscopy" target="_blank" rel="noopener noreferrer">Wikipedia — ICP atomic emission spectroscopy</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Laser-induced_breakdown_spectroscopy" target="_blank" rel="noopener noreferrer">Wikipedia — Laser-induced breakdown spectroscopy</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
+<li><b>اخترفیزیک:</b> مقایسه خطوط ستارگان و سحابی‌ها با طیف‌های مرجع، عناصر موجود را نشان می‌دهد. جابه‌جایی خطوط (z = Δλ/λ₀) سرعت و انتقال به سرخ را می‌دهد. سیسیلیا پین در ۱۹۲۵ نشان داد ستارگان عمدتاً از هیدروژن و هلیوم‌اند.</li>
+<li><b>تجزیه عنصری:</b> در ICP-OES نمونه در پلاسمای حدود ۶۰۰۰ تا ۱۰۰۰۰ کلوین برانگیخته می‌شود؛ طول موج خط، عنصر را و ارتفاع سیگنال، غلظت را (با کالیبراسیون) می‌دهد. شعله‌سنجی برای فلزات قلیایی نمونه ساده‌تر آن است.</li>
+<li><b>پلاسما:</b> نسبت شدت خطوط به دمای برانگیختگی و پهنای اشتارک به چگالی الکترونی اشاره دارد.</li>
+<li><b>LIBS:</b> لیزر پلاسمای کوچکی روی سطح می‌سازد و نور آن تحلیل می‌شود؛ روش مورد استفاده در سنجش‌های میدانی و ابزار ChemCam مریخ‌نورد کیوریاسیتی.</li>
+<li><b>روشنایی:</b> لامپ بخار سدیم عمدتاً دوتایی ۵۸۹ نانومتر و لامپ جیوه خط ۲۵۳٫۷ نانومتر می‌تابد.</li></ul>
+<p class="note">برای شناسایی مطمئن، به چند خط قوی از یک عنصر نیاز است، نه یک خط تنها؛ زیرا خطوط عناصر مختلف ممکن است روی هم بیفتند.</p>
+
+<h3>کاربردها و محدودیت‌های شناسایی</h3>
+<p><b>اخترفیزیک:</b> خطوط جذبی و نشری در طیف ستاره‌ها و سحابی‌ها با داده‌های آزمایشگاهی مقایسه می‌شوند. انتقال دوپلری، دما، چگالی، میدان مغناطیسی و شرایط پلاسما نیز می‌توانند بر مکان و شکل خطوط اثر بگذارند؛ بنابراین شناسایی عنصر با یک خط منفرد قابل اتکا نیست.</p>
+<p><b>ICP-OES:</b> نمونه مایع به آئروسل تبدیل و به پلاسمای آرگون منتقل می‌شود. نور گسیل‌شده پس از جداسازی طول موج، با آشکارساز اندازه‌گیری می‌شود. برای گزارش غلظت به استانداردهای کالیبراسیون، تصحیح زمینه، کنترل تداخل طیفی و بررسی اثر ماتریس نیاز است.</p>
+<p><b>LIBS و شعله‌سنجی:</b> در LIBS پالس لیزر پلاسمای کوچکی روی نمونه ایجاد می‌کند؛ در شعله‌سنجی، نشر گونه‌های برانگیخته در شعله بررسی می‌شود. رنگ شعله فقط نشانه مقدماتی است و به ترکیب شیمیایی، دما، آلودگی و شرایط مشاهده وابسته است.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Astronomical_spectroscopy" rel="noopener noreferrer" target="_blank">Wikipedia — Astronomical spectroscopy</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Inductively_coupled_plasma_atomic_emission_spectroscopy" rel="noopener noreferrer" target="_blank">Wikipedia — ICP atomic emission spectroscopy</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Laser-induced_breakdown_spectroscopy" rel="noopener noreferrer" target="_blank">Wikipedia — Laser-induced breakdown spectroscopy</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
 <a class="more" href="applications.html">صفحه موضوع</a></article>
-<article class="sec" id="wavelength"><header><span class="num">۱۱</span><h2>طول موج و نماد لاندا</h2></header>
+<article class="sec" id="wavelength"><header><span class="num">10</span><h2>طول موج و نماد لاندا</h2></header>
 <p class="lead">طول موج فاصله مکانی دو نقطه هم‌فاز متوالی موج است و با نماد λ نشان داده می‌شود.</p><div class="formula">λ = c/ν　(خلأ)　　λ<sub>محیط</sub> = λ₀ / n</div><p>یکای SI متر است؛ در طیف‌سنجی نانومتر (۱۰⁻⁹ m) و گاهی آنگستروم (۱ Å = ۰٫۱ nm) رایج است. طول موج کوتاه‌تر یعنی فرکانس و انرژی فوتون بیشتر.</p>
- <div class="tablewrap"><table class="t"><tr><th>ناحیه</th><th>طول موج تقریبی</th></tr>
- <tr><td>فرابنفش (UV)</td><td dir="ltr">10 – 380 nm</td></tr>
- <tr><td>مرئی</td><td dir="ltr">380 – 750 nm</td></tr>
- <tr><td>فروسرخ (IR)</td><td dir="ltr">750 nm – 1 mm</td></tr></table></div>
- <p>مرز ناحیه مرئی قراردادی است: مراجع مختلف ۴۰۰–۷۰۰، ۳۸۰–۷۵۰ یا ۳۸۰–۷۸۰ نانومتر می‌نویسند و چشم افراد هم در لبه‌ها تفاوت دارد. در این دانشنامه از ۳۸۰ تا ۷۵۰ نانومتر استفاده می‌شود.</p>
- <p class="note">هنگام ورود به محیطی با ضریب شکست n، فرکانس ثابت می‌ماند و طول موج به λ₀/n کاهش می‌یابد. برای هوا n≈۱٫۰۰۰۲۸ است؛ بنابراین خط سدیم ۵۸۹ nm در خلأ و در هوا حدود ۰٫۱۶ nm اختلاف دارد.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Wavelength" target="_blank" rel="noopener noreferrer">Wikipedia — Wavelength</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Visible_spectrum" target="_blank" rel="noopener noreferrer">Wikipedia — Visible spectrum</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Electromagnetic_spectrum" target="_blank" rel="noopener noreferrer">Wikipedia — Electromagnetic spectrum</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
+<div class="tablewrap"><table class="t"><tr><th>ناحیه</th><th>طول موج تقریبی</th></tr>
+<tr><td>فرابنفش (UV)</td><td dir="ltr">10 – 380 nm</td></tr>
+<tr><td>مرئی</td><td dir="ltr">380 – 750 nm</td></tr>
+<tr><td>فروسرخ (IR)</td><td dir="ltr">750 nm – 1 mm</td></tr></table></div>
+<p>مرز ناحیه مرئی قراردادی است: مراجع مختلف ۴۰۰–۷۰۰، ۳۸۰–۷۵۰ یا ۳۸۰–۷۸۰ نانومتر می‌نویسند و چشم افراد هم در لبه‌ها تفاوت دارد. در این دانشنامه از ۳۸۰ تا ۷۵۰ نانومتر استفاده می‌شود.</p>
+<p class="note">هنگام ورود به محیطی با ضریب شکست n، فرکانس ثابت می‌ماند و طول موج به λ₀/n کاهش می‌یابد. برای هوا n≈۱٫۰۰۰۲۸ است؛ بنابراین خط سدیم ۵۸۹ nm در خلأ و در هوا حدود ۰٫۱۶ nm اختلاف دارد.</p>
+
+<h3>طول موج، فرکانس و عدد موج</h3>
+<p>در خلأ رابطه c=λν برقرار است. در محیطی با ضریب شکست n، برای محیط شفاف و غیردیسپرسیو در تقریب ساده، λ<sub>medium</sub>=λ<sub>vac</sub>/n و فرکانس ثابت می‌ماند. در محیط‌های پاشنده، n به طول موج وابسته است؛ بنابراین مقدار دقیق باید با شرایط محیط و قرارداد اندازه‌گیری همراه باشد.</p>
+<p>مرزهای UV، مرئی و IR قراردادی و وابسته به حوزه کاربردند. محدوده مرئی 380 تا 750 nm در این دانشنامه یک انتخاب آموزشی است، نه مرز تیز فیزیولوژیک. نوار رنگی نمایشگر نیز بازنمایی تقریبی ادراک رنگ است و نمی‌تواند UV یا IR را به رنگ واقعی قابل دیدن تبدیل کند.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Wavelength" rel="noopener noreferrer" target="_blank">Wikipedia — Wavelength</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Visible_spectrum" rel="noopener noreferrer" target="_blank">Wikipedia — Visible spectrum</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Electromagnetic_spectrum" rel="noopener noreferrer" target="_blank">Wikipedia — Electromagnetic spectrum</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
 <a class="more" href="wavelength.html">صفحه موضوع</a></article>
-<article class="sec" id="planck"><header><span class="num">۱۲</span><h2>ثابت پلانک و کوانتیده‌بودن انرژی</h2></header>
+<article class="sec" id="planck"><header><span class="num">11</span><h2>ثابت پلانک و کوانتیده‌بودن انرژی</h2></header>
 <p class="lead">پلانک برای توضیح تابش جسم سیاه فرض کرد انرژی فقط در بسته‌های hν مبادله می‌شود.</p><p>از ۲۰ مه ۲۰۱۹، مقدار h در SI دقیق و برابر 6.62607015×10⁻³⁴ J·s تعریف شده است. ثابت کاهش‌یافته ħ = h/2π در معادلات کوانتومی (مثل L = nħ) می‌آید.</p><div class="formula">B<sub>λ</sub>(T) = (2hc²/λ⁵) · 1 / (e<sup>hc/λkT</sup> − 1)</div><p>این قانون با اندازه‌گیری‌ها سازگار است. مدل کلاسیک ریلی–جینز (B = 2ckT/λ⁴) در طول موج‌های بلند درست است ولی در طول موج‌های کوتاه به بی‌نهایت می‌رود؛ این «فاجعه فرابنفش» نشانه ناکامی فیزیک کلاسیک بود. دو نتیجه مشهور:</p><div class="formula">قانون وین: λ<sub>max</sub> · T = 2.8978×10⁻³ m·K　　قانون استفان–بولتزمان: j = σT⁴, σ = 5.670374×10⁻⁸ W·m⁻²·K⁻⁴</div><p>مثال: سطح خورشید با دمای حدود ۵۷۷۲ کلوین بیشینه تابش را نزدیک ۵۰۲ نانومتر (سبز-آبی) دارد. در شبیه‌ساز دمای ۵۸۰۰ K، قله نزدیک ۵۰۰ nm می‌افتد.</p>
- <p class="note">پلانک ۱۹۰۰ و انیشتین ۱۹۰۵ (فوتوالکتریک): کوانتیده‌بودن را نخست برای تابش و سپس برای نور پذیرفتند، و بور ۱۹۱۳ آن را در اتم به کار برد.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Planck%27s_law" target="_blank" rel="noopener noreferrer">Wikipedia — Planck's law</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?h" target="_blank" rel="noopener noreferrer">NIST — مقدار ثابت پلانک</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://en.wikipedia.org/wiki/Ultraviolet_catastrophe" target="_blank" rel="noopener noreferrer">Wikipedia — Ultraviolet catastrophe</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
+<p class="note">پلانک ۱۹۰۰ و انیشتین ۱۹۰۵ (فوتوالکتریک): کوانتیده‌بودن را نخست برای تابش و سپس برای نور پذیرفتند، و بور ۱۹۱۳ آن را در اتم به کار برد.</p>
+
+<h3>طیف جسم سیاه با طیف خطی اتمی یکی نیست</h3>
+<p>قانون پلانک توزیع پیوسته تابش تعادلی جسم سیاه را بر حسب طول موج و دما توصیف می‌کند. خطوط اتمی، در مقابل، به گذارهای مشخص میان حالت‌های کوانتومی مربوط‌اند. در یک منبع واقعی ممکن است زمینه پیوسته و خطوط باریک هم‌زمان حضور داشته باشند.</p>
+<p>در قانون پلانک، B<sub>λ</sub> تابندگی طیفی بر حسب طول موج است؛ اگر به‌جای طول موج، توزیع بر حسب فرکانس را رسم کنید، تابع و محل بیشینه نمودار به شکل متفاوتی بیان می‌شود. قانون جابه‌جایی وین برای بیشینه B<sub>λ</sub> به کار می‌رود و نباید بدون تبدیل مناسب با بیشینه B<sub>ν</sub> یکی گرفته شود.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Planck%27s_law" rel="noopener noreferrer" target="_blank">Wikipedia — Planck's law</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?h" rel="noopener noreferrer" target="_blank">NIST — مقدار ثابت پلانک</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://en.wikipedia.org/wiki/Ultraviolet_catastrophe" rel="noopener noreferrer" target="_blank">Wikipedia — Ultraviolet catastrophe</a><span dir="ltr">en.wikipedia.org</span></li></ol></footer>
 <a class="more" href="planck.html">صفحه موضوع</a></article>
-<article class="sec" id="fact-check"><header><span class="num">۱۳</span><h2>راستی‌آزمایی علمی</h2></header>
+<article class="sec" id="fact-check"><header><span class="num">12</span><h2>راستی‌آزمایی علمی</h2></header>
 <p class="lead">یک مقدار علمی وقتی قابل اعتماد است که یکا، فرض‌ها و منبع آن روشن باشد.</p><p>روش پیشنهادی هنگام بازبینی هر رابطه یا عدد در این دانشنامه:</p>
- <ol class="simple-list">
- <li><b>یکا و بُعد:</b> دو طرف رابطه یکای یکسان داشته باشند و تبدیل‌ها (eV به J، nm به m) درست باشند.</li>
- <li><b>فرض مدل:</b> مدل بور فقط برای تک‌الکترونی‌ها مناسب است؛ ریلی–جینز فقط برای طول موج‌های بلند.</li>
- <li><b>بازمحاسبه مستقل:</b> مثلاً Hα را از فرمول ریدبرگ حساب و با مقدار NIST (۶۵۶٫۲۸ nm در هوا) مقایسه کنید.</li>
- <li><b>منبع اولیه:</b> ثابت‌ها از CODATA/SI، خطوط طیفی از NIST ASD، وزن اتمی از IUPAC/CIAAW.</li>
- <li><b>شرایط اندازه‌گیری:</b> هوا یا خلأ، دما و فشار، و دقت داده را ذکر کنید.</li></ol>
- <p>چند باور نادرست رایج:</p>
- <ul class="simple-list">
- <li>«الکترون روی مدار می‌چرخد» — در مدل کوانتومی مسیر معنا ندارد؛ اوربیتال توزیع احتمال است.</li>
- <li>«مدل بور برای همه اتم‌هاست» — فقط برای هیدروژن و یون‌های تک‌الکترونی دقیق است.</li>
- <li>«نمایش مقیاس هسته در تصویرها واقعی است» — همیشه بزرگ‌نمایی شده است.</li>
- <li>«ناحیه مرئی دقیقاً ۴۰۰ تا ۷۰۰ nm است» — مرز قراردادی است و مراجع فرق می‌کنند.</li></ul>
- <p class="note">نتیجه بازبینی کامل این نسخه، شامل جدول تطابق با مراجع و اصلاحات انجام‌شده، در صفحه «منابع و تطابق» آمده است.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://physics.nist.gov/cuu/Constants/" target="_blank" rel="noopener noreferrer">NIST CODATA — ثابت‌های بنیادی</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://physics.nist.gov/asd" target="_blank" rel="noopener noreferrer">NIST Atomic Spectra Database (ASD)</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://goldbook.iupac.org/" target="_blank" rel="noopener noreferrer">IUPAC Gold Book</a><span dir="ltr">goldbook.iupac.org</span></li></ol></footer>
+<ol class="simple-list">
+<li><b>یکا و بُعد:</b> دو طرف رابطه یکای یکسان داشته باشند و تبدیل‌ها (eV به J، nm به m) درست باشند.</li>
+<li><b>فرض مدل:</b> مدل بور فقط برای تک‌الکترونی‌ها مناسب است؛ ریلی–جینز فقط برای طول موج‌های بلند.</li>
+<li><b>بازمحاسبه مستقل:</b> مثلاً Hα را از فرمول ریدبرگ حساب و با مقدار NIST (۶۵۶٫۲۸ nm در هوا) مقایسه کنید.</li>
+<li><b>منبع اولیه:</b> ثابت‌ها از CODATA/SI، خطوط طیفی از NIST ASD، وزن اتمی از IUPAC/CIAAW.</li>
+<li><b>شرایط اندازه‌گیری:</b> هوا یا خلأ، دما و فشار، و دقت داده را ذکر کنید.</li></ol>
+<p>چند باور نادرست رایج:</p>
+<ul class="simple-list">
+<li>«الکترون روی مدار می‌چرخد» — در مدل کوانتومی مسیر معنا ندارد؛ اوربیتال توزیع احتمال است.</li>
+<li>«مدل بور برای همه اتم‌هاست» — فقط برای هیدروژن و یون‌های تک‌الکترونی دقیق است.</li>
+<li>«نمایش مقیاس هسته در تصویرها واقعی است» — همیشه بزرگ‌نمایی شده است.</li>
+<li>«ناحیه مرئی دقیقاً ۴۰۰ تا ۷۰۰ nm است» — مرز قراردادی است و مراجع فرق می‌کنند.</li></ul>
+<p class="note">نتیجه بازبینی کامل این نسخه، شامل جدول تطابق با مراجع و اصلاحات انجام‌شده، در صفحه «منابع و تطابق» آمده است.</p>
+
+<h3>چک‌لیست کنترل کیفیت علمی</h3>
+<ol class="simple-list">
+<li>نام گونه را کامل بنویسید: عنصر، حالت خنثی یا یون، و مرحله یونش.</li>
+<li>برای هر خط، طول موج، واحد، هوا/خلأ، شدت، عدم قطعیت و مرجع را نگه دارید.</li>
+<li>خطوط هیدروژن‌مانند را با رابطه مناسب و گونه تک‌الکترونی محاسبه کنید؛ فرمول H را به اتم چندالکترونی تعمیم ندهید.</li>
+<li>شدت نسبی را فقط در چارچوب همان منبع و همان گونه تفسیر کنید؛ آن را مستقیماً غلظت ننامید.</li>
+<li>در توری پراش، شرط |mλ/d|≤1 را کنترل کنید و زاویه ناممکن را با clamp پنهان نکنید.</li>
+<li>برای دو خط نزدیک، تفکیک ایده‌آل توری را از تفکیک واقعی دستگاه جدا کنید.</li>
+<li>برای مدل‌های سه‌بعدی، مشخص کنید کدام تصویر شماتیک، هیدروژن‌مانند یا تقریب چندالکترونی است.</li>
+<li>منبع داده و تاریخ/نسخه آن را ثبت کنید؛ NIST ASD برای خطوط و ترازهای اتمی مرجع اصلی مناسبی است.</li>
+</ol>
+<p class="note">صفحه «منابع و تطابق» باید فقط بررسی‌های علمی و داده‌های واقعاً ارزیابی‌شده را نشان دهد؛ تا زمانی که هر مورد مستقل آزموده نشده، از عبارت‌هایی مانند «تأیید کامل همه داده‌ها» استفاده نکنید.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://physics.nist.gov/cuu/Constants/" rel="noopener noreferrer" target="_blank">NIST CODATA — ثابت‌های بنیادی</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://physics.nist.gov/asd" rel="noopener noreferrer" target="_blank">NIST Atomic Spectra Database (ASD)</a><span dir="ltr">physics.nist.gov</span></li><li><a href="https://goldbook.iupac.org/" rel="noopener noreferrer" target="_blank">IUPAC Gold Book</a><span dir="ltr">goldbook.iupac.org</span></li></ol></footer>
 <a class="more" href="fact-check.html">صفحه موضوع</a></article>
-<article class="sec" id="hydrogen-series"><header><span class="num">۱۴</span><h2>سری‌های طیفی اتم هیدروژن</h2></header>
-<p class="lead">خطوط هیدروژن در خانواده‌هایی دسته‌بندی می‌شوند که هر خانواده به یک تراز پایانی مشترک n<sub>f</sub> می‌رسد.</p><div class="formula">1/λ = R<sub>H</sub> ( 1/n<sub>f</sub>² − 1/n<sub>i</sub>² )　　n<sub>i</sub> > n<sub>f</sub></div><p>بالمر در ۱۸۸۵ فرمولی تجربی برای خطوط مرئی یافت، ریدبرگ آن را در ۱۸۸۸ تعمیم داد و بور در ۱۹۱۳ مقدار R را از ثابت‌های بنیادی به دست آورد. مقدار R<sub>H</sub> ≈ 1.0967758×10⁷ m⁻¹ است و از R∞ با تصحیح جرم کاهیده (حرکت هسته) به دست می‌آید: R<sub>H</sub> = R∞ / (1 + mₑ/mₚ).</p>
- <div class="tablewrap"><table class="t"><tr><th>سری</th><th>n<sub>f</sub></th><th>ناحیه</th><th>اولین خط (nm)</th><th>حد سری (nm، خلأ)</th></tr><tr><td>لایمن</td><td>1</td><td>فرابنفش</td><td dir="ltr">121.57 (خلأ)</td><td dir="ltr">91.18</td></tr><tr><td>بالمر</td><td>2</td><td>مرئی</td><td dir="ltr">656.29 (هوا)</td><td dir="ltr">364.71</td></tr><tr><td>پاشن</td><td>3</td><td>فروسرخ نزدیک</td><td dir="ltr">1875.1 (هوا)</td><td dir="ltr">820.6</td></tr><tr><td>براکت</td><td>4</td><td>فروسرخ</td><td dir="ltr">4.05 μm</td><td dir="ltr">1.46 μm</td></tr><tr><td>پفوند</td><td>5</td><td>فروسرخ دور</td><td dir="ltr">7.46 μm</td><td dir="ltr">2.28 μm</td></tr></table></div>
- <p>خطوط مرئی بالمر: Hα ≈ 656.29، Hβ ≈ 486.14، Hγ ≈ 434.05 و Hδ ≈ 410.18 نانومتر (در هوا). ‏«حد سری» طول موجی است که خطوط به آن میل می‌کنند (n<sub>i</sub> → ∞) و با انرژی یونش از آن تراز متناظر است.</p>
- <p class="note">فقط بالمر در ناحیه مرئی است؛ سری لایمن در فرابنفش خلأ و پاشن، براکت و پفوند در فروسرخ‌اند و با چشم دیده نمی‌شوند.</p>
-<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Hydrogen_spectral_series" target="_blank" rel="noopener noreferrer">Wikipedia — Hydrogen spectral series</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Rydberg_formula" target="_blank" rel="noopener noreferrer">Wikipedia — Rydberg formula</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/asd" target="_blank" rel="noopener noreferrer">NIST Atomic Spectra Database (ASD)</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
+<article class="sec" id="hydrogen-series"><header><span class="num">13</span><h2>سری‌های طیفی اتم هیدروژن</h2></header>
+<p class="lead">خطوط هیدروژن در خانواده‌هایی دسته‌بندی می‌شوند که هر خانواده به یک تراز پایانی مشترک n<sub>f</sub> می‌رسد.</p><div class="formula">1/λ = R<sub>H</sub> ( 1/n<sub>f</sub>² − 1/n<sub>i</sub>² )　　n<sub>i</sub> &gt; n<sub>f</sub></div><p>بالمر در ۱۸۸۵ فرمولی تجربی برای خطوط مرئی یافت، ریدبرگ آن را در ۱۸۸۸ تعمیم داد و بور در ۱۹۱۳ مقدار R را از ثابت‌های بنیادی به دست آورد. مقدار R<sub>H</sub> ≈ 1.0967758×10⁷ m⁻¹ است و از R∞ با تصحیح جرم کاهیده (حرکت هسته) به دست می‌آید: R<sub>H</sub> = R∞ / (1 + mₑ/mₚ).</p>
+<div class="tablewrap"><table class="t"><tr><th>سری</th><th>n<sub>f</sub></th><th>ناحیه</th><th>اولین خط (nm)</th><th>حد سری (nm، خلأ)</th></tr><tr><td>لایمن</td><td>1</td><td>فرابنفش</td><td dir="ltr">121.57 (خلأ)</td><td dir="ltr">91.18</td></tr><tr><td>بالمر</td><td>2</td><td>مرئی</td><td dir="ltr">656.29 (هوا)</td><td dir="ltr">364.71</td></tr><tr><td>پاشن</td><td>3</td><td>فروسرخ نزدیک</td><td dir="ltr">1875.1 (هوا)</td><td dir="ltr">820.6</td></tr><tr><td>براکت</td><td>4</td><td>فروسرخ</td><td dir="ltr">4.05 μm</td><td dir="ltr">1.46 μm</td></tr><tr><td>پفوند</td><td>5</td><td>فروسرخ دور</td><td dir="ltr">7.46 μm</td><td dir="ltr">2.28 μm</td></tr></table></div>
+<p>خطوط مرئی بالمر: Hα ≈ 656.29، Hβ ≈ 486.14، Hγ ≈ 434.05 و Hδ ≈ 410.18 نانومتر (در هوا). ‏«حد سری» طول موجی است که خطوط به آن میل می‌کنند (n<sub>i</sub> → ∞) و با انرژی یونش از آن تراز متناظر است.</p>
+<p class="note">فقط بالمر در ناحیه مرئی است؛ سری لایمن در فرابنفش خلأ و پاشن، براکت و پفوند در فروسرخ‌اند و با چشم دیده نمی‌شوند.</p>
+
+<h3>معنای سری‌ها</h3>
+<p>در هر سری، تراز نهایی n<sub>f</sub> ثابت است و تراز آغازین n<sub>i</sub> از n<sub>f</sub> بزرگ‌تر می‌شود. با افزایش n<sub>i</sub>، خطوط به حد سری نزدیک‌تر و فاصله میان آن‌ها کمتر می‌شود. حد سری متناظر با انرژی لازم برای یونش از تراز نهایی است.</p>
+<p>سری لایمن به n<sub>f</sub>=1 ختم می‌شود و در فرابنفش است؛ بالمر به n<sub>f</sub>=2 ختم می‌شود و بخشی از خطوط آن مرئی‌اند؛ پاشن، براکت و پفوند به‌ترتیب به n<sub>f</sub>=3، 4 و 5 ختم می‌شوند و در فروسرخ قرار دارند. فقط بخشی از سری بالمر در محدوده دید انسان قرار می‌گیرد.</p>
+<p>اعداد جدول، مقادیر تقریبی برای اتم هیدروژن‌اند. در دقت بالا باید ساختار ریز، جرم ایزوتوپ، جابه‌جایی لامب و قرارداد هوا/خلأ را لحاظ کرد. دوتریوم نیز به دلیل جرم هسته متفاوت، جابه‌جایی ایزوتوپی کوچکی در خطوط دارد.</p>
+<footer class="srcs"><h3>منابع این بخش</h3><ol><li><a href="https://en.wikipedia.org/wiki/Hydrogen_spectral_series" rel="noopener noreferrer" target="_blank">Wikipedia — Hydrogen spectral series</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Rydberg_formula" rel="noopener noreferrer" target="_blank">Wikipedia — Rydberg formula</a><span dir="ltr">en.wikipedia.org</span></li><li><a href="https://physics.nist.gov/asd" rel="noopener noreferrer" target="_blank">NIST Atomic Spectra Database (ASD)</a><span dir="ltr">physics.nist.gov</span></li></ol></footer>
 <a class="more" href="hydrogen-series.html">صفحه موضوع</a></article>
 </div></div></main>
-<footer class="site-credit"><strong>تهیه‌کننده:</strong> زهرا رضوانی　·　<strong>استاد راهنما:</strong> دکتر زینالی<br>تیم SpectraLab · مشارکت‌کنندگان GitHub</footer>
+<footer class="site-credit"><strong>تهیه‌کننده:</strong> زهرا رضوانی　·　<strong>استاد راهنما:</strong> دکتر زینالی<br/>تیم SpectraLab · مشارکت‌کنندگان GitHub</footer>
 <script>
 (()=>{const links=[...document.querySelectorAll('#toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
 if(!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-20% 0px -70% 0px'});
 document.querySelectorAll('.sec').forEach(s=>io.observe(s))})();
-</script></body></html>
+</script><script>
+(()=>{const chapters=[...document.querySelectorAll('.reading .sec')],links=[...document.querySelectorAll('#toc a')],prev=document.getElementById('prevChapter'),next=document.getElementById('nextChapter'),count=document.getElementById('chapterCount'),bar=document.getElementById('chapterProgress');let current=0,busy=false;
+function activate(i,writeHash=true){if(busy)return; i=Math.max(0,Math.min(chapters.length-1,i));const old=chapters[current],target=chapters[i];if(i===current)return;busy=true;old.classList.remove('active');setTimeout(()=>{old.style.display='none';target.style.display='block';requestAnimationFrame(()=>{target.classList.add('active');current=i;links.forEach((a,j)=>{a.classList.toggle('active',j===i);if(j===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});prev.disabled=i===0;next.disabled=i===chapters.length-1;count.textContent=`فصل ${i+1} از ${chapters.length}`;bar.style.width=((i+1)/chapters.length*100)+'%';if(writeHash)history.replaceState(null,'','#'+target.id);busy=false})},180)}
+chapters.forEach((c,i)=>{c.style.display=i===0?'block':'none';if(i===0)c.classList.add('active')});links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();activate(i)}));prev.addEventListener('click',()=>activate(current-1));next.addEventListener('click',()=>activate(current+1));document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='ArrowRight')activate(current+1);if(e.altKey&&e.key==='ArrowLeft')activate(current-1)});let h=location.hash.slice(1),idx=chapters.findIndex(c=>c.id===h);if(idx>0){chapters[0].classList.remove('active');chapters[0].style.display='none';chapters[idx].style.display='block';chapters[idx].classList.add('active');current=idx}prev.disabled=current===0;next.disabled=current===chapters.length-1;count.textContent=`فصل ${current+1} از ${chapters.length}`;bar.style.width=((current+1)/chapters.length*100)+'%';links.forEach((a,j)=>a.classList.toggle('active',j===current));
+})();
+</script>
+<script src="../guard.js"></script></body></html>

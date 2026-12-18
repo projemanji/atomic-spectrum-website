@@ -1,0 +1,37 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="maquette.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet"><title>شبیه‌ساز | دانشنامه ماکت‌سازی</title></head><body>
+<nav class="nav"><a href="index.html">← دانشنامه ماکت‌سازی</a><a id="toInt" href="interior.html">نمای داخلی این مدل ▸</a></nav>
+<header class="hero" style="padding:10px 0 14px"><span class="eyebrow" id="sType"></span><h1 id="sName" style="margin:4px 0"></h1><p id="sInfo"></p></header>
+<main class="wrap"><div class="split"><div><div class="stage" id="stage"><div class="hud"><div>T+ <b id="clock">00:00</b></div><div id="evNow"></div></div></div>
+<div class="ctl"><button class="btn" id="go">▶ شروع پرتاب</button><button class="btn alt" id="reset">↺ بازنشانی</button><label>نمای منفجرشده<input type="range" id="exp" min="0" max="1" step=".01" value="0"></label><label>سرعت<input type="range" id="spd" min=".4" max="3" step=".1" value="1"></label></div>
+<p class="note">مسیر و ارتفاع فقط برای نمایش بصری‌اند. زمان‌بندی رویدادها نمونه و تقریبی است و در مأموریت‌های مختلف فرق می‌کند. این شبیه‌ساز، مدل فیزیکی دقیق پرواز نیست.</p></div>
+<div class="panel"><h3 style="margin-top:0">رویدادهای پرتاب</h3><ul class="ev" id="evs"></ul><p class="note"><a class="btn" id="toInt2" href="interior.html">دیدن فضای داخلی و اجزا ◂</a></p></div></div></main>
+<script src="../atomic-spectrum/vendor/three.min.js"></script><script src="../atomic-spectrum/vendor/OrbitControls.js"></script><script src="maquette.js"></script><script src="view.js"></script>
+<script>
+const {T,CATALOG}=MAQ,id=new URLSearchParams(location.search).get('m')||'atlas5',c=CATALOG[id]||CATALOG.atlas5,$=i=>document.getElementById(i);
+$('sType').textContent=c.type+' · '+c.en;$('sName').textContent=c.name;$('sInfo').textContent=c.info;$('toInt').href=$('toInt2').href='interior.html?m='+c.id;
+const S=MAQ.stage($('stage')),m=MAQ.load(c.id,S);m.frame();
+const gnd=new T.Mesh(new T.CircleGeometry(400,64),new T.MeshStandardMaterial({color:0x1a2236,roughness:1}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.05;S.sc.add(gnd);S.sc.add(new T.GridHelper(400,40,0x2b3a66,0x1a2447));
+const tw=new T.Group();[[-7,0],[7,0]].forEach(([x,z])=>{const b=new T.Mesh(new T.BoxGeometry(.6,m.height*.6,.6),new T.MeshStandardMaterial({color:0x586079}));b.position.set(x,m.height*.3,z);tw.add(b)});S.sc.add(tw);
+const plume=new T.Group();const pc=new T.Mesh(new T.ConeGeometry(.9,5,20,1,true),new T.MeshBasicMaterial({color:0xffa24d,transparent:true,opacity:.85,side:T.DoubleSide}));pc.position.y=-2.5;pc.rotation.x=Math.PI;const pi=new T.Mesh(new T.ConeGeometry(.5,3.4,16,1,true),new T.MeshBasicMaterial({color:0xfff3c0,transparent:true,opacity:.9,side:T.DoubleSide}));pi.position.y=-1.7;pi.rotation.x=Math.PI;plume.add(pc,pi);plume.visible=false;m.R.add(plume);
+const solar=m.byId('solar');if(solar)solar.obj.scale.x=.05;
+let sim={t:0,run:false,done:new Set(),sep:[],plumeOn:false,ry:0,ex:0},evs=m.eventsTL;
+const ul=$('evs');evs.forEach(e=>{const li=document.createElement('li');li.textContent=e[1];ul.append(li)});
+function plumeAt(y,s){plume.position.y=y;plume.scale.set(s,s,s);plume.visible=true}
+function act(ev){const a=ev[2]||'';if(a==='plume'){sim.plumeOn=true;plumeAt(m.plumeY,id==='atlas5'?1.6:.8)}
+ else if(a.startsWith('sep:')){a.slice(4).split(',').forEach(pid=>{const p=m.byId(pid);if(!p)return;const w=new T.Vector3();p.obj.getWorldPosition(w);m.R.remove(p.obj);m.world.add(p.obj);const dir=p.radial?new T.Vector3(1,-.2,.3):new T.Vector3((Math.random()-.5)*2,p.sep?.35:-.2,(Math.random()-.5)*2);p.obj.position.y+=m.R.position.y;sim.sep.push({p,v:dir.normalize().multiplyScalar(id==='atlas5'?8:5),w:new T.Vector3(Math.random()*.4,Math.random()*.4,Math.random()*.4),life:0});p.sepped=true});
+  if(a.includes('core')){plumeAt(34.6,.5);pc.material.color.set(0x8ecbff)}if(a.includes('fairing')){}}
+ else if(a==='solar'){sim.solar=true}else if(a==='centaur'){plume.visible=true;pc.material.color.set(0x8ecbff)}}
+function reset(){sim.t=0;sim.run=false;sim.done.clear();sim.sep.forEach(s=>{});location.reload()}
+$('reset').onclick=reset;$('go').onclick=()=>{if(sim.run){sim.run=false;$('go').textContent='▶ ادامه'}else{sim.run=true;$('exp').value=0;m.explode(0);$('go').textContent='⏸ توقف'}};
+$('exp').oninput=()=>{if(sim.t===0)m.explode(+$('exp').value)};
+const clock=$('clock'),evNow=$('evNow'),lis=ul.children;let last=0;
+S.ticks.push((t,dt)=>{const sp=+$('spd').value;
+ if(sim.run&&sim.t<m.tmax){sim.t+=dt*sp*(m.tmax/24);
+  evs.forEach((e,i)=>{if(sim.t>=e[0]&&!sim.done.has(i)){sim.done.add(i);act(e);for(let k=0;k<lis.length;k++)lis[k].classList.toggle('on',k===i);evNow.textContent=e[1]}});
+  if(m.accel||sim.plumeOn){const a=m.accel?.05:.02,y=.5*a*sim.t*sim.t*(sim.plumeOn||m.accel?1:0);if(id==='orion'){sim.ry=Math.max(0,(sim.t-310))*1.2}else sim.ry=y;}
+  m.R.position.y=sim.ry;const dy=sim.ry-last;last=sim.ry;S.cam.position.y+=dy;S.ctl.target.y+=dy;gnd.position.y=-.05;gnd.visible=sim.ry<300;tw.visible=sim.ry<60;
+  const mm=Math.floor(sim.t),mn=Math.floor(mm/60),ss=mm%60;clock.textContent=String(mn).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
+ if(sim.solar&&solar&&solar.obj.scale.x<1)solar.obj.scale.x=Math.min(1,solar.obj.scale.x+dt*.5);
+ sim.sep.forEach(s=>{if(!sim.run)return;s.life+=dt;const o=s.p.obj;o.position.addScaledVector(s.v,dt);s.v.y-=dt*3;o.rotation.x+=s.w.x*dt;o.rotation.z+=s.w.z*dt;if(s.life>10)o.visible=false});
+ if(plume.visible){const f=1+.12*Math.sin(t*40);plume.scale.y=(plume.userData.s=plume.scale.x)*f}});
+</script><script src="../guard.js"></script></body></html>

@@ -1,40 +1,37 @@
-دانشنامه طیف اتمی — نسخه به‌روزشده
+EVAN — دانشنامه طیف اتمی | نسخه V7
+========================
 
-تغییرات این نسخه:
-- تصویر ارسالی کاربر به‌عنوان پس‌زمینه اختصاصی theory.html اضافه شد.
-- بخش بزرگ «مسیرهای شناخت دنیای اتم» از صفحه اصلی حذف شد.
-- فهرست ۱۴ موضوع به‌شکل لینک‌های متنی ظریف در انتهای محتوای صفحه اصلی قرار گرفت.
-- فهرست موضوعات theory.html حفظ شد و درست پیش از اعتبار نویسنده و استاد راهنما قرار دارد.
-- رنگ لینک‌های فهرست‌ها یکدست و هماهنگ با تم بنفش انتخاب شد.
-- فونت Vazirmatn از Google Fonts بارگذاری می‌شود؛ در صورت نبود اینترنت، فونت‌های جایگزین سیستم استفاده می‌شوند.
-- فایل موسیقی ارسالی با نام assets/site-background-music.mp3 به‌صورت موسیقی پس‌زمینه در همه صفحات قرار گرفت. پخش خودکار ممکن است به‌دلیل محدودیت مرورگر مسدود شود؛ کنترل کوچک «پخش موسیقی» برای شروع دستی در نظر گرفته شده است.
-- ویدئوی پس‌زمینه صفحه اصلی و سایر فایل‌های رسانه‌ای موجود حفظ شدند.
-- فایل صوتی قبلی assets/background-music.mp3 نیز حفظ شده است.
+محتویات
+- صفحه اصلی EVAN
+- دانشنامه طیف اتمی
+- مدل‌های تاریخی اتم و مدل سه‌بعدی بور
+- جدول تناوبی و نمایش مدل اتمی
+- طیف‌سنج نشری و ابزار طراحی طیف‌سنج
+- کارگاه تطبیق طیف سه عنصر مرجع با نمونه ناشناس
+- مقایسه طیف‌ها، اوربیتال‌ها، گذارهای کوانتومی و اکتشافگر طول موج
+- بخش تئوری و صفحه منابع
 
-اجرا:
-ZIP را استخراج و index.html را باز کنید. برای عملکرد بهتر ویدئو و رسانه‌ها، اجرای پوشه با وب‌سرور محلی توصیه می‌شود.
+تغییرات این نسخه
+- حذف صفحه آزمون و مسیر یادگیری
+- بازگرداندن لینک مستقیم مدل بور در صفحه اصلی
+- اصلاح مدل رادرفورد: الکترون‌ها روی مسیرهای کلاسیکیِ شماتیک حرکت می‌کنند؛ مسیرها ترازهای کوانتیده یا مدارهای پایدار واقعی نیستند.
+- جایگزینی چیدمان تصادفی نوکلئون‌ها با توزیع هندسیِ قطعی برای پایداری و خوانایی بهتر مدل هسته
+- افزودن کارگاه تطبیق الگوی خطوط طیفی H I، Na I و Hg I با نمونه ناشناس X-04
+- صفحه منابع به فهرست ساده‌ای از رفرنس‌ها و لینک‌ها تبدیل شد.
+- افزودن موسیقی منتخب کاربر به‌صورت پخش اختیاری؛ هیچ صدایی خودکار آغاز نمی‌شود.
 
+محدودیت‌های علمی که باید روشن بمانند
+- مدل بور برای هیدروژن و یون‌های تک‌الکترونی مناسب است؛ برای اتم‌های خنثی چندالکترونی مدل دقیق نیست.
+- مدل رادرفورد یک مدل تاریخی کلاسیکی است و پایداری اتم را توضیح نمی‌دهد؛ مسیرهای نمایش‌داده‌شده فقط برای تصویرسازی‌اند.
+- مدل ابر الکترونی چندالکترونی یک تقریب مستقل‌ذره‌ای است، نه حل کامل مسئله چندالکترونی.
+- بانک داخلی خطوط طیفی فقط یک زیرمجموعه آموزشی برای برخی عناصر است. اعداد شدت ۱ تا ۱۰ شاخص‌های نمایشی‌اند و نباید شدت تجربی یا غلظت تلقی شوند.
+- برای پژوهش، گونه و مرحله یونش، طول موج هوا/خلأ، عدم قطعیت و احتمال گذار را از NIST ASD بازیابی کنید.
+- در کارگاه X-04، داده ناشناس شبیه‌سازی‌شده است و یک جابه‌جایی کالیبراسیون مشترک حدود ۰٫۱۲ نانومتر دارد؛ این داده آزمایش واقعی نیست.
 
-Revision 2026-12-16:
-- Theory hero background replaced with the newly supplied abstract purple/blue image.
-- Homepage spectroscopy feature now uses the newly supplied laser experiment image.
-- Homepage topic index compacted and kept at the bottom of the main content.
-- Shared background music remembers playback state and timestamp across page navigation; browser autoplay restrictions may require one initial user click.
+موسیقی
+فایل موسیقی کاربر در atomic-spectrum/assets/evan-theme.mp3 قرار دارد.
+پخش فقط با اقدام مستقیم بازدیدکننده و از طریق کنترل صوتی انجام می‌شود.
+پیش از انتشار عمومی، مجوز استفاده و انتشار این فایل صوتی را بررسی کنید.
 
-EVAN portal update:
-- New root index.html is the EVAN entry page, inspired by the supplied 4-second iridescent-orb video.
-- The existing Atomic Spectrum Encyclopedia is preserved under atomic-spectrum/ with its original relative asset paths.
-- A separate, intentionally empty Physics Encyclopedia landing page is available at physics/index.html.
-- The EVAN host loads the encyclopedia inside an iframe and owns the background audio player, so the same audio element remains alive while navigating between encyclopedia pages.
-- The simulator at atomic-spectrum/lab.html now provides an interactive 3D-style conceptual model for each of the 14 topic areas, with topic navigation, drag/slider rotation, scale parameter and display modes.
-- Simulator geometry is an educational visual representation, not a physically exact quantum-mechanical orbital solver. The models and controls run locally without a 3D library or external runtime dependency.
-
-
-Revision 2026-12-16 (v3 — real 3D):
-- lab.html rewritten with real WebGL (three.js r147, bundled locally in vendor/; works offline). Spheres are true spheres, with lighting, orbit/zoom/pan.
-- Atom models for ANY element Z=1..118: Dalton (solid sphere), Thomson (plum pudding), Rutherford, Bohr (shells from real ground-state configuration), Quantum (probability cloud from hydrogen-like radial functions with Slater effective Z).
-- Orbitals: Monte-Carlo samples of |psi|^2 for 1s,2s,2p,3s,3p,3d (real harmonics; blue/orange = phase sign).
-- Bohr transitions, hydrogen series (Rydberg formula, air-corrected), photon/EM wave (E=hf=hc/lambda), mass spectrometer (r = sqrt(2mV/q)/B, real isotope masses), blackbody (Planck, Wien, Rayleigh-Jeans).
-- periodic-table.html: all 118 elements (data: mendeleev package), click for info + 3D Bohr atom + emission-line spectrum.
-- spectrometer.html: type an element name -> 3D spectrometer (source, slit, 600 lines/mm grating, CCD) with real diffraction angles.
-- DATA NOTE: emission lines exist for ~40 elements (data/elements.js, EVAN_LINES). Hydrogen is computed exactly. Other values are typed from standard tables and should be spot-checked against NIST ASD before publication; elements without data show a notice.
+اجرا
+کل ZIP را استخراج کنید و ساختار پوشه‌ها را حفظ کنید. برای انتشار، محتوای پوشه را روی GitHub Pages یا وب‌سرور قرار دهید.
