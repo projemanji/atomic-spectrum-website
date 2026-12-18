@@ -23,9 +23,9 @@
  </div>
  <p class="lead">دروازه‌ای برای کاوش در جهان علم؛ مجموعه‌ای از دانشنامه‌های تعاملی سه‌بعدی که به‌مرور گسترش پیدا می‌کنند.</p>
  <nav class="library">
-  <a class="library-link tilt" href="atomic-spectrum/index.html"><span class="symbol">◉</span><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
+  <a class="library-link tilt" href="atomic-spectrum/index.html"><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
   <a class="library-link tilt" href="maquette/index.html"><strong>دانشنامه ماکت‌سازی</strong><small>شبیه‌ساز سه‌بعدی موشک و نمای داخلی</small></a>
-  <a class="library-link tilt" href="physics/index.html"><span class="symbol">⌁</span><strong>دانشنامه فیزیک</strong><small>به‌زودی · در حال توسعه</small></a>
+  <a class="library-link tilt" href="physics/index.html"><strong>دانشنامه فیزیک</strong><small>به‌زودی · در حال توسعه</small></a>
  </nav><p class="search-empty" id="search-empty" hidden>موردی با این عبارت پیدا نشد.</p><div class="portal-foot">EVAN SCIENCE LIBRARY</div></div>
 </main>
 <footer class="portal-contact"><span>ارتباط با ما</span><a href="contact.html">مشاهده اطلاعات سازندگان و راه‌های ارتباطی</a></footer>
@@ -47,11 +47,32 @@
  <div id="gBtn" class="gbtn"></div><div class="msg small" id="gMsg"></div>
 </div></div>
 
-<div class="modal" id="userModal" hidden><div class="card small" role="dialog" aria-modal="true">
- <button class="x" id="userClose" aria-label="بستن">✕</button>
- <div class="avatar" id="uAvatar"></div><h2 id="uName"></h2><p class="muted" id="uMail" dir="ltr"></p><p class="muted" id="uProv"></p>
- <button class="primary" id="logout">خروج از حساب</button>
-</div></div>
+<div class="user-backdrop" id="userBackdrop" hidden></div>
+<aside class="user-dock" id="userDock" aria-label="پنل کاربری" aria-hidden="true">
+ <div class="dock-head"><div class="dock-brand"><span class="dock-brand-mark">E</span><span>EVAN</span></div><button class="dock-collapse" id="dockCollapse" aria-label="جمع کردن منو" title="جمع کردن منو">↔</button></div>
+ <div class="dock-search"><span>⌕</span><input id="dockSearch" type="search" placeholder="جست‌وجو در پنل" aria-label="جست‌وجو در پنل"></div>
+ <div class="dock-label">منوی کاربری</div>
+ <nav class="dock-nav">
+  <button class="dock-item active" data-view="overview"><span class="dock-ico">◉</span><span class="dock-text">نمای کلی</span></button>
+  <button class="dock-item" data-view="library"><span class="dock-ico">▤</span><span class="dock-text">دانشنامه‌ها</span></button>
+  <button class="dock-item" data-view="activity"><span class="dock-ico">◷</span><span class="dock-text">فعالیت اخیر</span></button>
+ </nav>
+ <div class="dock-label dock-support-label">پشتیبانی و تنظیمات</div>
+ <nav class="dock-nav">
+  <button class="dock-item" data-view="settings"><span class="dock-ico">⚙</span><span class="dock-text">تنظیمات</span></button>
+  <a class="dock-item" href="contact.html"><span class="dock-ico">ⓘ</span><span class="dock-text">ارتباط با ما</span></a>
+ </nav>
+ <div class="dock-spacer"></div>
+ <div class="dock-profile" id="dockProfile"><div class="dock-avatar" id="dockAvatar">E</div><div class="dock-user-meta"><strong id="dockName">کاربر EVAN</strong><small id="dockEmail">حساب کاربری</small></div><span class="online-dot" title="وضعیت حساب"></span><button class="dock-profile-more" id="dockProfileMore" aria-label="گزینه‌های حساب">⋯</button></div>
+ <div class="dock-logout-wrap"><button class="dock-logout" id="dockLogout"><span class="dock-ico">⇥</span><span class="dock-text">خروج از حساب</span></button></div>
+</aside>
+<div class="user-workspace" id="userWorkspace" aria-live="polite" hidden>
+ <div class="workspace-top"><span class="workspace-kicker">EVAN / USER SPACE</span><button id="workspaceClose" class="workspace-close" aria-label="بستن پنل">✕</button></div>
+ <section class="workspace-view" id="view-overview"><div class="workspace-eyebrow">حساب کاربری</div><h2>خوش آمدید</h2><p class="workspace-muted">مدیریت حساب و دسترسی سریع به فضای علمی EVAN</p><div class="profile-card"><div class="profile-card-avatar" id="workspaceAvatar">E</div><div><strong id="workspaceName">کاربر EVAN</strong><p id="workspaceMail" dir="ltr"></p><small id="workspaceProvider"></small></div></div><div class="workspace-stats"><div><strong>EVAN</strong><span>کتابخانه علمی</span></div><div><strong id="recentCount">۰</strong><span>بازدید اخیر</span></div></div></section>
+ <section class="workspace-view" id="view-activity" hidden><div class="workspace-eyebrow">تاریخچه</div><h2>فعالیت اخیر</h2><p class="workspace-muted">آخرین دانشنامه‌هایی که در این مرورگر باز کرده‌اید.</p><div class="recent-list" id="recentList"></div></section>
+ <section class="workspace-view" id="view-settings" hidden><div class="workspace-eyebrow">شخصی‌سازی</div><h2>تنظیمات</h2><div class="setting-row"><div><strong>حالت روشن / تاریک</strong><small>تغییر ظاهر صفحه اصلی</small></div><button class="setting-switch" id="dockThemeToggle" type="button">تغییر تم</button></div><div class="setting-row"><div><strong>موسیقی پس‌زمینه</strong><small>کنترل پخش موسیقی EVAN</small></div><button class="setting-switch" id="dockMusicToggle" type="button">قطع / وصل</button></div></section>
+ <section class="workspace-view" id="view-library" hidden><div class="workspace-eyebrow">کتابخانه</div><h2>دانشنامه‌ها</h2><p class="workspace-muted">برای ورود به هر بخش، یکی از دانشنامه‌های صفحه اصلی را انتخاب کنید.</p><button class="workspace-action" id="workspaceGoLibrary">مشاهده دانشنامه‌ها <span>↗</span></button></section>
+</div>
 
 <script src="config.js"></script>
 <script src="shell.js"></script>

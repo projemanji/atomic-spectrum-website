@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id),C=window.EVAN_CONFIG||{},LS=(k,v)=>{try{
 if(window.top!==window){try{window.top.postMessage({evan:'home'},'*')}catch(e){}return}
 /* ---------- router ---------- */
 const portal=$('portal'),app=$('application'),frame=$('app-frame'),back=$('back-home');
-function openApp(href,push=true){frame.src=href;portal.hidden=true;app.hidden=false;back.hidden=false;if(push)history.pushState({app:href},'','#library')}
+function openApp(href,push=true){frame.src=href;portal.hidden=true;app.hidden=false;back.hidden=false;try{const r=JSON.parse(LS('evan_recent')||'[]').filter(x=>x.href!==href);r.unshift({href,title:href.includes('atomic-spectrum')?'دانشنامه طیف اتمی':href.includes('maquette')?'دانشنامه ماکت‌سازی':'دانشنامه فیزیک',at:Date.now()});LS('evan_recent',JSON.stringify(r.slice(0,8)))}catch(e){}if(push)history.pushState({app:href},'','#library')}
 function goHome(push=true){app.hidden=true;portal.hidden=false;back.hidden=true;frame.removeAttribute('src');if(push)history.pushState({},'','#home')}
 document.querySelectorAll('.library-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.getAttribute('href').startsWith('physics')&&false)return;openApp(a.getAttribute('href'))}));
 back.onclick=()=>goHome();$('brand').onclick=e=>{e.preventDefault();goHome()};
@@ -46,16 +46,27 @@ async function hash(pw,salt){if(!crypto.subtle)throw new Error('نیاز به ا
 const users=()=>{try{return JSON.parse(LS('evan_users')||'{}')}catch(e){return{}}},saveUsers=u=>LS('evan_users',JSON.stringify(u));
 const session=()=>{try{const s=JSON.parse(LS('evan_session')||'null');return s&&s.exp>Date.now()?s:null}catch(e){return null}};
 function setSession(s){s.exp=Date.now()+7*864e5;LS('evan_session',JSON.stringify(s));renderAcct()}
-function renderAcct(){const s=session(),b=$('acct');b.innerHTML='';if(s){if(s.picture){const i=document.createElement('img');i.src=s.picture;i.alt='';i.referrerPolicy='no-referrer';b.append(i)}b.append(document.createTextNode((s.name||s.email).split(' ')[0]))}else b.textContent='ورود / ثبت‌نام'}
+function renderAcct(){const s=session(),b=$('acct');b.innerHTML='';if(s){if(s.picture){const i=document.createElement('img');i.src=s.picture;i.alt='';i.referrerPolicy='no-referrer';b.append(i)}b.append(document.createTextNode((s.name||s.email).split(' ')[0]));$('dockName').textContent=s.name||'کاربر EVAN';$('dockEmail').textContent=s.email||'حساب کاربری';$('workspaceName').textContent=s.name||'کاربر EVAN';$('workspaceMail').textContent=s.email||'';$('workspaceProvider').textContent=s.provider==='google'?'ورود با حساب گوگل':'حساب محلی EVAN';const initials=(s.name||s.email||'E').trim().slice(0,1).toUpperCase();[['dockAvatar',s.picture,initials],['workspaceAvatar',s.picture,initials]].forEach(([id,pic,txt])=>{const el=$(id);el.innerHTML='';if(pic){const im=document.createElement('img');im.src=pic;im.alt='';im.referrerPolicy='no-referrer';el.append(im)}else el.textContent=txt})}else{b.textContent='ورود / ثبت‌نام';$('dockName').textContent='مهمان EVAN';$('dockEmail').textContent='وارد حساب شوید';$('dockAvatar').textContent='E';$('workspaceAvatar').textContent='E';$('workspaceName').textContent='مهمان EVAN';$('workspaceMail').textContent='';$('workspaceProvider').textContent='برای همگام‌سازی تنظیمات وارد شوید'}}
 let mode='login';const msg=$('authMsg');
 function setMode(m){mode=m;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===m));$('nameRow').hidden=m!=='signup';$('authSubmit').textContent=m==='login'?'ورود':'ساخت حساب';$('authTitle').textContent=m==='login'?'ورود به EVAN':'ثبت‌نام در EVAN';$('fPass').autocomplete=m==='login'?'current-password':'new-password';msg.textContent=''}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.tab));
 const show=(el,v)=>{el.hidden=!v};
-$('acct').onclick=()=>{const s=session();if(s){$('uName').textContent=s.name||s.email;$('uMail').textContent=s.email||'';$('uProv').textContent=s.provider==='google'?'ورود با حساب گوگل':'حساب محلی EVAN';const av=$('uAvatar');av.innerHTML='';if(s.picture){const i=document.createElement('img');i.src=s.picture;i.referrerPolicy='no-referrer';av.append(i)}else av.textContent=(s.name||s.email||'?')[0].toUpperCase();show($('userModal'),true)}else{show($('authModal'),true);initGoogle()}};
-$('authClose').onclick=()=>show($('authModal'),false);$('userClose').onclick=()=>show($('userModal'),false);
+const dock=$('userDock'),dockBackdrop=$('userBackdrop'),workspace=$('userWorkspace');
+function closeUserPanel(){dock.classList.remove('open','collapsed');dock.setAttribute('aria-hidden','true');dockBackdrop.hidden=true;workspace.hidden=true}
+function openUserPanel(){const s=session();if(!s){show($('authModal'),true);initGoogle();return}renderAcct();dock.classList.add('open');dock.setAttribute('aria-hidden','false');dockBackdrop.hidden=false;workspace.hidden=false;showWorkspace('overview')}
+function showWorkspace(view){document.querySelectorAll('.workspace-view').forEach(v=>v.hidden=v.id!=='view-'+view);document.querySelectorAll('.dock-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='activity')renderRecent();if(view==='overview')$('recentCount').textContent=String((JSON.parse(LS('evan_recent')||'[]')).length)}
+function renderRecent(){const list=$('recentList');list.innerHTML='';let recent=[];try{recent=JSON.parse(LS('evan_recent')||'[]')}catch(e){}if(!recent.length){const d=document.createElement('div');d.className='recent-empty';d.textContent='هنوز دانشنامه‌ای در این نشست باز نکرده‌اید.';list.append(d);return}recent.forEach(item=>{const a=document.createElement('a');a.className='recent-entry';a.href='#';a.textContent=item.title||'دانشنامه';a.onclick=e=>{e.preventDefault();closeUserPanel();openApp(item.href)};list.append(a)})}
+$('acct').onclick=openUserPanel;$('dockProfile').onclick=()=>showWorkspace('overview');$('dockProfileMore').onclick=e=>{e.stopPropagation();showWorkspace('overview')};$('userBackdrop').onclick=closeUserPanel;$('workspaceClose').onclick=closeUserPanel;$('dockCollapse').onclick=()=>dock.classList.toggle('collapsed');
+document.querySelectorAll('.dock-item[data-view]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.view==='library'){showWorkspace('library')}else showWorkspace(b.dataset.view)}));
+$('workspaceGoLibrary').onclick=()=>{closeUserPanel();goHome()};
+$('dockSearch').addEventListener('input',e=>{const term=e.target.value.trim().toLocaleLowerCase();document.querySelectorAll('.dock-item[data-view]').forEach(b=>b.hidden=!!term&&!b.textContent.toLocaleLowerCase().includes(term))});
+$('dockThemeToggle').onclick=()=>{lightMode=!lightMode;LS('evan_theme',lightMode?'light':'dark');applyTheme()};
+$('dockMusicToggle').onclick=()=>{userMuted=!userMuted;LS('evan_muted',userMuted?'1':'0');a.muted=userMuted;if(!userMuted)a.play().catch(()=>{});icon()};
+$('authClose').onclick=()=>show($('authModal'),false);
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m)m.hidden=true}));
-addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>m.hidden=true)});
-$('logout').onclick=()=>{LS('evan_session','');try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}renderAcct();show($('userModal'),false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal').forEach(m=>m.hidden=true);closeUserPanel()}});
+function logout(){LS('evan_session','');try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}renderAcct();closeUserPanel()}
+$('dockLogout').onclick=logout;
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();msg.className='msg';const email=$('fEmail').value.trim().toLowerCase(),pw=$('fPass').value,name=$('fName').value.trim();
  try{const U=users();
   if(mode==='signup'){if(pw.length<8){msg.textContent='گذرواژه باید حداقل ۸ نویسه باشد.';return}if(U[email]){msg.textContent='با این ایمیل قبلاً حساب ساخته شده است.';return}
