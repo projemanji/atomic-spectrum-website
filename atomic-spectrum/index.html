@@ -78,22 +78,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
 @media(max-width:650px){.spectroscopy-feature{grid-template-columns:1fr;gap:13px;margin-top:32px;padding:12px}.spectroscopy-image img{height:auto;aspect-ratio:16/9}.home-topic-index{margin-top:24px}.home-topic-index .topic-links{gap:3px 10px}.home-topic-index .topic-links a{font-size:.72rem}}
 
 .evan-music{width:min(1160px,90%);margin:28px auto 0;padding:14px 18px;border:1px solid #a5a9ed35;border-radius:14px;background:#ffffff08;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.evan-music strong{display:block;color:#e8edff}.evan-music small{display:block;color:#9daacb;font-size:.75rem}.evan-music audio{width:min(420px,100%);height:38px}
-
-.directory-footer{margin-top:64px;padding:42px 0 18px;background:#090b15;border-top:1px solid #a5a9ed35;color:#d8dced}
-.directory-inner{width:min(1160px,90%);margin:auto}
-.directory-heading{padding-bottom:24px;border-bottom:1px solid #a5a9ed30}
-.directory-heading h2{font-size:1.35rem;margin:7px 0;color:#f4f5ff}
-.directory-heading p{margin:0;color:#9da7c2;font-size:.86rem}
-.directory-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;padding:27px 0 30px}
-.directory-column{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-.directory-column h3{font-size:.9rem;color:#f3f4ff;margin:0 0 5px;font-weight:800}
-.directory-column a{font-size:.82rem;color:#aeb8d1;text-decoration:none;transition:color .2s}
-.directory-column a:hover{color:#83eaff;text-decoration:underline;text-underline-offset:3px}
-.directory-bottom{border-top:1px solid #a5a9ed30;padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8791ad;font-size:.76rem}
-.directory-bottom a{color:#a9dfff;text-decoration:none}
-@media(max-width:850px){.directory-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}
-@media(max-width:480px){.directory-columns{grid-template-columns:1fr 1fr;gap:22px 14px}.directory-column a{font-size:.76rem}.directory-heading h2{font-size:1.15rem}}
-
 </style>
 </head>
 <body>
@@ -120,20 +104,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
   <div class="spectroscopy-caption"><span>ATOMIC SPECTROSCOPY</span><h2 id="massspec-title">طیف‌سنجی اتمی</h2><p>برهم‌کنش نور و ماده، از مسیر تحلیل تابش و خطوط طیفی، دریچه‌ای به شناخت ساختار اتم می‌گشاید.</p></div>
  </section>
  <section class="intro" id="intro"><div class="section-head"><span class="eyebrow">INTRODUCTION</span><h2>چرا طیف اتمی مهم است؟</h2><p>اتم‌ها نور را در طول موج‌های مشخصی گسیل یا جذب می‌کنند. این الگوها مانند اثر انگشت عمل می‌کنند و راهی برای شناخت ساختار اتم و ترکیب مواد فراهم می‌سازند.</p></div></section>
+ <section class="topic-index home-topic-index" aria-label="فهرست موضوعات دانشنامه">
+  <h2>فهرست موضوعات دانشنامه</h2>
+  <nav class="topic-links"><a href="introduction.html">آشنایی</a><a href="atom-3d.html">مدل سه‌بعدی</a><a href="orbitals.html">اوربیتال‌ها</a><a href="emission-lines.html">قوانین خطوط نشری</a><a href="glossary.html">اصطلاحات</a><a href="photon.html">فوتون</a><a href="energy-relations.html">فرمول‌های تکمیلی</a><a href="mass-spectrometry.html">طیف‌سنج جرمی</a><a href="applications.html">کاربرد نشر خطی</a><a href="wavelength.html">لاندا (λ)</a><a href="planck.html">پلانک</a><a href="fact-check.html">فکت‌چک</a><a href="hydrogen-series.html">سری‌های طیفی هیدروژن</a><a href="references.html">منابع و تطابق</a></nav>
+ </section>
+ <section class="topic-index home-topic-index" aria-label="آزمایشگاه‌های تعاملی"><h2>آزمایشگاه‌ها و ابزارهای تعاملی</h2><nav class="topic-links"><a href="compare-spectrum.html">مقایسه طیف عناصر</a><a href="orbital-lab.html">آزمایشگاه اوربیتال‌ها</a><a href="spectrometer-designer.html">طراحی طیف‌سنج</a><a href="stellar-detective.html">کارآگاه طیف ستاره‌ای</a><a href="quantum-transitions.html">آزمایشگاه گذارهای کوانتومی</a><a href="lab-cases.html">پرونده‌های آزمایشگاهی</a><a href="wavelength-explorer.html">اکتشافگر طول موج</a></nav></section>
 </div></main>
 
-<footer class="directory-footer" aria-label="فهرست دانشنامه و آزمایشگاه‌ها">
- <div class="directory-inner">
-  <div class="directory-heading"><span class="eyebrow">EXPLORE EVAN</span><h2>فهرست دانشنامه و آزمایشگاه‌ها</h2><p>دسترسی سریع به موضوعات آموزشی، مدل‌ها و ابزارهای تعاملی</p></div>
-  <div class="directory-columns">
-   <section class="directory-column"><h3>دانشنامه طیف اتمی</h3><a href="introduction.html">آشنایی با طیف اتمی</a><a href="emission-lines.html">قوانین خطوط نشری</a><a href="hydrogen-series.html">سری‌های طیفی هیدروژن</a><a href="wavelength.html">طول موج (λ)</a><a href="photon.html">فوتون</a><a href="energy-relations.html">روابط انرژی</a><a href="glossary.html">واژه‌نامه اصطلاحات</a></section>
-   <section class="directory-column"><h3>مدل‌ها و ساختار اتم</h3><a href="atom-3d.html">مدل سه‌بعدی اتم</a><a href="orbitals.html">اوربیتال‌ها</a><a href="bohr-model.html">مدل بور</a><a href="periodic-table.html">جدول تناوبی</a><a href="planck.html">قانون پلانک</a><a href="mass-spectrometry.html">طیف‌سنجی جرمی</a><a href="applications.html">کاربردهای طیف نشری</a></section>
-   <section class="directory-column"><h3>آزمایشگاه‌ها</h3><a href="lab.html">آزمایشگاه سه‌بعدی</a><a href="compare-spectrum.html">مقایسه طیف عناصر</a><a href="orbital-lab.html">آزمایشگاه اوربیتال‌ها</a><a href="quantum-transitions.html">آزمایشگاه گذارهای کوانتومی</a><a href="spectrometer-designer.html">طراحی طیف‌سنج</a><a href="wavelength-explorer.html">اکتشافگر طول موج</a></section>
-   <section class="directory-column"><h3>ابزارهای پژوهش و بررسی</h3><a href="spectrometer.html">طیف‌سنج</a><a href="stellar-detective.html">کارآگاه طیف ستاره‌ای</a><a href="lab-cases.html">پرونده‌های آزمایشگاهی</a><a href="compare-spectra.html">مقایسه طیف‌ها</a><a href="fact-check.html">راستی‌آزمایی علمی</a><a href="references.html">منابع و تطابق</a></section>
-  </div>
-  <div class="directory-bottom"><span>EVAN · دانشنامه طیف اتمی</span><a href="../index.html">بازگشت به صفحه اصلی EVAN ↑</a></div>
- </div>
-</footer>
+<footer class="site-footer"><div><strong>تهیه‌کننده:</strong> زهرا رضوانی · <strong>استاد راهنما:</strong> دکتر زینالی</div><div>تیم SpectraLab · مشارکت‌کنندگان GitHub</div><div>تشکر از همراهان پروژه: ریحانه گلعلی زاده - نرگس احد پور</div></footer>
 
 
 
