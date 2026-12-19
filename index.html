@@ -1,79 +1,32 @@
-<!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070914"><title>EVAN | دانشنامه‌های علمی</title><link rel="stylesheet" href="portal.css"></head>
-<body>
-<audio id="bgm" loop preload="auto"></audio>
-<header class="topbar" id="topbar">
- <a href="#" class="brand" id="brand">EVAN</a>
- <button class="tb-btn" id="back-home" hidden>← صفحهٔ آغازین</button>
- <span class="grow"></span>
- <div class="music" id="music"><button class="tb-btn icon" id="mute" title="قطع/وصل موسیقی" aria-label="قطع یا وصل موسیقی">🔊</button><input id="vol" type="range" min="0" max="1" step=".02" aria-label="بلندی صدا"></div>
- <button class="tb-btn acct" id="acct">ورود / ثبت‌نام</button>
-</header>
-<div class="soundhint" id="soundhint" hidden>🎵 برای شنیدن موسیقی یک بار روی صفحه کلیک کنید</div>
-
-<main id="portal" class="portal">
- <video class="portal-video" autoplay muted loop playsinline><source src="341ea41f409e49a6bf6fa01283cf8936.mp4" type="video/mp4"></video>
- <div class="portal-inner"><h1 class="wordmark">EVAN</h1><div class="tagline">KNOWLEDGE · EXPLORATION · DISCOVERY</div>
- <div class="portal-tools">
-  <form class="neumo-search" id="portal-search" role="search">
-   <input id="portal-query" type="search" placeholder="جست‌وجو در دانشنامه‌ها..." aria-label="جست‌وجو در دانشنامه‌ها" autocomplete="off">
-   <button type="submit" aria-label="جست‌وجو"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
-  </form>
-  <button class="glass-theme" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-orb"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 1.8v2.1M12 20.1v2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5M1.8 12h2.1m16.2 0h2.1M4.8 19.2l1.5-1.5M17.7 6.3l1.5-1.5"></path></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"></path></svg></span><span class="theme-word">Light</span></button>
- </div>
- <p class="lead">دروازه‌ای برای کاوش در جهان علم؛ مجموعه‌ای از دانشنامه‌های تعاملی سه‌بعدی که به‌مرور گسترش پیدا می‌کنند.</p>
- <nav class="library">
-  <a class="library-link tilt" href="atomic-spectrum/index.html"><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
-  <a class="library-link tilt" href="maquette/index.html"><strong>دانشنامه ماکت‌سازی</strong><small>شبیه‌ساز سه‌بعدی موشک و نمای داخلی</small></a>
-  <a class="library-link tilt" href="physics/index.html"><strong>دانشنامه فیزیک</strong><small>به‌زودی · در حال توسعه</small></a>
- </nav><p class="search-empty" id="search-empty" hidden>موردی با این عبارت پیدا نشد.</p><div class="portal-foot">EVAN SCIENCE LIBRARY</div></div>
-</main>
-<footer class="portal-contact"><span>ارتباط با ما</span><a href="contact.html">مشاهده اطلاعات سازندگان و راه‌های ارتباطی</a></footer>
-
-<section id="application" class="app-shell" hidden><iframe class="app-frame" id="app-frame" title="دانشنامه انتخاب‌شده" allow="autoplay"></iframe></section>
-
-<div class="modal" id="authModal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
- <button class="x" id="authClose" aria-label="بستن">✕</button>
- <h2 id="authTitle">ورود به EVAN</h2>
- <div class="tabs"><button class="on" data-tab="login">ورود</button><button data-tab="signup">ثبت‌نام</button></div>
- <form id="authForm" autocomplete="on">
-  <label id="nameRow" hidden>نام<input id="fName" autocomplete="name"></label>
-  <label>ایمیل<input id="fEmail" type="email" autocomplete="email" required dir="ltr"></label>
-  <label>گذرواژه<input id="fPass" type="password" minlength="8" autocomplete="current-password" required dir="ltr"></label>
-  <div class="msg" id="authMsg" role="status"></div>
-  <button class="primary" id="authSubmit" type="submit">ورود</button>
- </form>
- <div class="or"><span>یا</span></div>
- <div id="gBtn" class="gbtn"></div><div class="msg small" id="gMsg"></div>
-</div></div>
-
-<div class="user-backdrop" id="userBackdrop" hidden></div>
-<aside class="user-dock" id="userDock" aria-label="پنل کاربری" aria-hidden="true">
- <div class="dock-head"><div class="dock-brand"><span class="dock-brand-mark">E</span><span>EVAN</span></div><button class="dock-collapse" id="dockCollapse" aria-label="جمع کردن منو" title="جمع کردن منو">↔</button></div>
- <div class="dock-search"><span>⌕</span><input id="dockSearch" type="search" placeholder="جست‌وجو در پنل" aria-label="جست‌وجو در پنل"></div>
- <div class="dock-label">منوی کاربری</div>
- <nav class="dock-nav">
-  <button class="dock-item active" data-view="overview"><span class="dock-ico">◉</span><span class="dock-text">نمای کلی</span></button>
-  <button class="dock-item" data-view="library"><span class="dock-ico">▤</span><span class="dock-text">دانشنامه‌ها</span></button>
-  <button class="dock-item" data-view="activity"><span class="dock-ico">◷</span><span class="dock-text">فعالیت اخیر</span></button>
- </nav>
- <div class="dock-label dock-support-label">پشتیبانی و تنظیمات</div>
- <nav class="dock-nav">
-  <button class="dock-item" data-view="settings"><span class="dock-ico">⚙</span><span class="dock-text">تنظیمات</span></button>
-  <a class="dock-item" href="contact.html"><span class="dock-ico">ⓘ</span><span class="dock-text">ارتباط با ما</span></a>
- </nav>
- <div class="dock-spacer"></div>
- <div class="dock-profile" id="dockProfile"><div class="dock-avatar" id="dockAvatar">E</div><div class="dock-user-meta"><strong id="dockName">کاربر EVAN</strong><small id="dockEmail">حساب کاربری</small></div><span class="online-dot" title="وضعیت حساب"></span><button class="dock-profile-more" id="dockProfileMore" aria-label="گزینه‌های حساب">⋯</button></div>
- <div class="dock-logout-wrap"><button class="dock-logout" id="dockLogout"><span class="dock-ico">⇥</span><span class="dock-text">خروج از حساب</span></button></div>
-</aside>
-<div class="user-workspace" id="userWorkspace" aria-live="polite" hidden>
- <div class="workspace-top"><span class="workspace-kicker">EVAN / USER SPACE</span><button id="workspaceClose" class="workspace-close" aria-label="بستن پنل">✕</button></div>
- <section class="workspace-view" id="view-overview"><div class="workspace-eyebrow">حساب کاربری</div><h2>خوش آمدید</h2><p class="workspace-muted">مدیریت حساب و دسترسی سریع به فضای علمی EVAN</p><div class="profile-card"><div class="profile-card-avatar" id="workspaceAvatar">E</div><div><strong id="workspaceName">کاربر EVAN</strong><p id="workspaceMail" dir="ltr"></p><small id="workspaceProvider"></small></div></div><div class="workspace-stats"><div><strong>EVAN</strong><span>کتابخانه علمی</span></div><div><strong id="recentCount">۰</strong><span>بازدید اخیر</span></div></div></section>
- <section class="workspace-view" id="view-activity" hidden><div class="workspace-eyebrow">تاریخچه</div><h2>فعالیت اخیر</h2><p class="workspace-muted">آخرین دانشنامه‌هایی که در این مرورگر باز کرده‌اید.</p><div class="recent-list" id="recentList"></div></section>
- <section class="workspace-view" id="view-settings" hidden><div class="workspace-eyebrow">شخصی‌سازی</div><h2>تنظیمات</h2><div class="setting-row"><div><strong>حالت روشن / تاریک</strong><small>تغییر ظاهر صفحه اصلی</small></div><button class="setting-switch" id="dockThemeToggle" type="button">تغییر تم</button></div><div class="setting-row"><div><strong>موسیقی پس‌زمینه</strong><small>کنترل پخش موسیقی EVAN</small></div><button class="setting-switch" id="dockMusicToggle" type="button">قطع / وصل</button></div></section>
- <section class="workspace-view" id="view-library" hidden><div class="workspace-eyebrow">کتابخانه</div><h2>دانشنامه‌ها</h2><p class="workspace-muted">برای ورود به هر بخش، یکی از دانشنامه‌های صفحه اصلی را انتخاب کنید.</p><button class="workspace-action" id="workspaceGoLibrary">مشاهده دانشنامه‌ها <span>↗</span></button></section>
-</div>
-
-<script src="config.js"></script>
-<script src="shell.js"></script>
-</body></html>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="maquette.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet"><title>دانشنامه ماکت‌سازی | EVAN</title></head><body>
+<nav class="nav"><a href="../index.html">← صفحهٔ آغازین EVAN</a><a href="#models">مدل‌ها</a><a href="#tools">ابزارهای ماکت‌ساز</a><a href="#guide">راهنمای ساخت</a></nav>
+<header class="hero"><span class="eyebrow">EVAN · MODEL-MAKING ENCYCLOPEDIA</span><h1>دانشنامه ماکت‌سازی</h1>
+<p>مدل‌های سه‌بعدی تعاملی از پرتابگرها، فضاپیماها و رهگیرهای ساخت لاکهید مارتین، به‌اضافهٔ اسپوتنیک ۱، نخستین ماهوارهٔ جهان. برای هر مدل، یک <b>شبیه‌ساز</b> (پرتاب و جداشدن مراحل) و یک <b>صفحهٔ نمای داخلی</b> (اجزا و توضیح هر بخش) دارید. همهٔ مدل‌ها آموزشی و نمادین‌اند و نقشهٔ مهندسی یا ابعاد دقیق ساخت نیستند.</p></header>
+<section class="grid" id="models"></section>
+<main class="wrap"><h2 class="sec" id="tools">ابزارهای ماکت‌ساز</h2>
+<div class="split"><div class="panel"><h3 style="margin-top:0">ماشین‌حساب مقیاس</h3><div class="calc">
+<label>طول واقعی (متر)<input id="real" type="number" step="any" value="58.3" min="0"></label>
+<label>مقیاس ۱ : N<select id="scale"><option>200</option><option>144</option><option>100</option><option>72</option><option>48</option><option>35</option><option>32</option><option>24</option><option>12</option></select></label></div>
+<div class="out" id="scaleOut"></div><p class="note">مقدار پیش‌فرض نمونه است؛ طول واقعی هر پیکربندی را از منبع رسمی بررسی کنید.</p></div>
+<div class="panel"><h3 style="margin-top:0">معادلهٔ تسیولکوفسکی (آموزشی)</h3><div class="calc">
+<label>ایمپالس ویژه Isp (ثانیه)<input id="isp" type="number" value="450"></label><label>جرم اولیه m₀ (تن)<input id="m0" type="number" value="100"></label><label>جرم نهایی m_f (تن)<input id="mf" type="number" value="20"></label></div>
+<div class="out" id="dvOut"></div><p class="note">Δv = Isp·g₀·ln(m₀/m_f) با g₀ = 9.80665 m/s². مدل ساده بدون اتلاف گرانش و پسای هوا.</p></div></div>
+<h2 class="sec" id="guide">راهنمای ساخت ماکت ایستا</h2>
+<div class="panel"><table><tr><th>مرحله</th><th>توضیح</th></tr>
+<tr><td>۱. انتخاب مقیاس</td><td>مقیاس را با اندازهٔ ویترین و موجود بودن کیت یا تصویر مرجع انتخاب کنید (۱:۷۲ و ۱:۱۴۴ و ۱:۲۰۰ رایج‌اند).</td></tr>
+<tr><td>۲. مرجع</td><td>از عکس‌ها و نقشه‌های رسمی و منتشرشدهٔ سازنده یا آژانس فضایی استفاده کنید و رنگ و نشانه‌ها را با مرجع هماهنگ کنید.</td></tr>
+<tr><td>۳. مواد</td><td>کیت پلی‌استایرن، چاپ سه‌بعدی، کاغذ/مقوا یا چوب بالسا؛ برای قطعات استوانه‌ای از لولهٔ مقوایی یا PVC نازک استفاده می‌شود.</td></tr>
+<tr><td>۴. مونتاژ و پرداخت</td><td>پس از چسب‌کاری، درزها را پر کنید، سمباده بزنید و سپس پرایمر بزنید.</td></tr>
+<tr><td>۵. رنگ و برچسب</td><td>رنگ‌آمیزی لایه‌ای، دکال آب‌انتقال و لاک نهایی؛ برای فلز از رنگ‌های متالیک ملایم کمک بگیرید.</td></tr>
+<tr><td>۶. پایه و نمایش</td><td>یک پایهٔ پایدار و برچسب معرفی بسازید. این ماکت‌ها <b>ایستا و نمایشی</b>‌اند، نه موشک پروازی.</td></tr></table></div>
+<p class="note">ملاحظه: «رهگیرهای دفاعی» در این دانشنامه فقط به‌صورت نمای عمومی و آموزشی آمده‌اند و جزئیات ساخت، مواد و عملکرد فنی ارائه نمی‌شود.</p></main>
+<script src="../atomic-spectrum/vendor/three.min.js"></script><script src="../atomic-spectrum/vendor/OrbitControls.js"></script><script src="maquette.js"></script><script src="view.js"></script>
+<script>
+const {CATALOG,stage,T}=MAQ,grid=document.getElementById('models');
+Object.values(CATALOG).forEach(c=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="cv"></div><span class="tag">'+c.type+'</span><h2>'+c.name+'</h2><p>'+c.info+'</p><div class="btns"><a class="btn" href="simulator.html?m='+c.id+'">شبیه‌ساز ◂</a><a class="btn alt" href="interior.html?m='+c.id+'">نمای داخلی</a></div>';grid.append(d);
+ const box=d.querySelector('.cv');box.style.height='190px';const S=stage(box);const m=MAQ.load(c.id,S);const H=m.height;S.cam.position.set(H*.9,H*.55,H*1.3);S.ctl.target.set(0,H*.5,0);S.ctl.update();S.ctl.autoRotate=true;S.ctl.autoRotateSpeed=2.2;S.ctl.enableZoom=false;
+ d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.transform='rotateY('+(-x*10)+'deg) rotateX('+(y*8)+'deg)'});d.addEventListener('pointerleave',()=>d.style.transform='')});
+const $=i=>document.getElementById(i),f=(v,d=2)=>(+v).toFixed(d);
+function calc(){const L=+$('real').value,N=+$('scale').value;$('scaleOut').innerHTML='ماکت ۱:'+N+' ← طول '+f(L*1000/N,1)+' mm ('+f(L*100/N,1)+' cm)';const I=+$('isp').value,a=+$('m0').value,b=+$('mf').value;$('dvOut').innerHTML=(a>b&&b>0)?'Δv ≈ <b>'+f(I*9.80665*Math.log(a/b)/1000,2)+' km/s</b>':'باید m₀ > m_f > 0 باشد.'}
+document.querySelectorAll('.calc input,.calc select').forEach(e=>e.addEventListener('input',calc));calc();
+</script><script src="../guard.js"></script></body></html>
