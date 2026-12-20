@@ -78,7 +78,7 @@ function initGoogle(){const id=C.GOOGLE_CLIENT_ID,gm=$('gMsg');if(!id){gm.textCo
   theme:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/>'};
  const ITEMS=[{a:45,t:'طیف اتمی',i:'atom',d:'دانشنامهٔ طیف اتمی؛ اتم، نور و جهان طیف‌ها',f:()=>openApp('atomic-spectrum/index.html')},
   {a:135,t:'ماکت‌سازی',i:'rocket',d:'دانشنامهٔ ماکت‌سازی؛ شبیه‌ساز سه‌بعدی و نمای داخلی',f:()=>openApp('maquette/index.html')},
-  {a:-135,t:'فیزیک',i:'bolt',d:'دانشنامهٔ فیزیک؛ به‌زودی',f:()=>openApp('physics/index.html')},
+  {a:-135,t:'فیزیک',i:'bolt',d:'دانشنامهٔ فیزیک؛ کاوشگر سه‌بعدی جهان',f:()=>openApp('physics/index.html')},
   {a:-45,t:'تم سایت',i:'theme',d:'جابه‌جایی میان حالت تیره و روشن',f:()=>themeButton.click()}];
  const P=(r,a)=>{const x=a*Math.PI/180;return[(r*Math.sin(x)).toFixed(2),(-r*Math.cos(x)).toFixed(2)]};
  ITEMS.forEach(it=>{const r1=86,r2=134,a0=it.a-33,a1=it.a+33,o0=P(r2,a0),o1=P(r2,a1),i1=P(r1,a1),i0=P(r1,a0),m=P(110,it.a),tr=P(5,it.a);

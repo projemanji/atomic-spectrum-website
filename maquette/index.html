@@ -1,7 +1,7 @@
 <!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="maquette.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet"><title>دانشنامه ماکت‌سازی | EVAN</title></head><body>
 <nav class="nav"><a href="../index.html">← صفحهٔ آغازین EVAN</a><a href="#models">مدل‌ها</a><a href="#tools">ابزارهای ماکت‌ساز</a><a href="#guide">راهنمای ساخت</a></nav>
 <header class="hero"><span class="eyebrow">EVAN · MODEL-MAKING ENCYCLOPEDIA</span><h1>دانشنامه ماکت‌سازی</h1>
-<p>مدل‌های سه‌بعدی تعاملی از پرتابگرها، فضاپیماها و رهگیرهای ساخت لاکهید مارتین. برای هر مدل، یک <b>شبیه‌ساز</b> (پرتاب و جداشدن مراحل) و یک <b>صفحهٔ نمای داخلی</b> (اجزا و توضیح هر بخش) دارید. همهٔ مدل‌ها آموزشی و نمادین‌اند و نقشهٔ مهندسی یا ابعاد دقیق ساخت نیستند.</p></header>
+<p>مدل‌های سه‌بعدی تعاملی از پرتابگرها، فضاپیماها و رهگیرهای ساخت لاکهید مارتین، به‌اضافهٔ اسپوتنیک ۱، نخستین ماهوارهٔ جهان. برای هر مدل، یک <b>شبیه‌ساز</b> (پرتاب و جداشدن مراحل) و یک <b>صفحهٔ نمای داخلی</b> (اجزا و توضیح هر بخش) دارید. همهٔ مدل‌ها آموزشی و نمادین‌اند و نقشهٔ مهندسی یا ابعاد دقیق ساخت نیستند.</p></header>
 <section class="grid" id="models"></section>
 <main class="wrap"><h2 class="sec" id="tools">ابزارهای ماکت‌ساز</h2>
 <div class="split"><div class="panel"><h3 style="margin-top:0">ماشین‌حساب مقیاس</h3><div class="calc">
@@ -24,7 +24,7 @@
 <script>
 const {CATALOG,stage,T}=MAQ,grid=document.getElementById('models');
 Object.values(CATALOG).forEach(c=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="cv"></div><span class="tag">'+c.type+'</span><h2>'+c.name+'</h2><p>'+c.info+'</p><div class="btns"><a class="btn" href="simulator.html?m='+c.id+'">شبیه‌ساز ◂</a><a class="btn alt" href="interior.html?m='+c.id+'">نمای داخلی</a></div>';grid.append(d);
- const box=d.querySelector('.cv');box.style.height='190px';const S=stage(box);const m=MAQ.load(c.id,S);const H=m.height;S.cam.position.set(H*.9,H*.55,H*1.3);S.ctl.target.set(0,H*.5,0);S.ctl.update();S.ctl.autoRotate=true;S.ctl.autoRotateSpeed=2.2;S.ctl.enableZoom=false;
+ const box=d.querySelector('.cv');box.style.height='190px';const S=stage(box);const m=MAQ.load(c.id,S);const H=m.ch||m.height,Y=m.cy===undefined?H*.5:m.cy;S.cam.position.set(H*.9,Y+H*.05,H*1.3);S.ctl.target.set(0,Y,0);S.ctl.update();S.ctl.autoRotate=true;S.ctl.autoRotateSpeed=2.2;S.ctl.enableZoom=false;
  d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.transform='rotateY('+(-x*10)+'deg) rotateX('+(y*8)+'deg)'});d.addEventListener('pointerleave',()=>d.style.transform='')});
 const $=i=>document.getElementById(i),f=(v,d=2)=>(+v).toFixed(d);
 function calc(){const L=+$('real').value,N=+$('scale').value;$('scaleOut').innerHTML='ماکت ۱:'+N+' ← طول '+f(L*1000/N,1)+' mm ('+f(L*100/N,1)+' cm)';const I=+$('isp').value,a=+$('m0').value,b=+$('mf').value;$('dvOut').innerHTML=(a>b&&b>0)?'Δv ≈ <b>'+f(I*9.80665*Math.log(a/b)/1000,2)+' km/s</b>':'باید m₀ > m_f > 0 باشد.'}
