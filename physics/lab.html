@@ -1,0 +1,42 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمایشگاه سه‌بعدی فیزیک | EVAN</title><link rel="stylesheet" href="../atomic-spectrum/styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+.lab{width:min(1320px,95%);margin:24px auto 60px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+.menu,.work{border:1px solid #a6b5ff30;background:linear-gradient(145deg,#12162bee,#090c1aee);border-radius:16px;box-shadow:0 18px 55px #0005}
+.menu{padding:14px;height:max-content;max-height:86vh;overflow:auto;position:sticky;top:12px}.menu h2{font-size:.95rem;margin:0 0 8px;color:#d7d4ff}.menu h3{font-size:.74rem;margin:12px 4px 4px;color:#83eaff;font-weight:700}
+.tc{display:block;width:100%;text-align:right;padding:7px 10px;margin:2px 0;border:1px solid transparent;border-radius:9px;background:none;color:#bfc8e5;font:500 .82rem Vazirmatn,Tahoma;cursor:pointer}
+.tc:hover,.tc.on{background:#7167d326;border-color:#aaa1ff66;color:#fff}
+.work{padding:18px;min-width:0}.work h2{margin:0 0 4px;font-size:1.4rem;color:#f4f2ff}.desc{color:#b9c3df;margin:0 0 12px;line-height:1.9;font-size:.92rem}
+#stage{height:min(66vh,580px);min-height:360px;border-radius:14px;border:1px solid #a4b9ff30;overflow:hidden;position:relative;background:#060814}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:12px;padding:12px;border-radius:12px;background:#ffffff08}
+.ctl label{display:flex;align-items:center;gap:8px;color:#c9d1e9;font-size:.82rem}.ctl input[type=range]{accent-color:#9c91ff;width:150px}
+.ctl select{background:#0a1024;color:#fff;border:1px solid #717bb5;border-radius:8px;padding:6px;font:inherit;max-width:260px}
+.ctl b{color:#9deaff;min-width:3.6em;display:inline-block;direction:ltr;text-align:center}
+.read{margin-top:12px;color:#cfe9ff;font-size:.9rem;line-height:2;padding:10px 14px;border-right:2px solid #8d80ff;background:#ffffff09;border-radius:8px}
+.mut{color:#97a3c7;font-size:.82rem}.note{color:#909bbd;font-size:.76rem;line-height:1.9;margin-top:10px}.nogl{padding:30px;color:#ffb4b4}
+.th{margin-top:14px;padding:14px 16px;border:1px solid #a4b9ff30;border-radius:12px;background:#0b1024cc;color:#d4dcf4;font-size:.88rem;line-height:2}.th h4{margin:0 0 6px;color:#ffe08a;font-size:1rem}.th ul,.th ol{margin:6px 0;padding-inline-start:22px}.th p{margin:6px 0}
+.eq{direction:ltr;text-align:center;font-size:1.05rem;color:#9deaff;background:#ffffff0a;border-radius:8px;padding:6px 10px;margin:8px 0}
+.hint{position:absolute;bottom:8px;left:12px;color:#8ea0cf;font-size:.72rem;pointer-events:none}
+.tb{display:flex;gap:8px;margin-top:10px}.tb button{background:#ffffff0f;border:1px solid #a4b9ff40;color:#cfd8ff;border-radius:999px;padding:5px 14px;font:inherit;font-size:.78rem;cursor:pointer}.tb button:hover{border-color:#83eaff}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.menu{order:2;position:static;max-height:none}.tl{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 6px}.tl h3{grid-column:1/-1}}
+</style></head><body>
+<nav class="page-nav"><a href="index.html">← دانشنامه فیزیک</a>　|　<a href="universe.html">کاوشگر سه‌بعدی جهان</a>　|　<a href="../atomic-spectrum/lab.html">آزمایشگاه سه‌بعدی شیمی و اتم</a></nav>
+<header class="page-hero" style="min-height:20vh"><div class="inner" style="padding:28px 0"><span class="eyebrow">EVAN · PHYSICS 3D LAB · WebGL</span><h1 style="font-size:clamp(1.6rem,4vw,2.6rem)">آزمایشگاه سه‌بعدی فیزیک: خواص مایعات و فشار</h1><p>مدل‌های سه‌بعدی تعاملی با فرمول و توضیح؛ بچرخانید، زوم کنید و پارامترها را تغییر دهید.</p></div></header>
+<main class="lab"><aside class="menu"><h2 id="mh">موضوعات</h2><div class="tl" id="tl"></div></aside>
+<section class="work"><h2 id="tt"></h2><p class="desc" id="td"></p><div id="stage"><div class="hint">چرخش: کشیدن · زوم: اسکرول/پینچ · جابه‌جایی: کلیک راست</div></div><div class="tb"><button id="bRot">▶ چرخش خودکار</button><button id="bRst">⟲ بازنشانی نما</button></div><div class="ctl" id="ctl"></div><div class="read" id="rd"></div><p class="note" id="nt"></p><div id="th"></div></section></main>
+<script src="../atomic-spectrum/vendor/three.min.js"></script><script src="../atomic-spectrum/vendor/OrbitControls.js"></script><script src="../atomic-spectrum/data/elements.js"></script><script src="../atomic-spectrum/evan3d.js"></script>
+<script src="fluid-core.js"></script><script src="fluid-molecular.js"></script><script src="fluid-pressure.js"></script><script src="fluid-manometer.js"></script><script src="fluid-flow.js"></script><script src="fluid-simple.js"></script>
+<script>
+const $=i=>document.getElementById(i),TOP=window.FLUID_TOPICS;let S,cur=0,vals={},busy,rot=false;
+function vis(){const t=TOP[cur];document.querySelectorAll('#ctl [data-k]').forEach(l=>{const o=l._o;l.style.display=(!o.show||o.show(vals))?'':'none'})}
+function show(i){cur=i;const t=TOP[i];$('tt').textContent=t.t;$('td').textContent=t.d;$('nt').textContent=t.n||'';$('th').innerHTML=t.th||'';
+ document.querySelectorAll('.tc').forEach((b,j)=>b.classList.toggle('on',j===i));const c=$('ctl');c.innerHTML='';vals={};
+ (t.s||[]).forEach(o=>{vals[o.k]=o.val;const l=document.createElement('label'),s=document.createElement('select');l._o=o;l.dataset.k=o.k;o.o.forEach(([v,x])=>{const op=document.createElement('option');op.value=v;op.textContent=x;s.append(op)});s.value=o.val;l.append(o.l+' ',s);c.append(l);s.addEventListener('change',()=>{vals[o.k]=s.value;vis();sched()})});
+ (t.c||[]).forEach(o=>{vals[o.k]=o.val;const l=document.createElement('label'),inp=document.createElement('input'),b=document.createElement('b'),fm=o.fmt||(x=>x);l._o=o;l.dataset.k=o.k;inp.type='range';inp.min=o.min;inp.max=o.max;inp.step=o.step||1;inp.value=o.val;b.textContent=fm(o.val);l.append(o.l+' ',inp,b);c.append(l);inp.addEventListener('input',()=>{vals[o.k]=inp.value;b.textContent=fm(inp.value);sched()})});
+ vis();history.replaceState(null,'','#'+t.id);build();window.scrollTo&&0}
+function sched(){clearTimeout(busy);busy=setTimeout(build,70)}
+function build(){const t=TOP[cur],w=S.reset();S.ctl.autoRotate=rot;try{$('rd').innerHTML=t.b(w,vals)}catch(e){console.error(e);$('rd').textContent='خطا در ساخت مدل: '+e.message}}
+const tl=$('tl');$('mh').textContent='موضوعات ('+TOP.length.toLocaleString('fa')+' مدل)';let lg='';TOP.forEach((t,i)=>{if(t.g!==lg){lg=t.g;const h=document.createElement('h3');h.textContent=lg;tl.append(h)}const b=document.createElement('button');b.className='tc';b.textContent=(i+1).toLocaleString('fa')+'. '+t.t;b.onclick=()=>{show(i);$('stage').scrollIntoView({behavior:'smooth',block:'nearest'})};tl.append(b)});
+try{S=EV.stage($('stage'),{cam:[0,6,26],auto:false});FL.S=S;S.ctl.autoRotate=false;
+ $('bRot').onclick=e=>{rot=!rot;S.ctl.autoRotate=rot;e.target.textContent=rot?'⏸ چرخش خودکار':'▶ چرخش خودکار'};$('bRst').onclick=()=>build();
+ const h=TOP.findIndex(t=>t.id===location.hash.slice(1));show(h>=0?h:0)}catch(e){console.error(e);$('stage').innerHTML='<div class="nogl">مرورگر شما WebGL را پشتیبانی نمی‌کند یا غیرفعال است؛ لطفاً شتاب سخت‌افزاری را فعال کنید.</div>'}
+</script><script src="../guard.js"></script></body></html>

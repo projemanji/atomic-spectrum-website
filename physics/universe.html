@@ -85,7 +85,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 <aside class="upanel list" id="list" aria-label="فهرست اجرام"></aside>
 <aside class="upanel info" id="info" hidden></aside>
 <div class="hint" id="prog" style="top:auto;bottom:196px;opacity:0"></div>
-<div class="hint" id="hint">بکشید تا بچرخد · اسکرول یا ضربدر انگشت برای زوم از سطح زمین تا کهکشان‌ها · روی هر جرم کلیک کنید</div>
+<div class="hint" id="hint">بکشید تا بچرخد · اسکرول یا ضربدر انگشت برای زوم از سطح جرم انتخاب‌شده تا کهکشان‌ها · روی هر جرم کلیک کنید</div>
 <footer class="bottom">
  <div class="upanel ctl" id="ctl"></div>
  <div class="upanel scalebar"><div class="row1"><button class="zb" id="zOut" aria-label="دور شدن">−</button><input id="scl" type="range" min="-0.4" max="23.6" step="0.01" value="7.5" aria-label="مقیاس فاصله"><button class="zb" id="zIn" aria-label="نزدیک شدن">+</button><span id="scaleL"></span></div><div class="landm" id="landm"></div></div>
@@ -538,9 +538,9 @@ $('bOr').onclick=e=>{S_.orbits=!S_.orbits;e.target.classList.toggle('on',S_.orbi
 let dfFa,dfEn;try{dfFa=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'long',timeZone:'UTC'});dfEn=new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'medium',timeZone:'UTC'})}catch(e){}
 function dateLabel(){const d=jdToDate(S_.jd);try{return dfFa.format(d)+' · '+dfEn.format(d)+' UTC'}catch(e){return d.toISOString()}}
 /* ===== مقیاس و زوم ===== */
-const scl=$('scl'),LM=[['سطح زمین',6.9],['مدار ماه',8.6],['منظومهٔ شمسی',12.6],['همسایگی ستاره‌ها',16.8],['راه شیری',20.7],['گروه محلی',22.6]];
+const scl=$('scl'),LM=[['سطح مورد نظر',6.9],['مدار ماه',8.6],['منظومهٔ شمسی',12.6],['همسایگی ستاره‌ها',16.8],['راه شیری',20.7],['گروه محلی',22.6]];
 $('landm').innerHTML=LM.map((l,i)=>'<button data-ld="'+l[1]+'">'+l[0]+'</button>').join('');
-$('landm').onclick=e=>{const b=e.target.closest('button[data-ld]');if(b){nav.fly=null;zoomTo(Math.pow(10,+b.dataset.ld),1.4)}};
+$('landm').onclick=e=>{const b=e.target.closest('button[data-ld]');if(b){nav.fly=null;zoomTo(b.dataset.ld==='6.9'?1:Math.pow(10,+b.dataset.ld),1.4)}};
 let zoomAnim=null;function zoomTo(d1,dur){zoomAnim={t:0,dur:dur||1,d0:nav.d,d1:Math.max(d1,dMinOf(nav.focus||{r:1}))}}
 scl.oninput=()=>{zoomAnim=null;nav.fly=null;nav.d=cl(Math.pow(10,+scl.value),nav.focus?dMinOf(nav.focus):.4,4e23)};
 $('zIn').onclick=()=>zoomTo(nav.d/3.2,.5);$('zOut').onclick=()=>zoomTo(nav.d*3.2,.5);
