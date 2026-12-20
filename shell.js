@@ -13,7 +13,9 @@ const q=new URLSearchParams(location.search).get('open');
 /* ---------- music ---------- */
 const a=$('bgm'),vol=$('vol'),mute=$('mute'),hint=$('soundhint');a.src=C.MUSIC_SRC||'atomic-spectrum/assets/evan-theme.mp3';
 let userMuted=LS('evan_muted')==='1';vol.value=LS('evan_vol')??(C.MUSIC_VOLUME??.55);a.volume=+vol.value;
-const icon=()=>{mute.textContent=(userMuted||a.muted)?'🔇':'🔊'};
+const icon=()=>{const m=userMuted||a.muted;mute.classList.toggle('is-muted',m);mute.setAttribute('aria-pressed',String(m))};
+const lg=$('music');lg.addEventListener('pointermove',e=>{const r=lg.getBoundingClientRect();lg.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');lg.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
+const volFill=()=>vol.style.setProperty('--v',(+vol.value*100)+'%');vol.addEventListener('input',volFill);volFill();
 a.addEventListener('loadedmetadata',()=>{const t=parseFloat(LS('evan_t')||0);if(t>0&&t<a.duration-2)a.currentTime=t});
 let lastSave=0;a.addEventListener('timeupdate',()=>{const n=Date.now();if(n-lastSave>1000){lastSave=n;LS('evan_t',a.currentTime)}});
 addEventListener('pagehide',()=>LS('evan_t',a.currentTime));
@@ -46,12 +48,12 @@ async function hash(pw,salt){if(!crypto.subtle)throw new Error('نیاز به ا
 const users=()=>{try{return JSON.parse(LS('evan_users')||'{}')}catch(e){return{}}},saveUsers=u=>LS('evan_users',JSON.stringify(u));
 const session=()=>{try{const s=JSON.parse(LS('evan_session')||'null');return s&&s.exp>Date.now()?s:null}catch(e){return null}};
 function setSession(s){s.exp=Date.now()+7*864e5;LS('evan_session',JSON.stringify(s));renderAcct()}
-function renderAcct(){const s=session(),b=$('acct');b.innerHTML='';if(s){if(s.picture){const i=document.createElement('img');i.src=s.picture;i.alt='';i.referrerPolicy='no-referrer';b.append(i)}b.append(document.createTextNode((s.name||s.email).split(' ')[0]))}else b.textContent='ورود / ثبت‌نام'}
+function renderAcct(){const s=session(),b=$('acct');b.innerHTML='';b.classList.toggle('on',!!s);if(s){if(s.picture){const i=document.createElement('img');i.src=s.picture;i.alt='';i.referrerPolicy='no-referrer';b.append(i)}b.append(document.createTextNode((s.name||s.email).split(' ')[0]))}else b.textContent='ورود / ثبت‌نام'}
 let mode='login';const msg=$('authMsg');
-function setMode(m){mode=m;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===m));$('nameRow').hidden=m!=='signup';$('authSubmit').textContent=m==='login'?'ورود':'ساخت حساب';$('authTitle').textContent=m==='login'?'ورود به EVAN':'ثبت‌نام در EVAN';$('fPass').autocomplete=m==='login'?'current-password':'new-password';msg.textContent=''}
+function setMode(m){mode=m;document.querySelector('.tabs').dataset.mode=m;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===m));$('nameRow').hidden=m!=='signup';$('authSubmit').textContent=m==='login'?'ورود':'ساخت حساب';$('authTitle').textContent=m==='login'?'ورود به EVAN':'ثبت‌نام در EVAN';$('fPass').autocomplete=m==='login'?'current-password':'new-password';msg.textContent=''}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.tab));
 const show=(el,v)=>{el.hidden=!v};
-$('acct').onclick=()=>{const s=session();if(s){$('uName').textContent=s.name||s.email;$('uMail').textContent=s.email||'';$('uProv').textContent=s.provider==='google'?'ورود با حساب گوگل':'حساب محلی EVAN';const av=$('uAvatar');av.innerHTML='';if(s.picture){const i=document.createElement('img');i.src=s.picture;i.referrerPolicy='no-referrer';av.append(i)}else av.textContent=(s.name||s.email||'?')[0].toUpperCase();show($('userModal'),true)}else{show($('authModal'),true);initGoogle()}};
+$('acct').onclick=()=>{const s=session();if(s){$('uName').textContent=s.name||s.email;$('uMail').textContent=s.email||'';$('uProv').textContent=s.provider==='google'?'ورود با حساب گوگل':'حساب محلی EVAN';const av=$('uAvatar');av.innerHTML='';if(s.picture){const i=document.createElement('img');i.src=s.picture;i.referrerPolicy='no-referrer';av.append(i)}else av.textContent=(s.name||s.email||'?')[0].toUpperCase();const dl=Math.max(1,Math.ceil((s.exp-Date.now())/864e5));$('uExp').textContent='نشست تا '+dl.toLocaleString('fa-IR')+' روز دیگر معتبر است';show($('userModal'),true)}else{show($('authModal'),true);initGoogle()}};
 $('authClose').onclick=()=>show($('authModal'),false);$('userClose').onclick=()=>show($('userModal'),false);
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m)m.hidden=true}));
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>m.hidden=true)});
@@ -67,6 +69,26 @@ function jwt(t){const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');retu
 function initGoogle(){const id=C.GOOGLE_CLIENT_ID,gm=$('gMsg');if(!id){gm.textContent='ورود با گوگل هنوز تنظیم نشده است: Client ID را در config.js قرار دهید (راهنما در README).';$('gBtn').innerHTML='<button class="tb-btn" disabled style="opacity:.6">Sign in with Google (نیازمند تنظیم)</button>';return}
  if(gDone)return;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onerror=()=>{gm.textContent='بارگذاری سرویس گوگل ممکن نشد؛ اتصال اینترنت را بررسی کنید.'};
  s.onload=()=>{gDone=true;google.accounts.id.initialize({client_id:id,callback:r=>{try{const p=jwt(r.credential);if(p.aud!==id||p.exp*1000<Date.now()||!/accounts\.google\.com$/.test(p.iss))throw 0;setSession({provider:'google',email:p.email,name:p.name,picture:p.picture});show($('authModal'),false)}catch(e){gm.textContent='پاسخ گوگل معتبر نبود.'}}});google.accounts.id.renderButton($('gBtn'),{theme:'filled_black',size:'large',shape:'pill',text:'continue_with',locale:'fa',width:300})};document.head.append(s)}
+
+/* ---------- user dial (منوی شعاعی دسترسی سریع) ---------- */
+(function(){const NS='http://www.w3.org/2000/svg',g=$('segs'),hint=$('dialHint'),def=hint.textContent;
+ const ICON={atom:'<circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>',
+  rocket:'<path d="M12 3c3 2.5 4 6 4 9l-4 3-4-3c0-3 1-6.500 4-9Z"/><path d="M9 15l-2.500 4M15 15l2.500 4"/><circle cx="12" cy="9.500" r="1"/>',
+  bolt:'<path d="M13 3 6 13.500h5L10 21l7-10.500h-5L13 3Z"/>',
+  theme:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/>'};
+ const ITEMS=[{a:45,t:'طیف اتمی',i:'atom',d:'دانشنامهٔ طیف اتمی؛ اتم، نور و جهان طیف‌ها',f:()=>openApp('atomic-spectrum/index.html')},
+  {a:135,t:'ماکت‌سازی',i:'rocket',d:'دانشنامهٔ ماکت‌سازی؛ شبیه‌ساز سه‌بعدی و نمای داخلی',f:()=>openApp('maquette/index.html')},
+  {a:-135,t:'فیزیک',i:'bolt',d:'دانشنامهٔ فیزیک؛ به‌زودی',f:()=>openApp('physics/index.html')},
+  {a:-45,t:'تم سایت',i:'theme',d:'جابه‌جایی میان حالت تیره و روشن',f:()=>themeButton.click()}];
+ const P=(r,a)=>{const x=a*Math.PI/180;return[(r*Math.sin(x)).toFixed(2),(-r*Math.cos(x)).toFixed(2)]};
+ ITEMS.forEach(it=>{const r1=86,r2=134,a0=it.a-33,a1=it.a+33,o0=P(r2,a0),o1=P(r2,a1),i1=P(r1,a1),i0=P(r1,a0),m=P(110,it.a),tr=P(5,it.a);
+  const e=document.createElementNS(NS,'g');e.setAttribute('class','seg');e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-label',it.t+': '+it.d);e.style.setProperty('--tx',tr[0]+'px');e.style.setProperty('--ty',tr[1]+'px');
+  e.innerHTML='<path d="M'+o0+' A'+r2+' '+r2+' 0 0 1 '+o1+' L'+i1+' A'+r1+' '+r1+' 0 0 0 '+i0+'Z"/><g class="ic" transform="translate('+(+m[0]-10.8)+' '+(+m[1]-25)+') scale(.9)">'+ICON[it.i]+'</g><text x="'+m[0]+'" y="'+(+m[1]+14)+'" text-anchor="middle">'+it.t+'</text>';
+  const run=()=>{show($('userModal'),false);it.f()};
+  e.addEventListener('click',run);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();run()}});
+  const on=()=>{hint.textContent=it.d},off=()=>{hint.textContent=def};['pointerenter','focus'].forEach(t=>e.addEventListener(t,on));['pointerleave','blur'].forEach(t=>e.addEventListener(t,off));g.append(e)});
+ const eye=$('eye');eye.onclick=()=>{const p=$('fPass'),v=p.type==='password';p.type=v?'text':'password';eye.classList.toggle('on',v);eye.setAttribute('aria-label',v?'پنهان‌کردن گذرواژه':'نمایش گذرواژه')};
+})();
 renderAcct();
 if(q){openApp(q,false);history.replaceState({},'','#library')}else{history.replaceState({},'','#home')}
 })();

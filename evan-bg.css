@@ -1,0 +1,16 @@
+/* EVAN shared page background: calm, deep, layered (replaces the old star field + purple glow) */
+html{background:#05060c}
+body{background:transparent!important}
+#evan-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+ background:
+  radial-gradient(1100px 640px at 88% -8%,rgba(92,104,214,.26),transparent 62%),
+  radial-gradient(900px 600px at 4% 108%,rgba(36,140,172,.18),transparent 62%),
+  linear-gradient(180deg,#070914 0%,#04050a 100%)}
+#evan-bg:before{content:"";position:absolute;inset:0;
+ background-image:radial-gradient(rgba(176,190,255,.13) 1px,transparent 1.3px);background-size:30px 30px;
+ -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 26%,#000 8%,transparent 78%);mask-image:radial-gradient(ellipse 80% 70% at 50% 26%,#000 8%,transparent 78%)}
+#evan-bg:after{content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse at 50% 50%,transparent 45%,rgba(0,0,0,.55) 100%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.5'/></svg>");
+ background-size:auto,160px 160px;opacity:.5}
+.page-hero{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 100%)!important;border-bottom:1px solid rgba(168,180,255,.16)!important}

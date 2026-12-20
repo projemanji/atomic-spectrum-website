@@ -57,6 +57,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
 .intro{padding:58px 0 0}
 .site-footer{margin-top:60px;padding:25px 20px;text-align:center;color:#a9adc9;line-height:2;border-top:1px solid var(--line);font-size:.8rem}
 .site-footer strong{color:#f4f4ff}
+.footer-contact{color:#a9dfff;text-decoration:none;font-weight:800;display:inline-block;padding:4px 8px;transition:color .2s ease}
+.footer-contact:hover,.footer-contact:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
 @keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes soft-glow{0%,100%{filter:drop-shadow(0 0 0 #8b72ff00)}50%{filter:drop-shadow(0 0 12px #8b72ff66)}}
 
@@ -78,6 +80,71 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
 @media(max-width:650px){.spectroscopy-feature{grid-template-columns:1fr;gap:13px;margin-top:32px;padding:12px}.spectroscopy-image img{height:auto;aspect-ratio:16/9}.home-topic-index{margin-top:24px}.home-topic-index .topic-links{gap:3px 10px}.home-topic-index .topic-links a{font-size:.72rem}}
 
 .evan-music{width:min(1160px,90%);margin:28px auto 0;padding:14px 18px;border:1px solid #a5a9ed35;border-radius:14px;background:#ffffff08;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.evan-music strong{display:block;color:#e8edff}.evan-music small{display:block;color:#9daacb;font-size:.75rem}.evan-music audio{width:min(420px,100%);height:38px}
+
+.directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px;align-items:start}
+.directory-card{min-width:0;padding:20px 18px 18px;border:1px solid #a5a9ed35;border-radius:16px;background:linear-gradient(150deg,#14172bee,#090c18ee);box-shadow:0 14px 38px #0004}
+.directory-card h2{margin:0 0 15px;color:#e8eaff;font-size:1.02rem;font-weight:850;padding-bottom:12px;border-bottom:1px solid #a5a9ed30}
+.directory-card h3{margin:12px 0 7px;color:#9edfff;font-size:.8rem;font-weight:800}
+.directory-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:0}
+.directory-list a{display:block;padding:7px 3px;color:#bdc8e5;text-decoration:none;font-size:.78rem;line-height:1.75;border-bottom:1px solid #ffffff0b;transition:color .2s,transform .2s}
+.directory-list a:before{content:'—';color:#789bc4;margin-left:8px}
+.directory-list a:hover{color:#fff;transform:translateX(-3px)}
+.directory-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.directory-note{color:#929fbe;font-size:.73rem;line-height:1.8;margin:0 0 12px}
+.directory-resource{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px 14px;border:1px solid #a5a9ed35;border-radius:12px;background:#ffffff08}
+.directory-resource a{color:#a9dfff;text-decoration:none;font-weight:800}
+@media(max-width:1050px){.directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.directory{grid-template-columns:1fr}.directory-card{padding:18px 16px}.directory-split{gap:8px}.directory-list a{font-size:.8rem}}
+
+
+/* Plain editorial directory with one consistent gutter at every level. */
+.directory{
+ --directory-gap:clamp(18px,2.1vw,28px);
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:var(--directory-gap);
+ margin-top:34px;
+ padding:28px 0 24px;
+ border-top:1px solid #ffffff24;
+ align-items:start;
+}
+.directory-card{
+ min-width:0;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+}
+.directory-card h2{
+ margin:0 0 14px;
+ padding:0;
+ border:0;
+ color:#f0f2fa;
+ font-size:.98rem;
+ line-height:1.6;
+ font-weight:750;
+}
+.directory-card h3{margin:17px 0 7px;color:#e5e9f2;font-size:.82rem;font-weight:700}
+.directory-note{display:none}
+.directory-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:0}
+.directory-list a{
+ display:block;
+ padding:5px 0;
+ border:0;
+ color:#aeb6c5;
+ text-decoration:none;
+ font-size:.79rem;
+ line-height:1.75;
+ transition:color .18s ease;
+}
+.directory-list a:before{content:none}
+.directory-list a:hover{color:#fff;transform:none;text-decoration:underline;text-underline-offset:4px}
+.directory-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--directory-gap)}
+.directory-resource{display:block;margin-top:12px;padding:0;border:0;border-radius:0;background:transparent}
+.directory-resource a{color:#a9dfff;text-decoration:none;font-weight:700}
+@media(max-width:1050px){.directory{--directory-gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.directory{--directory-gap:18px;grid-template-columns:1fr;gap:var(--directory-gap);margin-top:25px;padding-top:22px}.directory-card{padding:0}.directory-split{gap:var(--directory-gap)}.directory-list a{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -104,14 +171,90 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
   <div class="spectroscopy-caption"><span>ATOMIC SPECTROSCOPY</span><h2 id="massspec-title">طیف‌سنجی اتمی</h2><p>برهم‌کنش نور و ماده، از مسیر تحلیل تابش و خطوط طیفی، دریچه‌ای به شناخت ساختار اتم می‌گشاید.</p></div>
  </section>
  <section class="intro" id="intro"><div class="section-head"><span class="eyebrow">INTRODUCTION</span><h2>چرا طیف اتمی مهم است؟</h2><p>اتم‌ها نور را در طول موج‌های مشخصی گسیل یا جذب می‌کنند. این الگوها مانند اثر انگشت عمل می‌کنند و راهی برای شناخت ساختار اتم و ترکیب مواد فراهم می‌سازند.</p></div></section>
- <section class="topic-index home-topic-index" aria-label="فهرست موضوعات دانشنامه">
-  <h2>فهرست موضوعات دانشنامه</h2>
-  <nav class="topic-links"><a href="introduction.html">آشنایی</a><a href="atom-3d.html">مدل سه‌بعدی</a><a href="orbitals.html">اوربیتال‌ها</a><a href="emission-lines.html">قوانین خطوط نشری</a><a href="glossary.html">اصطلاحات</a><a href="photon.html">فوتون</a><a href="energy-relations.html">فرمول‌های تکمیلی</a><a href="mass-spectrometry.html">طیف‌سنج جرمی</a><a href="applications.html">کاربرد نشر خطی</a><a href="wavelength.html">لاندا (λ)</a><a href="planck.html">پلانک</a><a href="fact-check.html">فکت‌چک</a><a href="hydrogen-series.html">سری‌های طیفی هیدروژن</a><a href="references.html">منابع و تطابق</a></nav>
+ <section class="directory" aria-label="فهرست بخش‌های دانشنامه طیف اتمی">
+  <section class="directory-card" aria-labelledby="theory-directory-title">
+   <h2 id="theory-directory-title">مبانی و تئوری</h2>
+   <p class="directory-note">۱۴ عنوان آموزشی؛ انتخاب هر عنوان، مطلب مربوط را باز می‌کند.</p>
+   <div class="directory-split">
+    <nav class="directory-list" aria-label="مبانی و تئوری، بخش اول">
+     <a href="theory.html#introduction">آشنایی با طیف اتمی</a>
+     <a href="theory.html#atom-3d">مدل سه‌بعدی ساختار اتم</a>
+     <a href="theory.html#orbitals">اوربیتال‌های اتمی</a>
+     <a href="theory.html#emission-lines">قوانین و ویژگی‌های خطوط نشری</a>
+     <a href="theory.html#glossary">واژه‌نامه علمی</a>
+     <a href="theory.html#photon">فوتون و انرژی نور</a>
+     <a href="theory.html#energy-relations">روابط انرژی، فرکانس و طول موج</a>
+    </nav>
+    <nav class="directory-list" aria-label="مبانی و تئوری، بخش دوم">
+     <a href="theory.html#mass-spectrometry">طیف‌سنجی جرمی</a>
+     <a href="theory.html#applications">کاربردهای نشر خطی</a>
+     <a href="theory.html#wavelength">طول موج و نماد لاندا</a>
+     <a href="theory.html#planck">ثابت پلانک و کوانتیده‌بودن انرژی</a>
+     <a href="theory.html#fact-check">راستی‌آزمایی علمی</a>
+     <a href="theory.html#hydrogen-series">سری‌های طیفی اتم هیدروژن</a>
+     <a href="../energy-relations.html">زبان ریاضی نور و روابط تکمیلی</a>
+    </nav>
+   </div>
+  </section>
+  <section class="directory-card" aria-labelledby="spectrum-directory-title">
+   <h2 id="spectrum-directory-title">طیف و نور</h2>
+   <p class="directory-note">ابزارهای مشاهده، مقایسه و کاوش طیف‌ها و پرونده‌های علمی.</p>
+   <nav class="directory-list" aria-label="طیف و نور">
+    <a href="spectrometer.html">طیف‌سنج نشری</a>
+    <a href="periodic-table.html">جدول تناوبی و طیف نشری خطی</a>
+    <a href="compare-spectrum.html">مقایسه طیف عناصر</a>
+    <a href="wavelength-explorer.html">اکتشافگر طول موج</a>
+    <a href="stellar-detective.html">کارآگاه طیف ستاره‌ای</a>
+    <a href="case-files.html">پرونده‌های علمی طیف‌سنجی</a>
+    <a href="lab-cases.html">پرونده‌های آزمایشگاهی و تطبیق خطوط</a>
+   </nav>
+  </section>
+  <section class="directory-card" aria-labelledby="lab-directory-title">
+   <h2 id="lab-directory-title">آزمایشگاه سه‌بعدی</h2>
+   <p class="directory-note">۱۶ مدل تعاملی؛ هر عنوان، آزمایشگاه را مستقیماً روی همان مدل باز می‌کند.</p>
+   <div class="directory-split">
+    <nav class="directory-list" aria-label="مدل‌های آزمایشگاه سه‌بعدی، بخش اول">
+     <a href="lab.html#introduction">آشنایی با ساختار اتم</a>
+     <a href="lab.html#atom-3d">مدل سه‌بعدی اتم</a>
+     <a href="lab.html#orbitals">اوربیتال‌ها</a>
+     <a href="lab.html#bohr-model">مدل اتمی بور</a>
+     <a href="lab.html#rutherford-scatter">پراکندگی رادرفورد</a>
+     <a href="lab.html#rutherford-collapse">ناپایداری مدل رادرفورد</a>
+     <a href="lab.html#emission-lines">قوانین خطوط نشری</a>
+     <a href="lab.html#glossary">اصطلاحات اتمی</a>
+    </nav>
+    <nav class="directory-list" aria-label="مدل‌های آزمایشگاه سه‌بعدی، بخش دوم">
+     <a href="lab.html#photon">فوتون و موج الکترومغناطیسی</a>
+     <a href="lab.html#energy-relations">روابط انرژی و طول موج</a>
+     <a href="lab.html#mass-spectrometry">طیف‌سنج جرمی</a>
+     <a href="lab.html#applications">کاربرد نشر خطی</a>
+     <a href="lab.html#wavelength">طول موج (λ)</a>
+     <a href="lab.html#planck">تابش پلانک</a>
+     <a href="lab.html#fact-check">مقایسه و راستی‌آزمایی مدل‌ها</a>
+     <a href="lab.html#hydrogen-series">سری‌های طیفی هیدروژن</a>
+     <a href="lab.html#acid-base">اسید و باز · کاغذ pH</a>
+     <a href="lab.html#electrochemical-cell">سلول الکتروشیمیایی</a>
+     <a href="lab.html#galvanic-cell">سلول گالوانی</a>
+     <a href="lab.html#electrolysis">سلول الکترولیتی (برقکافت)</a>
+     <a href="lab.html#dry-cell">باتری خشک (روی–کربن)</a>
+     <a href="lab.html#alkaline-battery">باتری قلیایی</a>
+     <a href="lab.html#alkanes">آلکان‌ها · مدل و رسم</a>
+     <a href="lab.html#alkenes">آلکن‌ها · مدل و رسم</a>
+     <a href="lab.html#alkynes">آلکین‌ها · مدل و رسم</a>
+    </nav>
+   </div>
+  </section>
+  <section class="directory-card" aria-labelledby="references-directory-title">
+   <h2 id="references-directory-title">منابع و مراجع</h2>
+   <p class="directory-note">منابع علمی، پایگاه‌های داده معتبر و مستندات فنی مورد استفاده در پروژه.</p>
+   <nav class="directory-list" aria-label="منابع و مراجع">
+    <a href="references.html">ورود به صفحه کامل منابع و مراجع</a>
+   </nav>
+  </section>
  </section>
- <section class="topic-index home-topic-index" aria-label="آزمایشگاه‌های تعاملی"><h2>آزمایشگاه‌ها و ابزارهای تعاملی</h2><nav class="topic-links"><a href="compare-spectrum.html">مقایسه طیف عناصر</a><a href="orbital-lab.html">آزمایشگاه اوربیتال‌ها</a><a href="spectrometer-designer.html">طراحی طیف‌سنج</a><a href="stellar-detective.html">کارآگاه طیف ستاره‌ای</a><a href="quantum-transitions.html">آزمایشگاه گذارهای کوانتومی</a><a href="lab-cases.html">پرونده‌های آزمایشگاهی</a><a href="wavelength-explorer.html">اکتشافگر طول موج</a></nav></section>
 </div></main>
 
-<footer class="site-footer"><div><strong>تهیه‌کننده:</strong> زهرا رضوانی · <strong>استاد راهنما:</strong> دکتر زینالی</div><div>تیم SpectraLab · مشارکت‌کنندگان GitHub</div><div>تشکر از همراهان پروژه: ریحانه گلعلی زاده - نرگس احد پور</div></footer>
+<footer class="site-footer"><a class="footer-contact" href="../contact.html" aria-label="ارتباط با ما؛ تیم SpectraLab و دانشنامه طیف اتمی EVAN">تیم SpectraLab · دانشنامه طیف اتمی EVAN</a></footer>
 
 
 

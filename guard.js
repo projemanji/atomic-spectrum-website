@@ -8,6 +8,9 @@
   var rel=location.href.replace(root,'');
   if(root&&location.href.indexOf(root)===0)location.replace(root+'index.html?open='+encodeURIComponent(rel));
   return}
+ var bl=document.createElement('link');bl.rel='stylesheet';bl.href=root+'evan-bg.css';document.head.appendChild(bl);
+ function mkbg(){if(document.getElementById('evan-bg'))return;var d=document.createElement('div');d.id='evan-bg';d.setAttribute('aria-hidden','true');document.body.insertBefore(d,document.body.firstChild)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mkbg);else mkbg();
  var fx=document.createElement('script');fx.src=root+'fx.js';document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(fx)});
  var sent=false;function ping(){if(sent)return;sent=true;try{parent.postMessage({evan:'gesture'},'*')}catch(e){}}
  ['pointerdown','keydown','touchstart'].forEach(function(t){addEventListener(t,ping,{capture:true,passive:true})});

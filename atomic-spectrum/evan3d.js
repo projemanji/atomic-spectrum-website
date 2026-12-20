@@ -62,9 +62,13 @@ EV.stage=(box,o={})=>{const r=new T.WebGLRenderer({antialias:true});r.setPixelRa
  const ck=new T.Clock();r.setAnimationLoop(()=>{const dt=Math.min(ck.getDelta(),.05),t=ck.elapsedTime;S.ticks.forEach(f=>f(t,dt));ctl.update();r.render(sc,cam)});S.reset();return S};
 /* atoms: five historical models */
 EV.atom=function(Z,model,opt){const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.round(e.m)),g=new T.Group(),sh=EV.shells(e.e),col=new T.Color(EV.CATC[e.c]),an=[];
- const Rn=.3+.17*Math.cbrt(A),em=new T.MeshStandardMaterial({color:0x7defff,emissive:0x2ab8d8,emissiveIntensity:.9,roughness:.3}),eg=new T.SphereGeometry(.14,16,12);
- const nuc=k=>{const R=Math.max(0,Rn*k-.17*k),m=new T.InstancedMesh(new T.SphereGeometry(.17*k,12,10),new T.MeshStandardMaterial({roughness:.4}),A),o=new T.Object3D(),c=new T.Color();
-  for(let i=0;i<A;i++){const u=(i+.5)/A,cz=1-2*u,phi=i*Math.PI*(3-Math.sqrt(5)),rr=(A>1?R*Math.cbrt(u):0),xy=Math.sqrt(Math.max(0,1-cz*cz));o.position.set(rr*xy*Math.cos(phi),rr*cz,rr*xy*Math.sin(phi));o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(i<Z?0xff4d6d:0x9aa8c8))}m.instanceColor.needsUpdate=true;g.add(m);return m};
+ const em=new T.MeshStandardMaterial({color:0x7defff,emissive:0x2ab8d8,emissiveIntensity:.9,roughness:.3}),eg=new T.SphereGeometry(.14,16,12);
+ const nuc=(k,top)=>{/* Z پروتون (قرمز) و A−Z نوترون (خاکستری)، کاملاً درهم و بدون هم‌پوشانی تقریبی؛ گوی‌ها با چگالی یکنواخت پخش می‌شوند */
+  const rho=.17*k,R=A>1?rho*Math.max(1,1.2*Math.cbrt(A)-.3):0,m=new T.InstancedMesh(new T.SphereGeometry(rho,14,10),new T.MeshStandardMaterial({roughness:.4}),A),o=new T.Object3D(),c=new T.Color();
+  let sd=Z*131+A*7+1;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
+  const lab=Array.from({length:A},(_,i)=>i<Z?1:0);for(let i=A-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[lab[i],lab[j]]=[lab[j],lab[i]]}
+  for(let i=0;i<A;i++){const u=(i+.5)/A,cz=1-2*u,phi=i*Math.PI*(3-Math.sqrt(5)),rr=(A>1?R*Math.cbrt(u):0),xy=Math.sqrt(Math.max(0,1-cz*cz));o.position.set(rr*xy*Math.cos(phi),rr*cz,rr*xy*Math.sin(phi));o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(lab[i]?0xff4d6d:0x9aa8c8))}
+  if(top){m.material.transparent=true;m.material.depthTest=false;m.renderOrder=20}m.instanceColor.needsUpdate=true;g.add(m);return m};
  const orbiter=(r,tilt,az,ph,w)=>{const m=new T.Mesh(eg,em),pv=new T.Group();pv.rotation.set(tilt,az,0);pv.add(m);g.add(pv);an.push(t=>{const a=ph+t*w;m.position.set(r*Math.cos(a),0,r*Math.sin(a))});return m};
  const ring=(r,tilt,az,c,op=.35)=>{const m=new T.Mesh(new T.TorusGeometry(r,.015,8,120),new T.MeshBasicMaterial({color:c,transparent:true,opacity:op}));m.rotation.set(Math.PI/2+tilt,az,0);g.add(m)};
  if(model==='dalton'){const R=1.2+.45*Math.cbrt(Z);g.add(new T.Mesh(new T.SphereGeometry(R,64,48),new T.MeshStandardMaterial({color:col,roughness:.35,metalness:.15})));g.userData.R=R}
@@ -76,7 +80,11 @@ EV.atom=function(Z,model,opt){const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.r
   /* Rutherford's historical picture has no quantized shells. For a clear
      classroom illustration only, electrons are placed ON visible classical
      tracks in several tilted planes. The tracks are not stable quantum orbits. */
-  nuc(.8);
+  /* 1911: فقط «ناحیهٔ مرکزی کوچک با بار مثبت زیاد»؛ پروتون و نوترون هنوز شناخته نشده بودند (نوترون ۱۹۳۲). پس یک گوی بدون ساختار نشان می‌دهیم. */
+  {const Rn=.14*Math.cbrt(A),fm=1.2*Math.cbrt(A);/* R ≈ r₀·A^(1/3) با r₀≈1.2 fm: هسته با افزایش Z (و A) بزرگ می‌شود */
+   const c=new T.Mesh(new T.SphereGeometry(Rn,40,28),new T.MeshStandardMaterial({color:0xff4d6d,emissive:0x7a1230,emissiveIntensity:.9,roughness:.35}));g.add(c);
+   const h=new T.Sprite(new T.SpriteMaterial({map:EV.dot(),color:0xff5577,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.55}));h.scale.set(Rn*7,Rn*7,1);g.add(h);
+   const lb=EV.label('هستهٔ بدون ساختار (۱۹۱۱) · R≈'+fm.toFixed(1)+' fm',{h:.5,fs:34,color:'#ffd0da'});lb.position.set(0,-(Rn+.9),0);g.add(lb)}
   const tracks=Math.max(1,Math.min(6,Z)), trackR=Array.from({length:tracks},(_,i)=>2.45+i*.34);
   const tilts=[0,.58,1.12,.34,-.72,1.42], az=[0,.85,1.7,2.55,3.35,4.2];
   const counts=Array(tracks).fill(0);
@@ -100,18 +108,23 @@ EV.atom=function(Z,model,opt){const e=EL[Z-1],A=EV.MASSNUM[Z]||Math.max(Z,Math.r
   g.userData.R=trackR[tracks-1]+2.0
  }
  else if(model==='bohr'){
-  /* Bohr model: exactly ONE electron (H or a hydrogen-like ion with nuclear charge Z).
-     Real radii r_n = n^2 a0 / Z; the drawing multiplies every radius by the same factor so
-     the picture stays readable (n^2 proportions are kept). Angular speed ~ Z^2/n^3. */
-  const U=1.25,nMax=4,sel=Math.max(1,Math.min(nMax,(opt&&opt.n)||1));
-  const nu=new T.Mesh(new T.SphereGeometry(.32,24,18),new T.MeshStandardMaterial({color:0xff4d6d,emissive:0x551122}));g.add(nu);
-  for(let n=1;n<=nMax;n++){const r=U*n*n;ring(r,0,0,n===sel?0x8eeaff:0x3d5f8a,n===sel?.9:.5);
-   const lb=EV.label('n='+n+' · r='+(52.918*n*n/Z).toFixed(Z>9?2:1)+' pm',{h:.55,fs:34,color:n===sel?'#d8f6ff':'#7fb3d9'});lb.position.set(r*.71,.45,r*.71);g.add(lb)}
-  const rs=U*sel*sel,el=new T.Mesh(new T.SphereGeometry(.2,20,16),em);g.add(el);
-  an.push(t=>{const a=t*1.8/Math.pow(sel,3);el.position.set(rs*Math.cos(a),0,rs*Math.sin(a))});
-  const tl=EV.label('مدل بور · یک الکترون'+(Z>1?' · یون هیدروژن‌مانند (Z='+Z+')':' · H'),{h:.6,fs:34,color:'#ffffff'});tl.position.set(0,-(U*nMax*nMax)*.18-2.2,0);g.add(tl);
-  g.userData.R=U*nMax*nMax*1.05}
- else{nuc(.55);const oc=EV._occ=EV.occ(e.e);EV._Z=Z;const per=Math.max(50,Math.min(2400,Math.round(12000/Z))),pts=[];let out=1;
+  /* مدل بور: دقیقاً یک الکترون؛ r_n = n²a₀/Z (با Z واقعاً کوچک می‌شود)، E_n = −13.6·Z²/n² eV، سرعت زاویه‌ای ∝ Z²/n³.
+     مقیاس: a₀ = U۰ واحد صحنه. مدارهای مرجع هیدروژن (Z=1) کم‌رنگ و خط‌چین می‌مانند تا کوچک‌شدن مدارها دیده شود. */
+  const U0=1.25,nMax=4,sel=Math.max(1,Math.min(nMax,(opt&&opt.n)||1)),Zi=Math.max(1,Z),Rv=U0*nMax*nMax*1.05/Math.pow(Zi,.85);
+  const nu=new T.Mesh(new T.SphereGeometry(.09,20,14),new T.MeshStandardMaterial({color:0xff4d6d,emissive:0x771133}));g.add(nu);
+  const nh=new T.Sprite(new T.SpriteMaterial({map:EV.dot(),color:0xff5577,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.7}));nh.scale.set(.9,.9,1);g.add(nh);
+  const dashed=(r,col,op)=>{const pts=[];for(let i=0;i<=160;i++){const a=i/160*6.2832;pts.push(new T.Vector3(r*Math.cos(a),0,r*Math.sin(a)))}const ln=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineDashedMaterial({color:col,dashSize:.35,gapSize:.25,transparent:true,opacity:op}));ln.computeLineDistances();g.add(ln)};
+  for(let n=1;n<=nMax;n++){const r=U0*n*n/Zi;
+   if(Zi>1)dashed(U0*n*n,0x5b6b8c,.45);               /* مرجع H */
+   ring(r,0,0,n===sel?0x8eeaff:0x3d5f8a,n===sel?.95:.55);
+   const En=13.606*Zi*Zi/(n*n),lb=EV.label('n='+n+' · r='+(52.918*n*n/Zi).toFixed(Zi>3?1:1)+' pm · E='+(-En).toFixed(En<100?2:1)+' eV',{h:Rv*.075,fs:32,color:n===sel?'#d8f6ff':'#7fb3d9'});
+   lb.position.set(-Rv*.62,0,(n-2.5)*Rv*.17);g.add(lb)}
+  if(Zi>1){const lr=EV.label('خط‌چین‌ها: مدارهای هیدروژن (Z=1)',{h:Rv*.06,fs:30,color:'#8aa0c8'});lr.position.set(0,0,Rv*.62);g.add(lr)}
+  const rs=U0*sel*sel/Zi,el=new T.Mesh(new T.SphereGeometry(.12,20,16),em);g.add(el);
+  an.push(t=>{const a=t*1.8*Zi*Zi/Math.pow(sel,3);el.position.set(rs*Math.cos(a),0,rs*Math.sin(a))});
+  const names=['H','He⁺','Li²⁺','Be³⁺','B⁴⁺','C⁵⁺','N⁶⁺','O⁷⁺','F⁸⁺','Ne⁹⁺'],tl=EV.label('مدل بور · '+(names[Zi-1]||('Z='+Zi))+' · یک الکترون',{h:Rv*.09,fs:34,color:'#ffffff'});tl.position.set(0,0,-Rv*.55);g.add(tl);
+  g.userData.R=Rv}
+ else{nuc(1.0,true);const oc=EV._occ=EV.occ(e.e);EV._Z=Z;const per=Math.max(50,Math.min(2400,Math.round(12000/Z))),pts=[];let out=1;
   const info=oc.map(o=>{const z=EV.slater(oc,o);out=Math.max(out,(3*o.n*o.n-o.l*(o.l+1))/(2*z));return[o,z]});const sc=3.4/out;
   info.forEach(([o,z])=>{const angular=o.l===0?['s']:o.l===1?['px','py','pz']:o.l===2?['dxy','dxz','dyz','dz2','dx2y2']:o.l===3?['fxyz','fz3','fxz2','fyz2','fzx2y2','fxx2y2','fyy2x2']:['s'];EV.radial(o.n,o.l,z,o.k*per).forEach(([r,radialSign],j)=>{const d=EV.dir(angular[j%angular.length]);pts.push([d[0]*r,d[1]*r,d[2]*r,d[3]*radialSign,o.n])})});
   const P=EV.cloud(pts,.1,sc,'#4da3ff','#ff9a55');g.add(P);g.userData.R=4.4}

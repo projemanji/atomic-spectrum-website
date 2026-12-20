@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070914"><title>EVAN | دانشنامه‌های علمی</title><link rel="stylesheet" href="portal.css"></head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="evan-liquid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="1.2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <audio id="bgm" loop preload="auto"></audio>
 <header class="topbar" id="topbar">
  <a href="#" class="brand" id="brand">EVAN</a>
  <button class="tb-btn" id="back-home" hidden>← صفحهٔ آغازین</button>
  <span class="grow"></span>
- <div class="music" id="music"><button class="tb-btn icon" id="mute" title="قطع/وصل موسیقی" aria-label="قطع یا وصل موسیقی">🔊</button><input id="vol" type="range" min="0" max="1" step=".02" aria-label="بلندی صدا"></div>
+ <div class="music lg-glass" id="music"><span class="lg-spec" aria-hidden="true"></span><button class="lg-btn" id="mute" title="قطع/وصل موسیقی" aria-label="قطع یا وصل موسیقی"><svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4Z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/></svg><svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4Z"/><path d="m16.5 9.5 5 5m0-5-5 5"/></svg></button><input id="vol" type="range" min="0" max="1" step=".02" aria-label="بلندی صدا"></div>
  <button class="tb-btn acct" id="acct">ورود / ثبت‌نام</button>
 </header>
 <div class="soundhint" id="soundhint" hidden>🎵 برای شنیدن موسیقی یک بار روی صفحه کلیک کنید</div>
@@ -23,10 +24,10 @@
  </div>
  <p class="lead">دروازه‌ای برای کاوش در جهان علم؛ مجموعه‌ای از دانشنامه‌های تعاملی سه‌بعدی که به‌مرور گسترش پیدا می‌کنند.</p>
  <nav class="library">
-  <a class="library-link tilt" href="atomic-spectrum/index.html"><span class="symbol">◉</span><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
+  <a class="library-link tilt" href="atomic-spectrum/index.html"><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
   <a class="library-link tilt" href="maquette/index.html"><strong>دانشنامه ماکت‌سازی</strong><small>شبیه‌ساز سه‌بعدی موشک و نمای داخلی</small></a>
-  <a class="library-link tilt" href="physics/index.html"><span class="symbol">⌁</span><strong>دانشنامه فیزیک</strong><small>به‌زودی · در حال توسعه</small></a>
- </nav><p class="search-empty" id="search-empty" hidden>موردی با این عبارت پیدا نشد.</p><div class="portal-foot">EVAN SCIENCE LIBRARY</div></div>
+  <a class="library-link tilt" href="physics/index.html"><strong>دانشنامه فیزیک</strong><small>به‌زودی · در حال توسعه</small></a>
+ </nav><p class="search-empty" id="search-empty" hidden>موردی با این عبارت پیدا نشد.</p></div>
 </main>
 <footer class="portal-contact"><span>ارتباط با ما</span><a href="contact.html">مشاهده اطلاعات سازندگان و راه‌های ارتباطی</a></footer>
 
@@ -35,11 +36,11 @@
 <div class="modal" id="authModal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <button class="x" id="authClose" aria-label="بستن">✕</button>
  <h2 id="authTitle">ورود به EVAN</h2>
- <div class="tabs"><button class="on" data-tab="login">ورود</button><button data-tab="signup">ثبت‌نام</button></div>
+ <div class="tabs" data-mode="login"><span class="thumb" aria-hidden="true"></span><button class="on" data-tab="login">ورود</button><button data-tab="signup">ثبت‌نام</button></div>
  <form id="authForm" autocomplete="on">
   <label id="nameRow" hidden>نام<input id="fName" autocomplete="name"></label>
   <label>ایمیل<input id="fEmail" type="email" autocomplete="email" required dir="ltr"></label>
-  <label>گذرواژه<input id="fPass" type="password" minlength="8" autocomplete="current-password" required dir="ltr"></label>
+  <label>گذرواژه<span class="pw"><input id="fPass" type="password" minlength="8" autocomplete="current-password" required dir="ltr"><button type="button" class="eye" id="eye" aria-label="نمایش گذرواژه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
   <div class="msg" id="authMsg" role="status"></div>
   <button class="primary" id="authSubmit" type="submit">ورود</button>
  </form>
@@ -47,10 +48,14 @@
  <div id="gBtn" class="gbtn"></div><div class="msg small" id="gMsg"></div>
 </div></div>
 
-<div class="modal" id="userModal" hidden><div class="card small" role="dialog" aria-modal="true">
+<div class="modal" id="userModal" hidden><div class="card small usercard" role="dialog" aria-modal="true" aria-labelledby="uName">
  <button class="x" id="userClose" aria-label="بستن">✕</button>
- <div class="avatar" id="uAvatar"></div><h2 id="uName"></h2><p class="muted" id="uMail" dir="ltr"></p><p class="muted" id="uProv"></p>
- <button class="primary" id="logout">خروج از حساب</button>
+ <div class="u-status"><i class="u-dot"></i><span>حساب فعال</span></div>
+ <div class="dial" id="dial"><svg viewBox="-150 -150 300 300" role="group" aria-label="دسترسی سریع"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43434b"/><stop offset="1" stop-color="#2b2b32"/></linearGradient><linearGradient id="sgh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#85817a"/><stop offset="1" stop-color="#5d5a54"/></linearGradient></defs><g id="segs"></g></svg><div class="knob"><div class="avatar" id="uAvatar"></div></div></div>
+ <p class="dial-hint" id="dialHint">یکی از بخش‌ها را انتخاب کنید</p>
+ <h2 id="uName"></h2><p class="muted" id="uMail" dir="ltr"></p>
+ <div class="chips"><span id="uProv"></span><span id="uExp"></span></div>
+ <button class="ghost" id="logout" type="button">خروج از حساب</button>
 </div></div>
 
 <script src="config.js"></script>
