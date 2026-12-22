@@ -1,12 +1,83 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="maquette.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet"><title>دانشنامه هوافضا | EVAN</title></head><body>
-<nav class="nav"><a href="../index.html">← EVAN</a></nav>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>دانشنامه هوافضا | EVAN</title>
+<link rel="stylesheet" href="maquette.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* EVAN Aerospace catalogue — independent cinematic layout */
+body.aero-home{--aero-bg:#070b18;--aero-panel:rgba(17,25,48,.88);--aero-line:rgba(159,185,255,.19);--aero-muted:#aab8d8;--aero-cyan:#9cecff;background:radial-gradient(ellipse at 50% -10%,#263967 0%,#101a35 34%,#070b18 72%);color:#f3f6ff;overflow-x:hidden}
+.aero-home:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 12%,#d8e8ff 99%,transparent),radial-gradient(1px 1px at 44% 68%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 77%,#d8e8ff 99%,transparent),radial-gradient(1px 1px at 23% 83%,#fff 99%,transparent);background-size:290px 240px;z-index:0}
+.aero-nav,.aero-hero,.aero-grid,.aero-footer{position:relative;z-index:1}
+.aero-nav{width:min(1320px,92%);margin:auto;padding:22px 0;display:flex;justify-content:space-between;align-items:center}
+.aero-brand{font-size:1rem;font-weight:800;letter-spacing:.2em;color:#e7efff}
+.aero-nav a:last-child{border:1px solid var(--aero-line);border-radius:999px;padding:8px 18px;color:#dce8ff;font-size:.85rem;background:#ffffff08}
+.aero-hero{width:min(1000px,92%);margin:clamp(34px,7vh,76px) auto 54px;text-align:center}
+.aero-kicker{display:inline-flex;align-items:center;gap:10px;color:#a9c8ff;font-size:.78rem;letter-spacing:.18em;font-weight:700}
+.aero-kicker:before,.aero-kicker:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#8ebcff)}
+.aero-hero h1{width:auto;margin:18px 0 12px;font-size:clamp(2rem,5vw,3.6rem);line-height:1.35;font-weight:800;letter-spacing:-.04em;background:linear-gradient(100deg,#fff 15%,#b8d4ff 55%,#8deaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aero-hero p{max-width:720px;margin:0 auto;color:#b5c2df;font-size:clamp(.95rem,1.7vw,1.1rem);line-height:2}
+.aero-rule{width:74px;height:3px;border-radius:5px;background:linear-gradient(90deg,#8da8ff,#8deaff);margin:26px auto 0;box-shadow:0 0 22px #83cfff66}
+.aero-grid{width:min(1320px,92%);margin:0 auto 76px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.aero-card{min-width:0;overflow:hidden;border:1px solid var(--aero-line);border-radius:24px;background:linear-gradient(155deg,rgba(27,39,72,.94),rgba(9,14,30,.96));box-shadow:0 22px 60px #0005;transition:transform .25s,border-color .25s,box-shadow .25s}
+.aero-card:hover{transform:translateY(-6px);border-color:#91dfff88;box-shadow:0 30px 72px #0008,0 0 28px #7abfff18}
+.aero-view{height:clamp(250px,31vw,350px);position:relative;background:radial-gradient(ellipse at 50% 80%,#263b70,#0a1023 68%);overflow:hidden}
+.aero-view:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,10,23,.04),transparent 60%,rgba(5,10,23,.48))}
+.aero-view canvas{position:relative;z-index:1;display:block;width:100%;height:100%}
+.aero-index{position:absolute;z-index:2;top:16px;right:18px;color:#a9c9f5;font-size:.72rem;letter-spacing:.16em;font-weight:700}
+.aero-info{padding:20px 22px 22px}
+.aero-info h2{margin:0;color:#f2f6ff;font-size:1.2rem;font-weight:800}
+.aero-en{margin-top:4px;color:#91a9d2;font-size:.78rem;direction:ltr;text-align:right}
+.aero-info p{margin:12px 0 20px;color:#b4c1dd;font-size:.86rem;line-height:1.9;min-height:50px}
+.aero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.aero-actions a{flex:1;min-width:120px;text-align:center;padding:10px 14px;border-radius:12px;font-size:.84rem;font-weight:700;border:1px solid #9cbaff40;color:#dfeaff;background:#ffffff0a;transition:.2s}
+.aero-actions a.primary{background:linear-gradient(110deg,#526fd1,#397fae);border-color:transparent;color:white;box-shadow:0 8px 20px #315aa844}
+.aero-actions a:hover{filter:brightness(1.16);transform:translateY(-1px)}
+.aero-footer{margin-top:20px!important;background:#070b18!important;border-color:#9cbaff22!important;color:#9eaccb!important}
+@media(max-width:560px){.aero-nav{padding:16px 0}.aero-hero{margin:32px auto 36px}.aero-grid{gap:16px}.aero-view{height:250px}.aero-info{padding:17px}.aero-info p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.aero-card,.aero-actions a{transition:none}}
+</style>
+</head>
+<body class="aero-home">
+<nav class="aero-nav"><span class="aero-brand">EVAN <span style="color:#8ddfff">/ AEROSPACE</span></span></nav>
+<header class="aero-hero">
+<div class="aero-kicker">FLIGHT · SPACE · ENGINEERING</div>
 <h1>دانشنامه هوافضا</h1>
-<section class="grid" id="models"></section>
-<script src="../atomic-spectrum/vendor/three.min.js"></script><script src="../atomic-spectrum/vendor/OrbitControls.js"></script><script src="maquette.js"></script><script src="models.js"></script>
+<p>از نخستین ماهواره‌ها تا فضاپیماهای مدرن؛ مدل‌های سه‌بعدی را از همه زاویه‌ها بررسی کنید، وارد شبیه‌ساز شوید و ساختار درونی هر سازه را ببینید.</p>
+<div class="aero-rule"></div>
+</header>
+<main class="aero-grid" id="models" aria-label="مدل‌های هوافضا"></main>
+<script src="../atomic-spectrum/vendor/three.min.js"></script>
+<script src="../atomic-spectrum/vendor/OrbitControls.js"></script>
+<script src="maquette.js"></script>
+<script src="models.js"></script>
 <script>
+const descriptions={
+sputnik:'نخستین ماهواره مصنوعی زمین؛ آغازگر عصر فضا و پروازهای مداری.',
+atlas5:'موشک پرتابگر سنگین با پیکربندی چندمرحله‌ای برای مأموریت‌های فضایی.',
+orion:'فضاپیمای سرنشین‌دار اوریون برای سفرهای دوردست و مأموریت‌های ماه.',
+pac3:'سامانه رهگیر پیشرفته برای مطالعه طراحی و آیرودینامیک رهگیرها.',
+thaad:'مدل مفهومی سامانه رهگیر ارتفاع‌بالا و اجزای اصلی آن.'
+};
 const grid=document.getElementById('models');
-Object.values(MAQ.CATALOG).forEach(c=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="cv"></div><div class="bar"><h2>'+c.name+'</h2><div class="btns"><a class="btn" href="simulator.html?m='+c.id+'">شبیه‌ساز</a><a class="btn alt" href="interior.html?m='+c.id+'">نمای داخلی</a></div></div>';grid.append(d);
- const S=MAQ.stage(d.querySelector('.cv'),{stars:false,exposure:1.1}),m=MAQ.load(c.id,S);m.frame();S.ctl.autoRotate=true;S.ctl.autoRotateSpeed=2;S.ctl.enableZoom=false;S.ctl.enablePan=false});
-</script><script src="../guard.js"></script>
-<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Z.R (Ivan)</span><a href="../contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
+Object.values(MAQ.CATALOG).forEach((c,i)=>{
+ const card=document.createElement('article');card.className='aero-card';
+ const view=document.createElement('div');view.className='aero-view';
+ const index=document.createElement('span');index.className='aero-index';index.textContent='MODEL / '+String(i+1).padStart(2,'0');view.append(index);
+ const info=document.createElement('div');info.className='aero-info';
+ const title=document.createElement('h2');title.textContent=c.name;
+ const en=document.createElement('div');en.className='aero-en';en.textContent=c.en||'EVAN Aerospace Model';
+ const desc=document.createElement('p');desc.textContent=descriptions[c.id]||'مدل سه‌بعدی تعاملی؛ برای مشاهده جزئیات، چرخش و بررسی ساختار انتخاب کنید.';
+ const actions=document.createElement('div');actions.className='aero-actions';
+ const sim=document.createElement('a');sim.className='primary';sim.href='simulator.html?m='+encodeURIComponent(c.id);sim.textContent='اجرای شبیه‌ساز';
+ const interior=document.createElement('a');interior.href='interior.html?m='+encodeURIComponent(c.id);interior.textContent='مشاهده نمای داخلی';
+ actions.append(sim,interior);info.append(title,en,desc,actions);card.append(view,info);grid.append(card);
+ const S=MAQ.stage(view,{stars:false,exposure:1.1}),m=MAQ.load(c.id,S);m.frame();S.ctl.autoRotate=true;S.ctl.autoRotateSpeed=1.35;S.ctl.enableZoom=false;S.ctl.enablePan=false;
+});
+</script>
+<script src="../guard.js"></script>
+<footer class="evan-unified-footer aero-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Rezvani</span><a href="../contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
 </body></html>

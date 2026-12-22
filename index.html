@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070914"><title>EVAN | دانشنامه‌های علمی</title><link rel="stylesheet" href="portal.css"></head>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070914"><title>évan | دانشنامه‌های علمی</title><link rel="stylesheet" href="portal.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="evan-liquid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="1.2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <audio id="bgm" loop preload="auto"></audio>
 <header class="topbar" id="topbar">
- <a href="#" class="brand" id="brand">EVAN</a>
+ <a href="#" class="brand" id="brand" aria-label="évan home">évan</a>
  <button class="tb-btn" id="back-home" hidden>← صفحهٔ آغازین</button>
  <span class="grow"></span>
  <div class="music lg-glass" id="music"><span class="lg-spec" aria-hidden="true"></span><button class="lg-btn" id="mute" title="قطع/وصل موسیقی" aria-label="قطع یا وصل موسیقی"><svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4Z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/></svg><svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4Z"/><path d="m16.5 9.5 5 5m0-5-5 5"/></svg></button><input id="vol" type="range" min="0" max="1" step=".02" aria-label="بلندی صدا"></div>
@@ -14,7 +14,7 @@
 
 <main id="portal" class="portal">
  <video class="portal-video" autoplay muted loop playsinline><source src="341ea41f409e49a6bf6fa01283cf8936.mp4" type="video/mp4"></video>
- <div class="portal-inner"><h1 class="wordmark">EVAN</h1><div class="tagline">KNOWLEDGE · EXPLORATION · DISCOVERY</div>
+ <div class="portal-inner"><h1 class="wordmark" aria-label="Evan">évan</h1><div class="tagline">KNOWLEDGE · EXPLORATION · DISCOVERY</div>
  <div class="portal-tools">
   <form class="neumo-search" id="portal-search" role="search">
    <input id="portal-query" type="search" placeholder="جست‌وجو در دانشنامه‌ها..." aria-label="جست‌وجو در دانشنامه‌ها" autocomplete="off">
@@ -22,10 +22,10 @@
   </form>
   <button class="glass-theme" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-orb"><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 1.8v2.1M12 20.1v2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5M1.8 12h2.1m16.2 0h2.1M4.8 19.2l1.5-1.5M17.7 6.3l1.5-1.5"></path></svg><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"></path></svg></span><span class="theme-word">Light</span></button>
  </div>
- <p class="lead">دروازه‌ای برای کاوش در جهان علم؛ مجموعه‌ای از دانشنامه‌های تعاملی سه‌بعدی که به‌مرور گسترش پیدا می‌کنند.</p>
+ <p class="lead" lang="en" dir="ltr">A journey of knowledge in science, powered by curiosity and the pursuit of discovery.</p>
  <nav class="library">
   <a class="library-link tilt" href="atomic-spectrum/index.html"><strong>دانشنامه طیف اتمی</strong><small>اتم، نور و جهان طیف‌ها</small></a>
-  <a class="library-link tilt" href="maquette/index.html"><strong>دانشنامه ماکت‌سازی</strong><small>شبیه‌ساز سه‌بعدی موشک و نمای داخلی</small></a>
+  <a class="library-link tilt" href="maquette/index.html"><strong>دانشنامه هوافضا</strong><small>مدل‌های سه‌بعدی هوافضا، شبیه‌ساز و نمای داخلی</small></a>
   <a class="library-link tilt" href="physics/index.html"><strong>دانشنامه فیزیک</strong></a>
  </nav><p class="search-empty" id="search-empty" hidden>موردی با این عبارت پیدا نشد.</p></div>
 </main>
@@ -51,15 +51,18 @@
 <div class="modal" id="userModal" hidden><div class="card small usercard" role="dialog" aria-modal="true" aria-labelledby="uName">
  <button class="x" id="userClose" aria-label="بستن">✕</button>
  <div class="u-status"><i class="u-dot"></i><span>حساب فعال</span></div>
- <div class="dial" id="dial"><svg viewBox="-150 -150 300 300" role="group" aria-label="دسترسی سریع"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43434b"/><stop offset="1" stop-color="#2b2b32"/></linearGradient><linearGradient id="sgh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#85817a"/><stop offset="1" stop-color="#5d5a54"/></linearGradient></defs><g id="segs"></g></svg><div class="knob"><div class="avatar" id="uAvatar"></div></div></div>
+ <div class="dial" id="dial"><svg viewBox="-170 -170 340 340" role="group" aria-label="دسترسی سریع"><g id="segs"></g></svg></div>
+ <div class="u-sheet">
  <p class="dial-hint" id="dialHint">یکی از بخش‌ها را انتخاب کنید</p>
  <h2 id="uName"></h2><p class="muted" id="uMail" dir="ltr"></p>
+ <nav class="u-links" aria-label="دسترسی‌های بیشتر"><button type="button" data-open="atomic-spectrum/lab.html">آزمایشگاه سه‌بعدی</button><button type="button" data-open="atomic-spectrum/periodic-table.html">جدول تناوبی</button><button type="button" data-open="atomic-spectrum/spectrometer.html">طیف‌سنج</button><button type="button" data-open="atomic-spectrum/theory.html">مبانی و تئوری</button><button type="button" data-open="atomic-spectrum/references.html">منابع</button><button type="button" data-open="contact.html">ارتباط با ما</button></nav>
  <div class="chips"><span id="uProv"></span><span id="uExp"></span></div>
  <button class="ghost" id="logout" type="button">خروج از حساب</button>
+ </div>
 </div></div>
 
 <script src="config.js"></script>
 <script src="shell.js"></script>
 
-<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Z.R (Ivan)</span><a href="contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
+<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Rezvani</span><a href="contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
 </body></html>

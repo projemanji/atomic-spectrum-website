@@ -145,6 +145,60 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
 .directory-resource a{color:#a9dfff;text-decoration:none;font-weight:700}
 @media(max-width:1050px){.directory{--directory-gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.directory{--directory-gap:18px;grid-template-columns:1fr;gap:var(--directory-gap);margin-top:25px;padding-top:22px}.directory-card{padding:0}.directory-split{gap:var(--directory-gap)}.directory-list a{font-size:.82rem}}
+
+/* Consistent, balanced encyclopedia directory columns across screen sizes. */
+.directory{align-items:stretch;column-gap:clamp(18px,2vw,28px);row-gap:clamp(24px,2.4vw,34px)}
+.directory-card{height:100%;display:flex;flex-direction:column;min-height:100%}
+.directory-card h2{min-height:3.2em;margin-bottom:14px}
+.directory-split{align-items:stretch;gap:clamp(14px,1.8vw,24px)}
+.directory-list{align-content:start;gap:0}
+.directory-list a{padding:6px 0;line-height:1.8}
+@media(max-width:1050px){.directory{align-items:stretch}.directory-card{min-height:100%}}
+@media(max-width:600px){.directory-card h2{min-height:0}.directory-split{gap:16px}}
+
+
+/* EVAN update: balanced 3D chemistry lab directory */
+.directory-split{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  column-gap:clamp(14px,2vw,24px);
+  row-gap:14px;
+}
+.directory-split > .directory-list{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  height:100%;
+  min-width:0;
+  gap:0;
+}
+.directory-split > .directory-list a{
+  flex:1 1 0;
+  display:flex;
+  align-items:center;
+  min-height:40px;
+  box-sizing:border-box;
+  padding:7px 8px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+  border-bottom:1px solid #ffffff12;
+}
+@media (min-width:601px){
+  .directory-split > .directory-list a{min-height:42px}
+}
+@media (max-width:600px){
+  .directory-split{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:10px}
+  .directory-split > .directory-list a{font-size:.76rem;min-height:48px;padding:6px 4px;line-height:1.55}
+}
+@media (max-width:360px){
+  .directory-split{grid-template-columns:1fr;row-gap:12px}
+  .directory-split > .directory-list a{font-size:.84rem;min-height:40px;padding:7px 4px}
+}
+/* three-column lab list, full row */
+@media(min-width:601px){.directory{grid-template-columns:repeat(3,minmax(0,1fr))}
+.directory-card[aria-labelledby="lab-directory-title"]{grid-column:1/-1;height:auto;min-height:0}
+.directory-split.split-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -172,9 +226,54 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
  </section>
  <section class="intro" id="intro"><div class="section-head"><span class="eyebrow">INTRODUCTION</span><h2>چرا طیف اتمی مهم است؟</h2><p>اتم‌ها نور را در طول موج‌های مشخصی گسیل یا جذب می‌کنند. این الگوها مانند اثر انگشت عمل می‌کنند و راهی برای شناخت ساختار اتم و ترکیب مواد فراهم می‌سازند.</p></div></section>
  <section class="directory" aria-label="فهرست بخش‌های دانشنامه طیف اتمی">
+  <section class="directory-card" aria-labelledby="lab-directory-title">
+   <h2 id="lab-directory-title">آزمایشگاه سه‌بعدی</h2>
+   <p class="directory-note">۳۳ مدل تعاملی؛ هر عنوان، آزمایشگاه را مستقیماً روی همان مدل باز می‌کند.</p>
+   <div class="directory-split split-3">
+     <nav class="directory-list" aria-label="مدل‌های آزمایشگاه سه‌بعدی، بخش اول">
+      <a href="lab.html#introduction">آشنایی با ساختار اتم</a>
+      <a href="lab.html#atom-3d">مدل سه‌بعدی اتم</a>
+      <a href="lab.html#orbitals">اوربیتال‌ها</a>
+      <a href="lab.html#bohr-model">مدل اتمی بور</a>
+      <a href="lab.html#rutherford-scatter">پراکندگی رادرفورد</a>
+      <a href="lab.html#rutherford-collapse">ناپایداری مدل رادرفورد</a>
+      <a href="lab.html#emission-lines">قوانین خطوط نشری</a>
+      <a href="lab.html#glossary">اصطلاحات اتمی</a>
+      <a href="lab.html#aufbau">قانون آفبا (ساخت‌وبالا)</a>
+      <a href="lab.html#aufbau-map">نقشهٔ مادلونگ</a>
+      <a href="lab.html#cr-cu">کروم و مس (استثنای آفبا)</a>
+     </nav>
+     <nav class="directory-list" aria-label="مدل‌های آزمایشگاه سه‌بعدی، بخش دوم">
+      <a href="lab.html#periodic-formula">جدول تناوبی فرمولی</a>
+      <a href="lab.html#photon">فوتون و موج الکترومغناطیسی</a>
+      <a href="lab.html#energy-relations">روابط انرژی و طول موج</a>
+      <a href="lab.html#mass-spectrometry">طیف‌سنج جرمی</a>
+      <a href="lab.html#applications">کاربرد نشر خطی</a>
+      <a href="lab.html#wavelength">طول موج (λ)</a>
+      <a href="lab.html#planck">تابش پلانک</a>
+      <a href="lab.html#fact-check">مقایسه و راستی‌آزمایی مدل‌ها</a>
+      <a href="lab.html#hydrogen-series">سری‌های طیفی هیدروژن</a>
+      <a href="lab.html#acid-base">اسید و باز · کاغذ pH</a>
+      <a href="lab.html#electrochemical-cell">سلول الکتروشیمیایی</a>
+     </nav>
+     <nav class="directory-list" aria-label="مدل‌های آزمایشگاه سه‌بعدی، بخش سوم">
+      <a href="lab.html#galvanic-cell">سلول گالوانی</a>
+      <a href="lab.html#dry-cell">باتری خشک (روی–کربن)</a>
+      <a href="lab.html#alkaline-battery">باتری قلیایی</a>
+      <a href="lab.html#alkanes">آلکان‌ها · مدل و رسم</a>
+      <a href="lab.html#alkenes">آلکن‌ها · مدل و رسم</a>
+      <a href="lab.html#alkynes">آلکین‌ها · مدل و رسم</a>
+      <a href="lab.html#mole">مول · حل مسئلهٔ مرحله‌به‌مرحله</a>
+      <a href="lab.html#mole-reaction">مول · مسائل پیشرفته با معادله</a>
+      <a href="lab.html#electron-spin">اسپین الکترون</a>
+      <a href="lab.html#kinetics">سینتیک شیمیایی</a>
+      <a href="lab.html#electrolysis">برقکافت (الکترولیز)</a>
+     </nav>
+    </div>
+  </section>
   <section class="directory-card" aria-labelledby="theory-directory-title">
    <h2 id="theory-directory-title">مبانی و تئوری</h2>
-   <p class="directory-note">۱۴ عنوان آموزشی؛ انتخاب هر عنوان، مطلب مربوط را باز می‌کند.</p>
+   <p class="directory-note">۱۳ عنوان آموزشی؛ انتخاب هر عنوان، مطلب مربوط را باز می‌کند.</p>
    <div class="directory-split">
     <nav class="directory-list" aria-label="مبانی و تئوری، بخش اول">
      <a href="theory.html#introduction">آشنایی با طیف اتمی</a>
@@ -192,7 +291,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
      <a href="theory.html#planck">ثابت پلانک و کوانتیده‌بودن انرژی</a>
      <a href="theory.html#fact-check">راستی‌آزمایی علمی</a>
      <a href="theory.html#hydrogen-series">سری‌های طیفی اتم هیدروژن</a>
-     <a href="../energy-relations.html">زبان ریاضی نور و روابط تکمیلی</a>
     </nav>
    </div>
   </section>
@@ -208,49 +306,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
     <a href="case-files.html">پرونده‌های علمی طیف‌سنجی</a>
     <a href="lab-cases.html">پرونده‌های آزمایشگاهی و تطبیق خطوط</a>
    </nav>
-  </section>
-  <section class="directory-card" aria-labelledby="lab-directory-title">
-   <h2 id="lab-directory-title">آزمایشگاه سه‌بعدی</h2>
-   <p class="directory-note">۳۳ مدل تعاملی؛ هر عنوان، آزمایشگاه را مستقیماً روی همان مدل باز می‌کند.</p>
-   <div class="directory-split">
-    <nav class="directory-list" aria-label="مدل‌های آزمایشگاه سه‌بعدی، بخش اول">
-     <a href="lab.html#introduction">آشنایی با ساختار اتم</a>
-     <a href="lab.html#atom-3d">مدل سه‌بعدی اتم</a>
-     <a href="lab.html#orbitals">اوربیتال‌ها</a>
-     <a href="lab.html#bohr-model">مدل اتمی بور</a>
-     <a href="lab.html#rutherford-scatter">پراکندگی رادرفورد</a>
-     <a href="lab.html#rutherford-collapse">ناپایداری مدل رادرفورد</a>
-     <a href="lab.html#emission-lines">قوانین خطوط نشری</a>
-     <a href="lab.html#glossary">اصطلاحات اتمی</a>
-     <a href="lab.html#aufbau">قانون آفبا (ساخت‌وبالا)</a>
-     <a href="lab.html#aufbau-map">نقشهٔ مادلونگ</a>
-     <a href="lab.html#cr-cu">کروم و مس (استثنای آفبا)</a>
-     <a href="lab.html#periodic-formula">جدول تناوبی فرمولی</a>
-    </nav>
-    <nav class="directory-list" aria-label="مدل‌های آزمایشگاه سه‌بعدی، بخش دوم">
-     <a href="lab.html#photon">فوتون و موج الکترومغناطیسی</a>
-     <a href="lab.html#energy-relations">روابط انرژی و طول موج</a>
-     <a href="lab.html#mass-spectrometry">طیف‌سنج جرمی</a>
-     <a href="lab.html#applications">کاربرد نشر خطی</a>
-     <a href="lab.html#wavelength">طول موج (λ)</a>
-     <a href="lab.html#planck">تابش پلانک</a>
-     <a href="lab.html#fact-check">مقایسه و راستی‌آزمایی مدل‌ها</a>
-     <a href="lab.html#hydrogen-series">سری‌های طیفی هیدروژن</a>
-     <a href="lab.html#acid-base">اسید و باز · کاغذ pH</a>
-     <a href="lab.html#electrochemical-cell">سلول الکتروشیمیایی</a>
-     <a href="lab.html#galvanic-cell">سلول گالوانی</a>
-     <a href="lab.html#dry-cell">باتری خشک (روی–کربن)</a>
-     <a href="lab.html#alkaline-battery">باتری قلیایی</a>
-     <a href="lab.html#alkanes">آلکان‌ها · مدل و رسم</a>
-     <a href="lab.html#alkenes">آلکن‌ها · مدل و رسم</a>
-     <a href="lab.html#alkynes">آلکین‌ها · مدل و رسم</a>
-     <a href="lab.html#mole">مول · حل مسئلهٔ مرحله‌به‌مرحله</a>
-     <a href="lab.html#mole-reaction">مول · مسائل پیشرفته با معادله</a>
-     <a href="lab.html#electron-spin">اسپین الکترون</a>
-     <a href="lab.html#kinetics">سینتیک شیمیایی</a>
-     <a href="lab.html#electrolysis">برقکافت (الکترولیز)</a>
-    </nav>
-   </div>
   </section>
   <section class="directory-card" aria-labelledby="references-directory-title">
    <h2 id="references-directory-title">منابع و مراجع</h2>
@@ -268,6 +323,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Taho
 
 
 <script src="../guard.js"></script>
-<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Z.R (Ivan)</span><a href="../contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
+<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Rezvani</span><a href="../contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
 </body>
 </html>

@@ -1,8 +1,8 @@
 <!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>آزمایشگاه سه‌بعدی اتمی و شیمی | EVAN</title><link rel="stylesheet" href="styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-.lab{width:min(1280px,94%);margin:24px auto 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}
+.lab{width:min(1280px,94%);margin:24px auto 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .menu,.work{border:1px solid #a6b5ff30;background:linear-gradient(145deg,#12162bee,#090c1aee);border-radius:16px;box-shadow:0 18px 55px #0005}
-.menu{padding:14px;height:max-content}.menu h2{font-size:.95rem;margin:0 0 8px;color:#d7d4ff}
+.menu{padding:14px;height:max-content}.menu h2{font-size:.95rem;margin:0 0 8px;color:#d7d4ff}.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:4px 12px;align-items:stretch}.tc{height:100%;min-height:42px;display:flex;align-items:center}
 .tc{display:block;width:100%;text-align:right;padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:9px;background:none;color:#bfc8e5;font:500 .82rem Vazirmatn,Tahoma;cursor:pointer}
 .tc:hover,.tc.on{background:#7167d326;border-color:#aaa1ff66;color:#fff}
 .work{padding:18px;min-width:0}.work h2{margin:0 0 4px;font-size:1.4rem;color:#f4f2ff}.desc{color:#b9c3df;margin:0 0 12px;line-height:1.9;font-size:.92rem}
@@ -14,7 +14,8 @@
 .read{margin-top:12px;color:#cfe9ff;font-size:.88rem;line-height:2;padding:10px 14px;border-right:2px solid #8d80ff;background:#ffffff09;border-radius:8px}
 .note{color:#909bbd;font-size:.76rem;line-height:1.9;margin-top:10px}.nogl{padding:30px;color:#ffb4b4}
 .hint{position:absolute;bottom:8px;left:12px;color:#8ea0cf;font-size:.72rem;pointer-events:none}
-@media(max-width:850px){.lab{grid-template-columns:1fr}.menu{order:2}.tl{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 6px}}
+@media(min-width:601px) and (max-width:1000px){.tl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(12,auto);gap:4px 10px}.menu{order:0}.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lab{width:96%;margin:16px auto 40px;grid-template-columns:minmax(0,1fr);gap:12px}.menu{order:0;padding:10px}.tl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row;gap:3px}.tc{min-height:40px;padding:8px 10px;font-size:.8rem}.work{padding:12px}#stage{min-height:280px;height:52vh}}
 
 .chem-guide{width:min(1280px,94%);margin:18px auto 0;padding:4px 2px 16px;color:#cbd5ef;line-height:1.95;border-bottom:1px solid #a6b5ff30}
 .chem-guide h2{font-size:1.08rem;color:#e8e5ff;margin:0 0 8px}
@@ -22,10 +23,17 @@
 .chem-guide p{margin:3px 0;font-size:.84rem}
 .chem-guide ul{margin:4px 0 8px;padding-right:20px;font-size:.83rem}
 .chem-guide .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px}
+/* sticky side list */
+@media(min-width:801px){.lab{grid-template-columns:290px minmax(0,1fr);align-items:start}
+.menu{position:sticky;top:12px;height:auto;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:800px){.menu{max-height:38vh;overflow-y:auto}}
+.menu .tl{display:flex;flex-direction:column;gap:3px}.menu .tc{height:auto;flex:none}
 </style></head><body>
 <nav class="page-nav"><a href="index.html">← دانشنامه طیف اتمی</a>　|　<a href="periodic-table.html">جدول تناوبی و طیف نشری</a>　|　<a href="lab.html#bohr-model">مدل بور</a>　|　<a href="spectrometer.html">طیف‌سنج</a>　|　<a href="compare-spectrum.html">مقایسه طیف</a>　|　<a href="orbital-lab.html">اوربیتال‌ها</a>　|　<a href="spectrometer-designer.html">طراحی طیف‌سنج</a>　|　<a href="stellar-detective.html">کارآگاه ستاره‌ای</a>　|　<a href="quantum-transitions.html">گذارها</a>　|　<a href="lab-cases.html">پرونده‌ها</a>　|　<a href="wavelength-explorer.html">طول موج</a>　|　</nav>
 <header class="page-hero" style="min-height:22vh"><div class="inner" style="padding:30px 0"><span class="eyebrow">EVAN · REAL 3D LAB · WebGL</span><h1 style="font-size:clamp(1.6rem,4vw,2.6rem)">آزمایشگاه سه‌بعدی اتمی و شیمی</h1><p>مدل‌ها با موتور سه‌بعدی واقعی (three.js) ساخته شده‌اند؛ با ماوس یا انگشت بچرخانید، زوم کنید و پارامترها را تغییر دهید.</p></div></header>
 
+<main class="lab"><aside class="menu"><h2 id="topic-count">موضوعات آزمایشگاه</h2><div class="tl" id="tl"></div></aside>
+<section class="work"><h2 id="tt"></h2><p class="desc" id="td"></p><div id="stage"><div class="hint">چرخش: کشیدن · زوم: اسکرول/پینچ · جابه‌جایی: کلیک راست</div></div><div class="ctl" id="ctl"></div><div class="read" id="rd"></div><p class="note" id="nt"></p></section></main>
 <section class="chem-guide" aria-labelledby="chem-guide-title">
   <h2 id="chem-guide-title">راهنمای علمی آزمایشگاه سه‌بعدی شیمی</h2>
   <p>مدل‌های این بخش برای فهم سازوکارها و ارتباط میان ساختار، واکنش و کمیت‌های قابل‌اندازه‌گیری طراحی شده‌اند. اجزای سه‌بعدی شماتیک‌اند و اندازه، تعداد ذرات و سرعت انیمیشن الزاماً مقیاس واقعی ندارند.</p>
@@ -52,9 +60,6 @@
     </div>
   </div>
 </section>
-
-<main class="lab"><aside class="menu"><h2 id="topic-count">موضوعات آزمایشگاه</h2><div class="tl" id="tl"></div></aside>
-<section class="work"><h2 id="tt"></h2><p class="desc" id="td"></p><div id="stage"><div class="hint">چرخش: کشیدن · زوم: اسکرول/پینچ · جابه‌جایی: کلیک راست</div></div><div class="ctl" id="ctl"></div><div class="read" id="rd"></div><p class="note" id="nt"></p></section></main>
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="data/elements.js"></script><script src="evan3d.js"></script>
 <script src="chem-lab.js"></script>
 <script src="hydro-lab.js"></script>
@@ -394,7 +399,7 @@ const TOP=[
 if (window.CHEM_TOPICS) TOP.push(...window.CHEM_TOPICS);
 document.getElementById('topic-count').textContent = 'موضوعات (' + TOP.length.toLocaleString('fa') + ' مدل)';
 function rel(nm){const E=EV.eV(nm),fq=2.99792458e17/nm;return`λ = <b>${f(nm,0)} nm</b> (${EV.region(nm)}) · f = c/λ = <b>${(fq/1e14).toFixed(2)}×10¹⁴ Hz</b> · E = hf = hc/λ = <b>${f(E,3)} eV</b> = ${(E*1.602176634e-19*1e19).toFixed(3)}×10⁻¹⁹ J`}
-function show(i){cur=i;const t=TOP[i];$('tt').textContent=t.t;$('td').textContent=t.d;$('nt').textContent=t.n||'';document.querySelectorAll('.tc').forEach((b,j)=>b.classList.toggle('on',j===i));
+function show(i){cur=i;const t=TOP[i];history.replaceState(null,'','#'+t.id);if(window.top!==window)parent.postMessage({evan:'loc',path:'atomic-spectrum/lab.html'+location.search+'#'+t.id},'*');$('tt').textContent=t.t;$('td').textContent=t.d;$('nt').textContent=t.n||'';document.querySelectorAll('.tc').forEach((b,j)=>b.classList.toggle('on',j===i));
  const c=$('ctl');c.innerHTML='';vals={};(t.c||[]).forEach(o=>{vals[o.k]=o.val;const l=document.createElement('label'),inp=document.createElement('input'),b=document.createElement('b');inp.type='range';inp.min=o.min;inp.max=o.max;inp.step=o.step||1;inp.value=o.val;b.textContent=(o.fmt||(x=>x))(o.val);l.append(o.l+' ',inp,b);c.append(l);inp.addEventListener('input',()=>{vals[o.k]=inp.value;b.textContent=(o.fmt||(x=>x))(inp.value);sched()})});
  (t.s||[]).forEach(o=>{vals[o.k]=o.val;const l=document.createElement('label'),s=document.createElement('select');o.o.forEach(([v,x])=>{const op=document.createElement('option');op.value=v;op.textContent=x;s.append(op)});s.value=o.val;l.append(o.l+' ',s);c.append(l);s.addEventListener('change',()=>{vals[o.k]=s.value;if(t.id==='atom-3d')bohrSync();sched()})});
  if(t.id==='atom-3d')bohrSync();
@@ -406,7 +411,7 @@ function bohrSync(){const c=$('ctl'),zl=c.children[0],zi=zl&&zl.querySelector('i
 function sched(){clearTimeout(busy);busy=setTimeout(build,90)}
 function build(){const t=TOP[cur],w=S.reset();$('rd').innerHTML=t.b(w,vals)}
 const tl=$('tl');TOP.forEach((t,i)=>{const b=document.createElement('button');b.className='tc';b.textContent=t.t;b.onclick=()=>show(i);tl.append(b)});
-try{S=EV.stage($('stage'),{cam:[0,6,18]});const h=TOP.findIndex(t=>t.id===location.hash.slice(1));show(h>=0?h:1)}catch(e){$('stage').innerHTML='<div class="nogl">مرورگر شما WebGL را پشتیبانی نمی‌کند یا غیرفعال است؛ لطفاً شتاب سخت‌افزاری را فعال کنید.</div>'}
+try{S=EV.stage($('stage'),{cam:[0,6,18]});const h=TOP.findIndex(t=>t.id===location.hash.slice(1));show(h>=0?h:1);const on=document.querySelector('.tc.on'),mn=document.querySelector('.menu');if(on)mn.scrollTop+=on.getBoundingClientRect().top-mn.getBoundingClientRect().top-mn.clientHeight/2;addEventListener('hashchange',()=>{const j=TOP.findIndex(t=>t.id===location.hash.slice(1));if(j>=0&&j!==cur)show(j)})}catch(e){$('stage').innerHTML='<div class="nogl">مرورگر شما WebGL را پشتیبانی نمی‌کند یا غیرفعال است؛ لطفاً شتاب سخت‌افزاری را فعال کنید.</div>'}
 </script><script src="../guard.js"></script>
-<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Z.R (Ivan)</span><a href="../contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
+<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Rezvani</span><a href="../contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
 </body></html>

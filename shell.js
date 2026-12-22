@@ -3,12 +3,14 @@
 const $=id=>document.getElementById(id),C=window.EVAN_CONFIG||{},LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 if(window.top!==window){try{window.top.postMessage({evan:'home'},'*')}catch(e){}return}
 /* ---------- router ---------- */
+const safe=p=>typeof p==='string'&&/^[\w-]/.test(p)&&!/^[^\/?#]*:/.test(p);
+let saved='';try{if(location.hash.startsWith('#app='))saved=decodeURIComponent(location.hash.slice(5))}catch(e){}
 const portal=$('portal'),app=$('application'),frame=$('app-frame'),back=$('back-home');
 function openApp(href,push=true){frame.src=href;portal.hidden=true;app.hidden=false;back.hidden=false;if(push)history.pushState({app:href},'','#library')}
 function goHome(push=true){app.hidden=true;portal.hidden=false;back.hidden=true;frame.removeAttribute('src');if(push)history.pushState({},'','#home')}
 document.querySelectorAll('.library-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.getAttribute('href').startsWith('physics')&&false)return;openApp(a.getAttribute('href'))}));
 back.onclick=()=>goHome();$('brand').onclick=e=>{e.preventDefault();goHome()};
-addEventListener('popstate',()=>{if(location.hash==='#home'||!location.hash)goHome(false)});
+addEventListener('popstate',e=>{if(location.hash==='#home'||!location.hash)goHome(false);else if(e.state&&safe(e.state.app)&&app.hidden)openApp(e.state.app,false)});
 const q=new URLSearchParams(location.search).get('open');
 /* ---------- music ---------- */
 const a=$('bgm'),vol=$('vol'),mute=$('mute'),hint=$('soundhint');a.src=C.MUSIC_SRC||'atomic-spectrum/assets/evan-theme.mp3';
@@ -25,7 +27,7 @@ async function start(){ // 1) تلاش برای پخش با صدا  2) در صو
  a.muted=true;try{await a.play()}catch(e){}icon();if(!userMuted)hint.hidden=false;return false}
 function unlock(){if(userMuted){return}if(a.paused)a.play().catch(()=>{});a.muted=false;if(audible()||!a.paused){hint.hidden=true}icon()}
 ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,unlock,{capture:true,passive:true}));
-addEventListener('message',e=>{const d=e.data||{};if(d.evan==='gesture')unlock();if(d.evan==='home')goHome()});
+addEventListener('message',e=>{const d=e.data||{};if(d.evan==='gesture')unlock();if(d.evan==='home')goHome();if(d.evan==='loc'&&e.source===frame.contentWindow&&!app.hidden&&safe(d.path))history.replaceState({app:d.path},'','#app='+encodeURIComponent(d.path))});
 mute.onclick=()=>{userMuted=!userMuted;LS('evan_muted',userMuted?'1':'0');if(userMuted){a.muted=true}else{a.muted=false;a.play().catch(()=>{})}hint.hidden=true;icon()};
 vol.oninput=()=>{a.volume=+vol.value;LS('evan_vol',vol.value);if(userMuted&&+vol.value>0){userMuted=false;LS('evan_muted','0');a.muted=false;a.play().catch(()=>{});icon()}};
 start();
@@ -53,7 +55,8 @@ let mode='login';const msg=$('authMsg');
 function setMode(m){mode=m;document.querySelector('.tabs').dataset.mode=m;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===m));$('nameRow').hidden=m!=='signup';$('authSubmit').textContent=m==='login'?'ورود':'ساخت حساب';$('authTitle').textContent=m==='login'?'ورود به EVAN':'ثبت‌نام در EVAN';$('fPass').autocomplete=m==='login'?'current-password':'new-password';msg.textContent=''}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.tab));
 const show=(el,v)=>{el.hidden=!v};
-$('acct').onclick=()=>{const s=session();if(s){$('uName').textContent=s.name||s.email;$('uMail').textContent=s.email||'';$('uProv').textContent=s.provider==='google'?'ورود با حساب گوگل':'حساب محلی EVAN';const av=$('uAvatar');av.innerHTML='';if(s.picture){const i=document.createElement('img');i.src=s.picture;i.referrerPolicy='no-referrer';av.append(i)}else av.textContent=(s.name||s.email||'?')[0].toUpperCase();const dl=Math.max(1,Math.ceil((s.exp-Date.now())/864e5));$('uExp').textContent='نشست تا '+dl.toLocaleString('fa-IR')+' روز دیگر معتبر است';show($('userModal'),true)}else{show($('authModal'),true);initGoogle()}};
+$('acct').onclick=()=>{const s=session();if(s){$('uName').textContent=s.name||s.email;$('uMail').textContent=s.email||'';$('uProv').textContent=s.provider==='google'?'ورود با حساب گوگل':'حساب محلی EVAN';const dl=Math.max(1,Math.ceil((s.exp-Date.now())/864e5));$('uExp').textContent='نشست تا '+dl.toLocaleString('fa-IR')+' روز دیگر معتبر است';show($('userModal'),true)}else{show($('authModal'),true);initGoogle()}};
+document.querySelectorAll('.u-links button').forEach(b=>b.onclick=()=>{show($('userModal'),false);openApp(b.dataset.open)});
 $('authClose').onclick=()=>show($('authModal'),false);$('userClose').onclick=()=>show($('userModal'),false);
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m)m.hidden=true}));
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>m.hidden=true)});
@@ -76,19 +79,25 @@ function initGoogle(){const id=C.GOOGLE_CLIENT_ID,gm=$('gMsg');if(!id){gm.textCo
   rocket:'<path d="M12 3c3 2.5 4 6 4 9l-4 3-4-3c0-3 1-6.500 4-9Z"/><path d="M9 15l-2.500 4M15 15l2.500 4"/><circle cx="12" cy="9.500" r="1"/>',
   bolt:'<path d="M13 3 6 13.500h5L10 21l7-10.500h-5L13 3Z"/>',
   theme:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/>'};
- const ITEMS=[{a:45,t:'طیف اتمی',i:'atom',d:'دانشنامهٔ طیف اتمی؛ اتم، نور و جهان طیف‌ها',f:()=>openApp('atomic-spectrum/index.html')},
-  {a:135,t:'ماکت‌سازی',i:'rocket',d:'دانشنامهٔ ماکت‌سازی؛ شبیه‌ساز سه‌بعدی و نمای داخلی',f:()=>openApp('maquette/index.html')},
-  {a:-135,t:'فیزیک',i:'bolt',d:'دانشنامهٔ فیزیک؛ به‌زودی',f:()=>openApp('physics/index.html')},
-  {a:-45,t:'تم سایت',i:'theme',d:'جابه‌جایی میان حالت تیره و روشن',f:()=>themeButton.click()}];
- const P=(r,a)=>{const x=a*Math.PI/180;return[(r*Math.sin(x)).toFixed(2),(-r*Math.cos(x)).toFixed(2)]};
- ITEMS.forEach(it=>{const r1=86,r2=134,a0=it.a-33,a1=it.a+33,o0=P(r2,a0),o1=P(r2,a1),i1=P(r1,a1),i0=P(r1,a0),m=P(110,it.a),tr=P(5,it.a);
-  const e=document.createElementNS(NS,'g');e.setAttribute('class','seg');e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-label',it.t+': '+it.d);e.style.setProperty('--tx',tr[0]+'px');e.style.setProperty('--ty',tr[1]+'px');
-  e.innerHTML='<path d="M'+o0+' A'+r2+' '+r2+' 0 0 1 '+o1+' L'+i1+' A'+r1+' '+r1+' 0 0 0 '+i0+'Z"/><g class="ic" transform="translate('+(+m[0]-10.8)+' '+(+m[1]-25)+') scale(.9)">'+ICON[it.i]+'</g><text x="'+m[0]+'" y="'+(+m[1]+14)+'" text-anchor="middle">'+it.t+'</text>';
+ const ITEMS=[{a:52,t:'فیزیک',i:'bolt',d:'دانشنامهٔ فیزیک',f:()=>openApp('physics/index.html')},
+  {a:108,t:'دانشنامه هوافضا',i:'rocket',d:'دانشنامهٔ هوافضا؛ شبیه‌ساز سه‌بعدی و نمای داخلی',f:()=>openApp('maquette/index.html')},
+  {a:170,t:'طیف اتمی',i:'atom',d:'دانشنامهٔ طیف اتمی؛ اتم، نور و جهان طیف‌ها',f:()=>openApp('atomic-spectrum/index.html')},
+  {a:238,t:'تم سایت',i:'theme',d:'جابه‌جایی میان حالت تیره و روشن',f:()=>themeButton.click()}];
+ const P=(r,a)=>{const x=a*Math.PI/180;return (r*Math.sin(x)).toFixed(2)+' '+(-r*Math.cos(x)).toFixed(2)};
+ const arc=(r1,r2,a0,a1)=>{const L=a1-a0>180?1:0;return 'M'+P(r2,a0)+' A'+r2+' '+r2+' 0 '+L+' 1 '+P(r2,a1)+' L'+P(r1,a1)+' A'+r1+' '+r1+' 0 '+L+' 0 '+P(r1,a0)+'Z'};
+ const el=(tag,at,html)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(html)e.innerHTML=html;g.append(e);return e};
+ el('path',{class:'band',d:arc(84,140,31,269)});
+ const lift=el('path',{class:'lift',d:arc(78,153,-25,25)});
+ el('circle',{class:'hub',r:52});el('circle',{class:'core',r:31});el('circle',{class:'pin',r:2.6});
+ let at=ITEMS[2].a;const select=a=>{at=a;lift.style.transform='rotate('+a+'deg)'};select(at);
+ ITEMS.forEach(it=>{const[x,y]=P(112,it.a).split(' ').map(Number);
+  const e=el('g',{class:'seg',tabindex:'0',role:'button','aria-label':it.t+': '+it.d},'<path class="hit" d="'+arc(66,162,it.a-(it.a===238?35:28),it.a+(it.a===238?37:it.a===170?32:28))+'"/><g class="ic" transform="translate('+(x-12)+' '+(y-24)+')">'+ICON[it.i]+'</g><text x="'+x+'" y="'+(y+17)+'" text-anchor="middle">'+it.t+'</text>');
   const run=()=>{show($('userModal'),false);it.f()};
   e.addEventListener('click',run);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();run()}});
-  const on=()=>{hint.textContent=it.d},off=()=>{hint.textContent=def};['pointerenter','focus'].forEach(t=>e.addEventListener(t,on));['pointerleave','blur'].forEach(t=>e.addEventListener(t,off));g.append(e)});
+  ['pointerenter','focus'].forEach(t=>e.addEventListener(t,()=>{select(it.a);hint.textContent=it.d}));['pointerleave','blur'].forEach(t=>e.addEventListener(t,()=>{hint.textContent=def}))});
  const eye=$('eye');eye.onclick=()=>{const p=$('fPass'),v=p.type==='password';p.type=v?'text':'password';eye.classList.toggle('on',v);eye.setAttribute('aria-label',v?'پنهان‌کردن گذرواژه':'نمایش گذرواژه')};
 })();
 renderAcct();
-if(q){openApp(q,false);history.replaceState({},'','#library')}else{history.replaceState({},'','#home')}
+const start_=safe(saved)?saved:(safe(q)?q:'');
+if(start_){openApp(start_,false);history.replaceState({app:start_},'',location.pathname+'#app='+encodeURIComponent(start_))}else{history.replaceState({},'','#home')}
 })();

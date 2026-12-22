@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=DM+Serif+Display:ital@0;1&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 :root{color-scheme:dark;font-family:Vazirmatn,Tahoma,sans-serif;background:#070914;color:#f6f5ff}
@@ -165,18 +166,6 @@ form input:focus{outline:0;border-color:rgba(255,255,255,.42);box-shadow:inset 0
 .usercard{width:min(392px,100%)}
 .u-status{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);font-size:.76rem;color:#e3e2dc}
 .u-dot{width:8px;height:8px;border-radius:50%;background:#e8eb94;box-shadow:0 0 10px 2px rgba(232,235,148,.7)}
-.dial{position:relative;width:min(300px,76vw);aspect-ratio:1;margin:8px auto 0}
-.dial svg{width:100%;height:100%;overflow:visible}
-.seg{cursor:pointer;outline:0;transition:transform .25s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
-.seg>path{fill:url(#sg);stroke:url(#sg);stroke-width:12;stroke-linejoin:round;transition:fill .2s,stroke .2s}
-.seg .ic,.seg .ic *{fill:none}.seg .ic{stroke:#e9e8e2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:#e9e8e2;opacity:.9}
-.seg text{fill:#e9e8e2;font:600 11px Vazirmatn,Tahoma,sans-serif;opacity:.88}
-.seg:hover,.seg:focus-visible{transform:translate(var(--tx),var(--ty))}
-.seg:hover>path,.seg:focus-visible>path{fill:url(#sgh);stroke:url(#sgh)}
-.knob{position:absolute;inset:30%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff,#dcdbd5 55%,#aeada6);box-shadow:0 0 0 7px rgba(12,12,16,.75),0 0 0 8px rgba(255,255,255,.1),0 12px 26px rgba(0,0,0,.55),inset 0 -5px 9px rgba(0,0,0,.18)}
-.knob:before{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(255,255,255,.28) 0 1.5deg,transparent 1.5deg 6deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
-.knob .avatar{width:82%;height:82%;margin:0;background:none;color:#2a2a30;font-size:2.1rem}
-.dial-hint{min-height:1.7em;margin:12px 0 14px;font-size:.8rem;color:#bcbbb5}
 .usercard h2{margin:0;font-size:1.25rem}.usercard .muted{color:#a9a8a2}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0 0}
 .chips span{padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:.74rem;color:#d4d3cd}
@@ -184,4 +173,685 @@ form input:focus{outline:0;border-color:rgba(255,255,255,.42);box-shadow:inset 0
 .ghost:hover{background:rgba(255,255,255,.13)}
 @media(prefers-reduced-motion:reduce){.modal:not([hidden]) .card{animation:none}.seg,.tabs .thumb{transition:none}}
 
-.seg .ic [fill]{fill:currentColor}
+
+
+/* EVAN pearlescent homepage refresh — calligraphic wordmark and soft glass UI */
+body.evan-light:has(#portal) {
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(255,255,255,.98),transparent 44%),
+    radial-gradient(ellipse at 82% 24%,rgba(202,225,255,.72),transparent 42%),
+    radial-gradient(ellipse at 52% 88%,rgba(221,211,255,.8),transparent 48%),
+    linear-gradient(135deg,#f7f7ff 0%,#e8edff 45%,#f8f5ff 100%);
+}
+body.evan-light:has(#portal) .topbar {
+  background:rgba(247,249,255,.48);
+  border-bottom:1px solid rgba(255,255,255,.82);
+  box-shadow:0 8px 28px rgba(79,91,137,.08);
+  backdrop-filter:blur(22px) saturate(150%);
+}
+body.evan-light:has(#portal) .topbar .brand {
+  color:#4d5c82;
+  font-family:'Pinyon Script','DM Serif Display',serif;
+  font-size:1.8rem;
+  letter-spacing:.02em;
+  font-weight:400;
+  text-shadow:0 2px 12px rgba(105,125,174,.2);
+}
+body.evan-light:has(#portal) .tb-btn {
+  color:#455477;
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(225,232,249,.62));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:inset 1px 1px 4px rgba(255,255,255,.9),0 6px 18px rgba(77,91,133,.12);
+}
+body.evan-light:has(#portal) .portal {
+  min-height:calc(100svh - 52px);
+  padding:clamp(55px,8vh,100px) 22px 34px;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(255,255,255,.56),transparent 42%),
+    radial-gradient(ellipse at 14% 52%,rgba(255,255,255,.52),transparent 36%),
+    radial-gradient(ellipse at 86% 56%,rgba(192,218,255,.34),transparent 38%),
+    linear-gradient(135deg,#f5f6ff 0%,#e8edff 50%,#f9f7ff 100%);
+}
+body.evan-light:has(#portal) .portal:before {
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.12),transparent 58%),
+    linear-gradient(120deg,rgba(255,255,255,.12),rgba(196,215,255,.10));
+}
+body.evan-light:has(#portal) .portal-video {
+  opacity:.11;
+  mix-blend-mode:soft-light;
+  filter:blur(1px) saturate(.55);
+}
+body.evan-light:has(#portal) .portal-inner {max-width:1120px}
+body.evan-light:has(#portal) .wordmark {
+  font-family:'Pinyon Script','DM Serif Display',cursive;
+  font-size:clamp(7rem,17vw,13rem);
+  font-weight:400;
+  letter-spacing:.005em;
+  line-height:.95;
+  margin:0 0 4px;
+  transform:rotate(-2deg);
+  background:linear-gradient(115deg,#52658d 8%,#9aaed0 48%,#465b85 88%);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  text-shadow:0 8px 24px rgba(93,112,158,.13);
+}
+body.evan-light:has(#portal) .tagline {
+  color:#536487;
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:clamp(.8rem,1.8vw,1.05rem);
+  letter-spacing:.34em;
+  margin:18px 0 36px;
+}
+body.evan-light:has(#portal) .lead {
+  color:#5e6d91;
+  font-family:'DM Serif Display',Georgia,serif;
+  font-style:italic;
+  font-size:clamp(1rem,1.7vw,1.25rem);
+  max-width:720px;
+  margin:0 auto 34px;
+  line-height:1.9;
+}
+body.evan-light:has(#portal) .portal-tools {
+  width:min(850px,100%);
+  margin:0 auto 36px;
+  gap:18px;
+}
+body.evan-light:has(#portal) .neumo-search {
+  height:76px;
+  background:rgba(246,248,255,.78);
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:inset 3px 3px 10px rgba(92,106,143,.12),inset -3px -3px 10px rgba(255,255,255,.98),0 16px 36px rgba(83,99,145,.16);
+  backdrop-filter:blur(20px);
+}
+body.evan-light:has(#portal) .neumo-search input {
+  color:#4b5b80;
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:1.12rem;
+  text-align:left;
+  direction:ltr;
+}
+body.evan-light:has(#portal) .neumo-search input::placeholder {color:#7c89a8}
+body.evan-light:has(#portal) .neumo-search button {
+  width:54px;height:54px;
+  color:#435477;
+  background:linear-gradient(145deg,#fff,rgba(220,229,248,.8));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 5px 16px rgba(84,99,143,.13),inset 1px 1px 4px #fff;
+}
+body.evan-light:has(#portal) .glass-theme {
+  min-width:170px;height:76px;
+  color:#4d5e82;
+  background:rgba(246,248,255,.72);
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:inset 2px 2px 7px rgba(92,106,143,.1),inset -3px -3px 8px #fff,0 14px 32px rgba(83,99,145,.13);
+  backdrop-filter:blur(20px);
+}
+body.evan-light:has(#portal) .theme-orb {
+  background:linear-gradient(145deg,#fff,#e0e8fb);
+  color:#4b5c82;
+  box-shadow:0 4px 14px rgba(82,98,143,.15),inset 1px 1px 4px #fff;
+}
+body.evan-light:has(#portal) .library {
+  max-width:980px;
+  gap:18px;
+}
+body.evan-light:has(#portal) .library-link {
+  min-height:116px;
+  color:#526287;
+  background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(222,231,250,.38));
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 1px 1px 5px rgba(255,255,255,.95),0 14px 32px rgba(87,103,151,.13);
+  backdrop-filter:blur(18px);
+}
+body.evan-light:has(#portal) .library-link strong {color:#46587e}
+body.evan-light:has(#portal) .library-link small {color:#7785a4}
+body.evan-light:has(#portal) .library-link .symbol {color:#7896c9}
+body.evan-light:has(#portal) .library-link:hover {
+  border-color:#fff;
+  background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(214,229,255,.62));
+  box-shadow:0 18px 42px rgba(91,111,165,.2);
+}
+body.evan-light:has(#portal) .search-empty {color:#66769b}
+body.evan-light:has(#portal) .soundhint {
+  background:rgba(86,104,151,.88);
+  box-shadow:0 8px 26px rgba(75,91,139,.2);
+}
+body.evan-light:has(#portal) .music.lg-glass {
+  background:rgba(247,249,255,.56);
+  border-color:rgba(255,255,255,.88);
+  box-shadow:inset 1px 1px 4px #fff,0 6px 20px rgba(77,91,133,.12);
+}
+body.evan-light:has(#portal) .lg-btn {color:#4c5d83}
+body.evan-light:has(#portal) .portal-contact {
+  color:#5a6b91;
+  background:rgba(238,242,255,.72);
+  border-top:1px solid rgba(255,255,255,.92);
+  backdrop-filter:blur(18px);
+}
+body.evan-light:has(#portal) .portal-contact span {color:#46577d}
+body.evan-light:has(#portal) .portal-contact a {color:#5879b4;border-color:rgba(88,121,180,.5)}
+body.evan-light:has(#portal) .evan-unified-footer {
+  background:rgba(238,242,255,.8)!important;
+  color:#5b6b8e!important;
+  border-top-color:rgba(255,255,255,.95)!important;
+}
+body.evan-light:has(#portal) .evan-unified-footer a {color:#5879b4!important}
+@media(max-width:600px) {
+  body.evan-light:has(#portal) .wordmark {font-size:clamp(6rem,27vw,9rem)}
+  body.evan-light:has(#portal) .tagline {letter-spacing:.18em;margin-bottom:26px}
+  body.evan-light:has(#portal) .portal-tools {gap:9px}
+  body.evan-light:has(#portal) .neumo-search,body.evan-light:has(#portal) .glass-theme {height:62px}
+  body.evan-light:has(#portal) .neumo-search button {width:44px;height:44px}
+  body.evan-light:has(#portal) .glass-theme {min-width:112px}
+}
+
+body.evan-light:has(#portal) .portal-inner {isolation:isolate}
+body.evan-light:has(#portal) .portal-inner:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:min(1000px,94vw);
+  height:clamp(230px,34vw,390px);
+  left:50%;top:-24px;
+  transform:translateX(-50%) rotate(-10deg);
+  border:2px solid rgba(255,255,255,.62);
+  border-radius:50%;
+  box-shadow:0 0 18px rgba(255,255,255,.7),inset 0 0 18px rgba(255,255,255,.28);
+  background:
+    radial-gradient(circle at 78% 5%,rgba(255,255,255,.95) 0 13px,rgba(202,211,244,.72) 14px,transparent 25px),
+    radial-gradient(circle at 23% 15%,rgba(105,126,170,.8) 0 10px,transparent 22px);
+}
+
+
+/* Unified EVAN identity and reliable theme states */
+.topbar .brand {
+  font-family:'Pinyon Script','DM Serif Display',Georgia,serif;
+  font-size:1.8rem;
+  font-weight:400;
+  letter-spacing:.005em;
+  line-height:1;
+  color:#dce7ff;
+  background:linear-gradient(115deg,#52658d 8%,#9aaed0 48%,#465b85 88%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 5px 18px rgba(93,112,158,.12);
+}
+body.evan-light .topbar .brand {
+  color:#4d5c82;
+  background:linear-gradient(115deg,#52658d 8%,#9aaed0 48%,#465b85 88%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+body:not(.evan-light):has(#portal) {
+  color:#f0f3ff;
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(86,104,180,.30),transparent 44%),
+    radial-gradient(ellipse at 82% 24%,rgba(46,93,135,.22),transparent 42%),
+    radial-gradient(ellipse at 52% 88%,rgba(40,43,92,.32),transparent 48%),
+    linear-gradient(135deg,#080d1b 0%,#10182c 48%,#080b18 100%);
+}
+body:not(.evan-light):has(#portal) .portal {
+  background:linear-gradient(135deg,rgba(5,9,22,.48),rgba(8,12,28,.28));
+}
+body:not(.evan-light):has(#portal) .portal:before {
+  background:linear-gradient(180deg,rgba(4,7,17,.25),rgba(4,6,16,.62)),
+    radial-gradient(ellipse at 50% 34%,rgba(100,133,205,.13),transparent 58%);
+}
+body:not(.evan-light):has(#portal) .portal-video {
+  opacity:.48;
+  mix-blend-mode:screen;
+  filter:contrast(1.05) saturate(.8);
+}
+body:not(.evan-light):has(#portal) .wordmark {
+  background:linear-gradient(110deg,#f7f9ff 8%,#aabce9 48%,#8bd9ef 88%);
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+  text-shadow:0 8px 28px rgba(80,135,220,.22);
+}
+body:not(.evan-light):has(#portal) .tagline {color:#c2cee9}
+body:not(.evan-light):has(#portal) .lead {color:#d1d9ef}
+body:not(.evan-light):has(#portal) .neumo-search {
+  background:rgba(20,29,51,.78);
+  border-color:rgba(190,208,255,.28);
+  box-shadow:inset 3px 3px 10px rgba(0,0,0,.28),inset -2px -2px 8px rgba(255,255,255,.06),0 16px 36px rgba(0,0,0,.28);
+}
+body:not(.evan-light):has(#portal) .neumo-search input {color:#edf2ff}
+body:not(.evan-light):has(#portal) .neumo-search input::placeholder {color:#aebbd8}
+body:not(.evan-light):has(#portal) .neumo-search button {
+  color:#dce7ff;
+  background:linear-gradient(145deg,#263653,#15223b);
+  border:1px solid rgba(190,208,255,.2);
+  box-shadow:0 5px 16px rgba(0,0,0,.24),inset 1px 1px 4px rgba(255,255,255,.1);
+}
+body:not(.evan-light):has(#portal) .glass-theme {
+  color:#e0e9ff;
+  background:rgba(24,35,59,.78);
+  border-color:rgba(190,208,255,.24);
+  box-shadow:inset 2px 2px 7px rgba(0,0,0,.2),inset -2px -2px 8px rgba(255,255,255,.05),0 14px 32px rgba(0,0,0,.2);
+}
+body:not(.evan-light):has(#portal) .theme-orb {
+  color:#e0e9ff;
+  background:linear-gradient(145deg,#314363,#17243d);
+  box-shadow:0 4px 14px rgba(0,0,0,.25),inset 1px 1px 4px rgba(255,255,255,.1);
+}
+body:not(.evan-light):has(#portal) .library-link {
+  color:#e5ecff;
+  background:linear-gradient(145deg,rgba(35,48,78,.78),rgba(18,27,49,.64));
+  border-color:rgba(180,199,245,.28);
+  box-shadow:inset 1px 1px 5px rgba(255,255,255,.07),0 14px 32px rgba(0,0,0,.24);
+}
+body:not(.evan-light):has(#portal) .library-link strong {color:#edf2ff}
+body:not(.evan-light):has(#portal) .library-link small {color:#b6c4e4}
+body:not(.evan-light):has(#portal) .library-link:hover {
+  border-color:rgba(196,216,255,.72);
+  background:linear-gradient(145deg,rgba(55,73,116,.86),rgba(26,43,73,.78));
+}
+body:not(.evan-light):has(#portal) .topbar {
+  background:rgba(7,12,27,.58);
+  border-bottom-color:rgba(170,190,240,.2);
+}
+body:not(.evan-light):has(#portal) .tb-btn {
+  color:#e0e9ff;
+  background:rgba(26,39,66,.72);
+  border-color:rgba(180,199,245,.25);
+}
+body:not(.evan-light):has(#portal) .portal-contact,
+body:not(.evan-light):has(#portal) .evan-unified-footer {
+  color:#c7d3ee!important;
+  background:rgba(7,12,27,.82)!important;
+  border-top-color:rgba(170,190,240,.2)!important;
+}
+body:not(.evan-light):has(#portal) .portal-contact span {color:#f0f4ff}
+body:not(.evan-light):has(#portal) .portal-contact a,
+body:not(.evan-light):has(#portal) .evan-unified-footer a {color:#9ddcf4!important}
+
+
+/* =========================================================
+   EVAN HOME — reference-inspired pearl / midnight glass
+   Shared geometry for both themes; palette-only differences.
+   Background video remains the original .portal-video source.
+   ========================================================= */
+.portal{
+  min-height:100svh;
+  padding:clamp(86px,10vh,112px) clamp(18px,4vw,64px) 52px;
+  align-items:center;
+}
+.portal:before{
+  z-index:1;
+  background:linear-gradient(180deg,rgba(247,249,255,.56),rgba(239,243,255,.70)),
+    radial-gradient(ellipse at 50% 34%,rgba(255,255,255,.36),transparent 60%);
+  transition:background .35s ease;
+}
+.portal-video{
+  opacity:.78;
+  mix-blend-mode:normal;
+  filter:contrast(1.02) saturate(.9);
+}
+.portal-inner{
+  width:min(1120px,100%);
+  max-width:1120px;
+  text-align:center;
+}
+.wordmark{
+  font-family:'Pinyon Script','DM Serif Display',Georgia,serif;
+  font-size:clamp(7rem,18vw,13.5rem);
+  font-weight:400;
+  letter-spacing:-.025em;
+  line-height:.92;
+  margin:0 0 28px;
+  background:linear-gradient(115deg,#354b75 8%,#8295ba 48%,#3d527d 88%);
+  color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 8px 32px rgba(255,255,255,.34);
+  position:relative;
+}
+.tagline{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:clamp(.9rem,1.65vw,1.32rem);
+  font-weight:400;
+  letter-spacing:.27em;
+  line-height:1.6;
+  color:#536486;
+  margin:22px 0 40px;
+  text-shadow:0 1px 10px rgba(255,255,255,.6);
+}
+.portal-tools{
+  width:min(1000px,100%);
+  margin:0 auto 62px;
+  gap:clamp(14px,2.4vw,30px);
+  align-items:center;
+}
+.neumo-search{
+  height:clamp(68px,7.5vw,94px);
+  padding:8px 10px 8px clamp(22px,4vw,40px);
+  gap:14px;
+  background:rgba(248,250,255,.60);
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:999px;
+  box-shadow:inset 3px 3px 12px rgba(74,91,130,.10),
+    inset -4px -4px 12px rgba(255,255,255,.94),
+    0 16px 34px rgba(69,84,121,.16);
+  backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+}
+.neumo-search input{
+  color:#435575;
+  font:400 clamp(1rem,2.2vw,1.5rem) 'DM Serif Display',Georgia,serif;
+  text-align:left;
+  direction:ltr;
+}
+.neumo-search input::placeholder{color:#667797;opacity:1}
+.neumo-search button{
+  width:clamp(48px,5.2vw,70px);
+  height:clamp(48px,5.2vw,70px);
+  color:#405476;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(224,231,246,.88));
+  box-shadow:4px 5px 12px rgba(99,112,145,.18),-4px -4px 12px rgba(255,255,255,.95);
+}
+.neumo-search svg{width:clamp(24px,2.5vw,34px);height:clamp(24px,2.5vw,34px)}
+.glass-theme{
+  height:clamp(68px,7.5vw,94px);
+  min-width:clamp(160px,17vw,225px);
+  padding:8px 24px 8px 10px;
+  gap:16px;
+  color:#435575;
+  font:400 clamp(1rem,2vw,1.45rem) 'DM Serif Display',Georgia,serif;
+  background:rgba(248,250,255,.58);
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:999px;
+  box-shadow:inset 2px 2px 8px rgba(255,255,255,.95),
+    inset -3px -3px 10px rgba(91,108,148,.08),
+    0 14px 32px rgba(69,84,121,.15);
+  backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+}
+.theme-orb{
+  width:clamp(50px,5.3vw,70px);
+  height:clamp(50px,5.3vw,70px);
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(224,231,246,.88));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:4px 5px 12px rgba(99,112,145,.14),-4px -4px 12px rgba(255,255,255,.95);
+}
+.theme-orb svg{width:clamp(25px,2.5vw,34px);height:clamp(25px,2.5vw,34px);stroke:#435575}
+.lead{
+  max-width:900px;
+  margin:0 auto 54px;
+  color:#536486;
+  font:italic 400 clamp(1.2rem,2.2vw,2rem)/1.65 'DM Serif Display',Georgia,serif;
+  text-shadow:0 1px 10px rgba(255,255,255,.65);
+}
+.library{
+  width:min(980px,100%);
+  gap:20px;
+}
+.library-link{
+  min-height:138px;
+  border-radius:26px;
+  color:#405476;
+  background:rgba(247,249,255,.54);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:inset 1px 1px 3px rgba(255,255,255,.95),
+    0 16px 36px rgba(69,84,121,.13);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.library-link strong{font-size:1.12rem}
+.library-link small{color:#647594}
+.library-link:hover{
+  background:rgba(255,255,255,.72);
+  border-color:#fff;
+  box-shadow:inset 1px 1px 4px #fff,0 20px 44px rgba(69,84,121,.2);
+}
+.search-empty{
+  color:#435575;
+  background:rgba(248,250,255,.72);
+  border-color:rgba(255,255,255,.9);
+}
+.portal-contact{
+  background:rgba(239,243,252,.76);
+  color:#536486;
+  border-top-color:rgba(255,255,255,.9);
+  backdrop-filter:blur(18px);
+}
+.portal-contact span{color:#435575}
+.portal-contact a{color:#536f9e;border-color:rgba(83,111,158,.5)}
+/* Dark mode keeps every dimension and position, changing only the palette. */
+body:not(.evan-light):has(#portal) .portal:before{
+  background:linear-gradient(180deg,rgba(8,14,31,.64),rgba(6,10,24,.80)),
+    radial-gradient(ellipse at 50% 34%,rgba(113,145,208,.16),transparent 60%);
+}
+body:not(.evan-light):has(#portal) .portal-video{
+  opacity:.68;
+  filter:contrast(1.08) saturate(.82) brightness(.72);
+}
+body:not(.evan-light):has(#portal) .wordmark{
+  background:linear-gradient(115deg,#f4f6ff 8%,#aebfe5 48%,#d9edff 88%);
+  color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 8px 34px rgba(128,158,220,.24);
+}
+body:not(.evan-light):has(#portal) .tagline,
+body:not(.evan-light):has(#portal) .lead{
+  color:#d0dbf3;
+  text-shadow:0 2px 14px rgba(0,0,0,.38);
+}
+body:not(.evan-light):has(#portal) .neumo-search,
+body:not(.evan-light):has(#portal) .glass-theme{
+  background:rgba(24,34,57,.58);
+  border-color:rgba(211,225,255,.28);
+  box-shadow:inset 2px 2px 10px rgba(0,0,0,.26),
+    inset -2px -2px 10px rgba(255,255,255,.07),
+    0 16px 34px rgba(0,0,0,.28);
+}
+body:not(.evan-light):has(#portal) .neumo-search input{color:#edf2ff}
+body:not(.evan-light):has(#portal) .neumo-search input::placeholder{color:#b7c5e2}
+body:not(.evan-light):has(#portal) .neumo-search button,
+body:not(.evan-light):has(#portal) .theme-orb{
+  color:#dce7ff;
+  background:linear-gradient(145deg,rgba(79,96,132,.86),rgba(34,47,75,.94));
+  border-color:rgba(224,234,255,.22);
+  box-shadow:4px 5px 12px rgba(0,0,0,.24),-3px -3px 10px rgba(255,255,255,.06);
+}
+body:not(.evan-light):has(#portal) .theme-orb svg{stroke:#e0eaff}
+body:not(.evan-light):has(#portal) .glass-theme{color:#e0eaff}
+body:not(.evan-light):has(#portal) .library-link{
+  color:#e5edff;
+  background:rgba(20,30,52,.62);
+  border-color:rgba(209,224,255,.22);
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.08),
+    0 18px 42px rgba(0,0,0,.30);
+}
+body:not(.evan-light):has(#portal) .library-link small{color:#b8c7e5}
+body:not(.evan-light):has(#portal) .library-link:hover{
+  background:rgba(40,55,86,.78);
+  border-color:rgba(225,236,255,.48);
+}
+body:not(.evan-light):has(#portal) .search-empty{
+  color:#e5edff;background:rgba(20,30,52,.82);border-color:rgba(209,224,255,.24);
+}
+body:not(.evan-light):has(#portal) .portal-contact{
+  background:rgba(9,15,29,.78);color:#bdcbe7;border-top-color:rgba(209,224,255,.18);
+}
+body:not(.evan-light):has(#portal) .portal-contact span{color:#edf2ff}
+body:not(.evan-light):has(#portal) .portal-contact a{color:#a9c7ff;border-color:rgba(169,199,255,.5)}
+@media(max-width:700px){
+  .portal{padding:86px 18px 34px}
+  .wordmark{font-size:clamp(6.3rem,24vw,9rem);margin-bottom:22px}
+  .tagline{letter-spacing:.14em;margin:18px 0 30px}
+  .portal-tools{gap:10px;margin-bottom:38px}
+  .neumo-search{height:62px;padding:6px 7px 6px 18px}
+  .neumo-search button{width:46px;height:46px}
+  .glass-theme{height:62px;min-width:62px;width:62px;padding:6px;justify-content:center}
+  .theme-word{display:none}
+  .theme-orb{width:48px;height:48px}
+  .lead{font-size:clamp(1.08rem,4.2vw,1.35rem);margin-bottom:38px}
+  .library{grid-template-columns:1fr;max-width:460px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portal:before,.portal-video,.neumo-search,.glass-theme{transition:none}
+}
+
+
+/* FINAL CONSISTENCY PATCH — identical sizing in both color schemes */
+.portal-video{
+  opacity:.70 !important;
+  visibility:visible !important;
+  display:block !important;
+  mix-blend-mode:normal !important;
+  filter:contrast(1.04) saturate(.94) !important;
+}
+body.evan-light:has(#portal) .portal:before{
+  background:linear-gradient(180deg,rgba(247,249,255,.28),rgba(239,243,255,.40)),
+    radial-gradient(ellipse at 50% 34%,rgba(255,255,255,.20),transparent 60%) !important;
+}
+body:not(.evan-light):has(#portal) .portal-video{
+  opacity:.70 !important;
+  mix-blend-mode:normal !important;
+  filter:contrast(1.04) saturate(.94) brightness(.82) !important;
+}
+/* Shared logo type scale and metrics; palette remains theme-specific. */
+.portal .wordmark,
+body.evan-light:has(#portal) .portal .wordmark,
+body:not(.evan-light):has(#portal) .portal .wordmark{
+  font-family:'Pinyon Script','DM Serif Display',Georgia,serif !important;
+  font-size:clamp(7rem,18vw,13.5rem) !important;
+  font-weight:400 !important;
+  letter-spacing:-.025em !important;
+  line-height:.92 !important;
+  margin:0 0 28px !important;
+  transform:none !important;
+}
+.portal .tagline,
+.portal .lead,
+.portal .neumo-search input,
+.portal .glass-theme{
+  font-family:'DM Serif Display',Georgia,serif !important;
+  font-weight:400 !important;
+}
+.portal .tagline{
+  font-size:clamp(.9rem,1.65vw,1.32rem) !important;
+  line-height:1.6 !important;
+  letter-spacing:.27em !important;
+}
+.portal .lead{
+  font-size:clamp(1.2rem,2.2vw,2rem) !important;
+  line-height:1.65 !important;
+}
+/* Exact same control dimensions and layout in light and dark modes. */
+.portal .portal-tools{
+  width:min(1000px,100%) !important;
+  margin:0 auto 62px !important;
+  gap:clamp(14px,2.4vw,30px) !important;
+}
+.portal .neumo-search,
+body.evan-light:has(#portal) .portal .neumo-search,
+body:not(.evan-light):has(#portal) .portal .neumo-search{
+  height:clamp(68px,7.5vw,94px) !important;
+  min-height:clamp(68px,7.5vw,94px) !important;
+  padding:8px 10px 8px clamp(22px,4vw,40px) !important;
+  box-sizing:border-box !important;
+}
+.portal .neumo-search button,
+body.evan-light:has(#portal) .portal .neumo-search button,
+body:not(.evan-light):has(#portal) .portal .neumo-search button{
+  width:clamp(48px,5.2vw,70px) !important;
+  min-width:clamp(48px,5.2vw,70px) !important;
+  height:clamp(48px,5.2vw,70px) !important;
+  min-height:clamp(48px,5.2vw,70px) !important;
+  box-sizing:border-box !important;
+}
+.portal .glass-theme,
+body.evan-light:has(#portal) .portal .glass-theme,
+body:not(.evan-light):has(#portal) .portal .glass-theme{
+  height:clamp(68px,7.5vw,94px) !important;
+  min-height:clamp(68px,7.5vw,94px) !important;
+  min-width:clamp(160px,17vw,225px) !important;
+  width:auto !important;
+  padding:8px 24px 8px 10px !important;
+  box-sizing:border-box !important;
+}
+.portal .theme-orb,
+body.evan-light:has(#portal) .portal .theme-orb,
+body:not(.evan-light):has(#portal) .portal .theme-orb{
+  width:clamp(50px,5.3vw,70px) !important;
+  min-width:clamp(50px,5.3vw,70px) !important;
+  height:clamp(50px,5.3vw,70px) !important;
+  min-height:clamp(50px,5.3vw,70px) !important;
+  box-sizing:border-box !important;
+}
+@media(max-width:700px){
+  .portal .wordmark,
+  body.evan-light:has(#portal) .portal .wordmark,
+  body:not(.evan-light):has(#portal) .portal .wordmark{
+    font-size:clamp(6.3rem,24vw,9rem) !important;
+    margin:0 0 22px !important;
+  }
+  .portal .tagline{
+    letter-spacing:.14em !important;
+    margin:18px 0 30px !important;
+  }
+  .portal .portal-tools{
+    gap:10px !important;
+    margin-bottom:38px !important;
+  }
+  .portal .neumo-search,
+  body.evan-light:has(#portal) .portal .neumo-search,
+  body:not(.evan-light):has(#portal) .portal .neumo-search{
+    height:62px !important;
+    min-height:62px !important;
+    padding:6px 7px 6px 18px !important;
+  }
+  .portal .neumo-search button,
+  body.evan-light:has(#portal) .portal .neumo-search button,
+  body:not(.evan-light):has(#portal) .portal .neumo-search button{
+    width:46px !important;min-width:46px !important;
+    height:46px !important;min-height:46px !important;
+  }
+  .portal .glass-theme,
+  body.evan-light:has(#portal) .portal .glass-theme,
+  body:not(.evan-light):has(#portal) .portal .glass-theme{
+    height:62px !important;min-height:62px !important;
+    min-width:62px !important;width:62px !important;
+    padding:6px !important;justify-content:center !important;
+  }
+  .portal .theme-orb,
+  body.evan-light:has(#portal) .portal .theme-orb,
+  body:not(.evan-light):has(#portal) .portal .theme-orb{
+    width:48px !important;min-width:48px !important;
+    height:48px !important;min-height:48px !important;
+  }
+  .portal .theme-word{display:none !important}
+  .portal .lead{
+    font-size:clamp(1.08rem,4.2vw,1.35rem) !important;
+    margin-bottom:38px !important;
+  }
+}
+
+/* ===== User panel v3: warm frosted ring, no outlines ===== */
+.modal .usercard{width:min(400px,100%);max-height:calc(100svh - 24px);overflow:hidden auto;padding:18px 16px 16px;border:0;border-radius:32px;color:#f4f1ea;background:radial-gradient(ellipse at 0 0,#a89e90 0,transparent 42%),radial-gradient(ellipse at 90% 100%,#8a7440 0,transparent 48%),linear-gradient(155deg,#4a3a2c,#1f1712 55%,#171210);box-shadow:0 30px 80px #000a}
+.usercard .u-status{position:relative}.usercard .u-dot{background:#e2ea93}
+.dial{width:min(340px,100%,48svh);aspect-ratio:1;margin:4px auto 8px}
+.dial svg{width:100%;height:100%;overflow:visible;direction:rtl}
+.dial .band{fill:#fff;stroke:#fff;stroke-width:22;stroke-linejoin:round;opacity:.1}
+.dial .lift{fill:#8d877f;stroke:#8d877f;stroke-width:18;stroke-linejoin:round;filter:drop-shadow(0 8px 12px #0007);transition:transform .45s cubic-bezier(.3,1.25,.5,1);pointer-events:none}
+.dial .hub{fill:#3d3b3a}.dial .core{fill:#e2ea93;filter:drop-shadow(0 3px 5px #0008)}.dial .pin{fill:#211b12}
+.dial .seg{cursor:pointer;outline:0}.dial .hit{fill:transparent}
+.dial .seg .ic{fill:none;stroke:#f4f1ea;color:#f4f1ea;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.dial .seg .ic [fill]{fill:currentColor}
+.dial .seg text{fill:#f4f1ea;font:500 11px Vazirmatn,Tahoma,sans-serif}
+.dial .seg:focus-visible text{text-decoration:underline}
+.u-sheet{border-radius:24px;padding:12px 16px 14px;background:linear-gradient(110deg,#ffffff1c,#ffffff30 45%,#d8bd6a2e);backdrop-filter:blur(16px)}
+.u-sheet .dial-hint{margin:0 0 6px;min-height:3.4em;font-size:.78rem;color:#e6e0d4}
+@media(prefers-reduced-motion:reduce){.dial .lift{transition:none}}
+.u-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.u-links button{min-height:44px;padding:6px 4px;border:0;border-radius:14px;background:#ffffff17;color:#f4f1ea;font:500 .75rem/1.6 Vazirmatn,Tahoma,sans-serif;cursor:pointer;transition:background .2s}
+.u-links button:hover{background:#ffffff33}.u-links button:focus-visible{outline:2px solid #e2ea93;outline-offset:2px}

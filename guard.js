@@ -18,5 +18,6 @@
   var u;try{u=new URL(a.href,location.href)}catch(x){return}
   var r=root.replace(/^https?:\/\/[^/]+/,'');
   if(u.origin===location.origin&&(u.pathname===r||u.pathname===r+'index.html')){e.preventDefault();parent.postMessage({evan:'home'},'*')}},true);
- try{parent.postMessage({evan:'loc',path:location.href.replace(root,'')},'*')}catch(e){}
+ function loc(){try{parent.postMessage({evan:'loc',path:location.href.replace(root,'')},'*')}catch(e){}}
+ loc();addEventListener('hashchange',loc);addEventListener('popstate',loc);
 })();

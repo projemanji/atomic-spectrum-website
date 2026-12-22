@@ -1,6 +1,61 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دانشنامه فیزیک | EVAN</title><link rel="stylesheet" href="../portal.css">
-<style>.p-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:34px}.p-card{display:block;width:min(430px,90vw);padding:26px 28px;border-radius:20px;border:1px solid rgba(131,234,255,.3);background:linear-gradient(160deg,rgba(20,26,53,.82),rgba(10,13,31,.82));color:#fff;text-decoration:none;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}.p-card:hover{transform:translateY(-3px);border-color:#83eaff;box-shadow:0 18px 50px rgba(0,0,0,.45)}.p-card strong{display:block;font-size:1.2rem;margin-bottom:8px}.p-card small{display:block;color:#aab4dd;line-height:1.9}.p-back{color:#aab4dd;text-decoration:none;font-size:.85rem}.p-back:hover{color:#fff}</style>
-<body><main class="portal"><div class="portal-inner"><h1 class="wordmark">EVAN</h1><h2>دانشنامه فیزیک</h2><p class="lead">فیزیک را از نزدیک ببینید؛ مدل‌های سه‌بعدی تعاملی که فرمول‌ها را به تصویر می‌کشند. این دانشنامه به‌مرور گسترش پیدا می‌کند.</p>
-<div class="p-wrap"><a class="p-card" href="universe.html"><strong>کاوشگر سه‌بعدی جهان</strong><small>از سطح زمین تا کهکشان‌ها با زوم پیوسته؛ موقعیت واقعی سیارات، وویجر ۱ و ۲ با جزئیات، سیاهچاله و ستارگان</small></a><a class="p-card" href="lab.html"><strong>آزمایشگاه سه‌بعدی فیزیک</strong><small>۲۳ مدل تعاملی با فرمول و توضیح: نیروهای بین مولکولی، مویینگی، کشش سطحی، فشار در مایعات، توریچلی، مانومترها، بارومتر، شناوری، برنولی، پیوستگی و ...</small></a><a class="p-back" href="../index.html">← بازگشت به EVAN</a></div></div></main><script src="../guard.js"></script>
-<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Z.R (Ivan)</span><a href="../contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<meta name="description" content="دانشنامه فیزیک EVAN؛ کاوش سه‌بعدی جهان و آزمایشگاه تعاملی فیزیک.">
+<title>دانشنامه فیزیک | EVAN</title>
+<link rel="stylesheet" href="../portal.css">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body.physics-home{margin:0;min-height:100vh;overflow-x:hidden;color:#f2f6ff;background:radial-gradient(ellipse at 50% -12%,#263967 0%,#101a35 36%,#070b18 76%);font-family:Vazirmatn,Tahoma,sans-serif}
+.physics-home:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 12%,#d8e8ff 99%,transparent),radial-gradient(1px 1px at 44% 68%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 77%,#d8e8ff 99%,transparent);background-size:290px 240px}
+.p-nav,.p-hero,.p-grid,.p-footer{position:relative;z-index:1}
+.p-nav{width:min(1320px,92%);margin:auto;padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+.p-brand{font-weight:800;letter-spacing:.2em;color:#e7efff}
+.p-brand span{color:#8ddfff}
+.p-hero{width:min(950px,92%);margin:clamp(40px,8vh,82px) auto 54px;text-align:center}
+.p-kicker{color:#a9c8ff;font-size:.78rem;font-weight:700;letter-spacing:.18em}
+.p-hero h1{margin:18px 0 12px;font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.35;font-weight:800;letter-spacing:-.04em;background:linear-gradient(100deg,#fff 15%,#b8d4ff 55%,#8deaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-hero p{max-width:720px;margin:auto;color:#b5c2df;font-size:clamp(.95rem,1.7vw,1.1rem);line-height:2}
+.p-rule{width:74px;height:3px;border-radius:5px;background:linear-gradient(90deg,#8da8ff,#8deaff);margin:26px auto 0;box-shadow:0 0 22px #83cfff66}
+.p-grid{width:min(1120px,92%);margin:0 auto 76px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.p-card{min-width:0;min-height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(159,185,255,.19);border-radius:24px;background:linear-gradient(155deg,rgba(27,39,72,.94),rgba(9,14,30,.96));box-shadow:0 22px 60px #0005;color:inherit;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.p-card:hover{transform:translateY(-5px);border-color:#91dfff88;box-shadow:0 30px 72px #0008,0 0 28px #7abfff18}
+.p-art{height:clamp(190px,24vw,270px);display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#294477,#0a1023 70%)}
+.p-art:before,.p-art:after{content:"";position:absolute;border:1px solid #9cecff55;border-radius:50%;width:190px;height:190px;transform:rotate(-25deg) scaleY(.35);box-shadow:0 0 35px #8deaff22}
+.p-art:after{width:260px;height:260px;transform:rotate(55deg) scaleY(.35);border-color:#a98bff55}
+.p-symbol{position:relative;z-index:1;font-size:5rem;color:#bcefff;text-shadow:0 0 35px #72dfff99}
+.p-info{padding:23px 25px 26px;display:flex;flex-direction:column;flex:1}
+.p-tag{color:#91dfff;font-size:.72rem;letter-spacing:.12em;font-weight:800}
+.p-info h2{margin:9px 0 10px;font-size:1.25rem}
+.p-info p{margin:0;color:#b5c2df;line-height:2;font-size:.9rem;flex:1}
+.p-open{align-self:flex-start;margin-top:20px;padding:9px 17px;border-radius:999px;border:1px solid #8edfff66;background:#ffffff0b;color:#dff8ff;font-size:.82rem}
+.p-footer{padding:20px;text-align:center;color:#91a1c4;border-top:1px solid #ffffff18;font-size:.8rem}
+@media(max-width:700px){.p-grid{grid-template-columns:1fr;gap:18px}.p-hero{margin-top:36px}.p-art{height:210px}.p-info{padding:20px}}
+@media(prefers-reduced-motion:reduce){.p-card{transition:none}}
+</style>
+</head>
+<body class="physics-home">
+<nav class="p-nav"><div class="p-brand">EVAN <span>/ PHYSICS</span></div></nav>
+<header class="p-hero">
+<div class="p-kicker">MATTER · ENERGY · THE UNIVERSE</div>
+<h1>دانشنامه فیزیک</h1>
+<p>از قوانین بنیادین طبیعت تا ساختار کیهان؛ مفاهیم فیزیک را با کاوشگرهای سه‌بعدی و آزمایشگاه‌های تعاملی، عمیق‌تر و دیداری‌تر تجربه کنید.</p>
+<div class="p-rule"></div>
+</header>
+<main class="p-grid" aria-label="بخش‌های دانشنامه فیزیک">
+<a class="p-card" href="universe.html">
+<div class="p-art" aria-hidden="true"><span class="p-symbol">◉</span></div>
+<div class="p-info"><span class="p-tag">COSMIC EXPLORER</span><h2>کاوشگر سه‌بعدی جهان</h2><p>از سطح زمین تا کهکشان‌ها با بزرگ‌نمایی پیوسته سفر کنید؛ سیارات، اجرام دوردست، فضاپیماها و ساختارهای شگفت‌انگیز کیهان را کاوش کنید.</p><span class="p-open">ورود به کاوشگر ←</span></div>
+</a>
+<a class="p-card" href="lab.html">
+<div class="p-art" aria-hidden="true"><span class="p-symbol">⚛</span></div>
+<div class="p-info"><span class="p-tag">INTERACTIVE LAB</span><h2>آزمایشگاه سه‌بعدی فیزیک</h2><p>مدل‌های تعاملی پدیده‌های فیزیکی را بررسی کنید؛ از نیروهای بین‌مولکولی، فشار و شناوری تا جریان سیالات، برنولی و کشش سطحی.</p><span class="p-open">ورود به آزمایشگاه ←</span></div>
+</a>
+</main>
+<footer class="p-footer">© EVAN · دانشنامه‌های علمی　|　سازنده و تهیه‌کننده: Rezvani　|　<a href="../contact.html" style="color:#8fe5ff;text-decoration:none">ارتباط با ما</a></footer>
+<script src="../guard.js"></script>
 </body></html>
