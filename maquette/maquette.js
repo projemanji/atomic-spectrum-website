@@ -1,193 +1,176 @@
-/* EVAN Maquette v2 — مدل‌های سه‌بعدی آموزشی (غیر مهندسی). نسبت‌ها تقریبی و ساده‌شده‌اند.
-   بهبودها: محیط‌نورپردازی PBR، تکسچر خط‌اتصال/پنل، نازل‌های زنگوله‌ای، اُجیو واقعی، جزئیات رینگ و پیچ. */
+/* EVAN Aerospace v3 — هستهٔ نمایش: بافت‌های رویه‌ای، محیط نور PBR، صحنه و بارگذار مدل
+   همهٔ بافت‌ها در مرورگر ساخته می‌شوند (بدون فایل تصویری خارجی). */
 (function(){
-const T=THREE,SEG=96;
-const lathe=(pr,seg=SEG)=>new T.LatheGeometry(pr.map(p=>new T.Vector2(p[0],p[1])),seg);
-/* ---- تکسچرهای رویه‌ای ---- */
-const _tc={};
-function tex(kind,rx,ry){
- const k=kind+'|'+rx+'|'+ry;if(_tc[k])return _tc[k];
- const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
- x.fillStyle='#fff';x.fillRect(0,0,512,512);
- if(kind==='tank'){ /* بدنهٔ مخزن: درز افقی + درز عمودی + پیچ */
-  x.fillStyle='#d9dce4';x.fillRect(0,0,512,5);x.fillStyle='#b9bdc9';x.fillRect(0,5,512,2);
-  x.fillStyle='#e3e6ee';for(let i=0;i<512;i+=16){x.beginPath();x.arc(i+8,12,1.6,0,6.3);x.fill()}
-  x.fillStyle='#d0d4de';x.fillRect(0,0,3,512);
- }else if(kind==='solar'){ /* سلول‌های خورشیدی */
-  x.fillStyle='#1b3a8c';x.fillRect(0,0,512,512);
-  const g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,'#2a54c4');g.addColorStop(1,'#12296b');x.fillStyle=g;x.fillRect(0,0,512,512);
-  x.strokeStyle='#9fb8ff55';x.lineWidth=2;for(let i=0;i<=512;i+=64){x.beginPath();x.moveTo(i,0);x.lineTo(i,512);x.stroke()}
-  x.strokeStyle='#c8d6ff33';x.lineWidth=1;for(let i=0;i<=512;i+=16){x.beginPath();x.moveTo(0,i);x.lineTo(512,i);x.stroke()}
-  x.strokeStyle='#dfe7ff';x.lineWidth=4;x.strokeRect(2,2,508,508);
- }else if(kind==='foil'){ /* فویل طلایی چروکیده */
-  x.fillStyle='#caa24a';x.fillRect(0,0,512,512);
-  for(let i=0;i<900;i++){x.fillStyle='rgba('+(200+Math.random()*55|0)+','+(160+Math.random()*60|0)+','+(40+Math.random()*60|0)+',.35)';const w=6+Math.random()*30;x.save();x.translate(Math.random()*512,Math.random()*512);x.rotate(Math.random()*3.14);x.fillRect(0,0,w,2+Math.random()*5);x.restore()}
- }else if(kind==='shield'){ /* سپر ابلیتیو: کاشی‌های شش‌ضلعی/بلوکی */
-  x.fillStyle='#4a2f22';x.fillRect(0,0,512,512);x.strokeStyle='#2a1a12';x.lineWidth=3;
-  for(let a=0;a<=512;a+=32){x.beginPath();x.moveTo(a,0);x.lineTo(a,512);x.stroke();x.beginPath();x.moveTo(0,a);x.lineTo(512,a);x.stroke()}
-  for(let i=0;i<600;i++){x.fillStyle='rgba(255,200,150,'+Math.random()*.08+')';x.fillRect(Math.random()*512,Math.random()*512,10,10)}
- }else if(kind==='brushed'){
-  x.fillStyle='#fff';x.fillRect(0,0,512,512);for(let i=0;i<1400;i++){x.strokeStyle='rgba(120,125,140,'+Math.random()*.14+')';x.beginPath();const y=Math.random()*512;x.moveTo(0,y);x.lineTo(512,y);x.stroke()}
- }else if(kind==='cell'){ /* پانل‌های جداکنندهٔ آیرودینامیکی */
-  x.fillStyle='#fff';x.fillRect(0,0,512,512);x.fillStyle='#c9ced9';x.fillRect(0,0,512,3);x.fillRect(0,0,3,512);
- }
- const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.anisotropy=8;t.encoding=T.sRGBEncoding;return _tc[k]=t}
-const M=(c,o)=>{o=o||{};const m=new T.MeshStandardMaterial(Object.assign({color:c,metalness:.25,roughness:.42,side:T.DoubleSide,envMapIntensity:1},o));if(m.map&&!o.noTint)m.map.needsUpdate=true;return m};
-const lathe_=(pr)=>lathe(pr);
-const cyl=(r,y0,y1,c,o)=>{o=Object.assign({},o||{});if(o.panel){const n=Math.max(1,Math.round((y1-y0)/(o.pitch||4)));o.map=tex(o.panel,Math.max(2,Math.round(r*3)),n);delete o.panel;delete o.pitch}return new T.Mesh(lathe([[r,y0],[r,y1]]),M(c,o))};
-const cap=(r,y0,y1,c,o)=>new T.Mesh(lathe([[0.001,y0],[r,y0],[r,y1],[0.001,y1]]),M(c,o));
-/* پروفایل اُجیو (مخروط دماغه‌ای صاف): شعاع R، طول L، از y0 */
-const ogive=(R,y0,L,n=18,rho)=>{rho=rho||(R*R+L*L)/(2*R);const p=[];for(let i=0;i<=n;i++){const x=L*i/n,r=Math.sqrt(Math.max(0,rho*rho-(L-x)*(L-x)))+R-rho;p.push([Math.max(.001,r),y0+x])}return p};
-/* پروفایل زنگوله‌ای نازل */
-const bell=(rt,re,L,y0,n=14)=>{const p=[];for(let i=0;i<=n;i++){const u=i/n,r=rt+(re-rt)*Math.pow(u,.62);p.push([r,y0-L*u])}return p};
-const ring=(r,y,th,c,o)=>{const m=new T.Mesh(new T.TorusGeometry(r,th,10,SEG),M(c,o||{metalness:.5,roughness:.4}));m.rotation.x=Math.PI/2;m.position.y=y;return m};
-function part(id,name,desc,obj,o){return Object.assign({id,name,desc,obj,kind:'shell',color:'#cccccc',explode:[0,0,0],at:new T.Vector3()},o||{})}
+'use strict';
+const T=THREE,PI=Math.PI,TAU=PI*2,D2R=PI/180;
+
+/* ---------- عدد تصادفی و نویز ---------- */
+let _s=7771;const rnd=()=>{_s=(Math.imul(_s,1664525)+1013904223)>>>0;return _s/4294967296},rr=(a,b)=>a+(b-a)*rnd();
+const hash=(x,y,z)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1274126177);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295};
+const lr=(a,b,t)=>a+(b-a)*t;
+function n3(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
+ return lr(lr(lr(hash(xi,yi,zi),hash(xi+1,yi,zi),u),lr(hash(xi,yi+1,zi),hash(xi+1,yi+1,zi),u),v),lr(lr(hash(xi,yi,zi+1),hash(xi+1,yi,zi+1),u),lr(hash(xi,yi+1,zi+1),hash(xi+1,yi+1,zi+1),u),v),w)}
+const fbm=(x,y,z,o)=>{o=o||5;let a=.5,s=0,f=1;for(let i=0;i<o;i++){s+=a*n3(x*f,y*f,z*f);f*=2;a*=.5}return s};
+/* نویز دوبعدی تناوبی (برای بافت‌های بدون درز) */
+const pn=(x,y,P)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),m=n=>((n%P)+P)%P,h=(a,b)=>hash(m(a),m(b),7);return lr(lr(h(xi,yi),h(xi+1,yi),u),lr(h(xi,yi+1),h(xi+1,yi+1),u),v)};
+const pfbm=(x,y,o,P)=>{let a=.5,s=0,f=1,p=P;for(let i=0;i<o;i++){s+=a*pn(x*f/1,y*f/1,p);f*=2;p*=2;a*=.5}return s};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>[lr(a[0],b[0],t),lr(a[1],b[1],t),lr(a[2],b[2],t)];
+
+/* ---------- بوم‌ها و بافت‌ها ---------- */
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const CC={},TC={};
+const memo=(k,f)=>CC[k]||(CC[k]=f());
+function mkT(c,rx,ry,srgb,key){const k=key+'|'+rx+'|'+ry;if(TC[k])return TC[k];const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.anisotropy=8;if(srgb!==false)t.encoding=T.sRGBEncoding;return TC[k]=t}
+const rgba=(c,a)=>'rgba('+c+','+a+')';
+
+/* پوستهٔ پانل‌دار با درز، پرچ و لکهٔ آب‌وهوا */
+function panelSkin(o){const W=512,c=cv(W,W),x=c.getContext('2d'),b=cv(W,W),y=b.getContext('2d');
+ x.fillStyle=o.base;x.fillRect(0,0,W,W);y.fillStyle='#8c8c8c';y.fillRect(0,0,W,W);
+ for(let i=0;i<70;i++){const s=rr(30,220);x.fillStyle=rgba(rnd()<.5?'255,255,255':'0,0,0',rr(.01,.035));x.fillRect(rr(-20,W),rr(-20,W),s,s*rr(.4,1.8))}
+ for(let i=0;i<(o.streaks||0);i++){const px=rr(0,W),len=rr(80,340),py=rr(0,W-len),g=x.createLinearGradient(0,py,0,py+len);g.addColorStop(0,rgba(o.sc||'60,50,40',0));g.addColorStop(.25,rgba(o.sc||'60,50,40',rr(.05,.17)));g.addColorStop(1,rgba(o.sc||'60,50,40',0));x.fillStyle=g;x.fillRect(px,py,rr(1,6),len)}
+ const seam=(h,pos)=>{const gr=h?[0,pos,W,3]:[pos,0,3,W];x.fillStyle=o.seam||'#8d94a3';x.fillRect(...gr);y.fillStyle='#2a2a2a';y.fillRect(...gr);
+  x.fillStyle='rgba(255,255,255,.35)';y.fillStyle='#b8b8b8';if(h){x.fillRect(0,pos+3,W,1);y.fillRect(0,pos+3,W,1)}else{x.fillRect(pos+3,0,1,W);y.fillRect(pos+3,0,1,W)}
+  for(let i=8;i<W;i+=15){const px=h?i:pos+(h?0:10),py=h?pos+10:i;x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.arc(px,py,1.7,0,TAU);x.fill();x.fillStyle='rgba(255,255,255,.4)';x.beginPath();x.arc(px-.5,py-.5,.9,0,TAU);x.fill();y.fillStyle='#f0f0f0';y.beginPath();y.arc(px,py,1.6,0,TAU);y.fill()}};
+ seam(true,0);seam(false,0);if(o.cols===2)seam(false,W/2);if(o.rows===2)seam(true,W/2);
+ for(let i=0;i<500;i++){x.fillStyle='rgba(0,0,0,'+rr(.02,.07)+')';x.fillRect(rr(0,W),rr(0,W),rr(1,2.5),rr(1,2.5))}
+ return{c,b}}
+
+/* فولاد برس‌خورده با جوش‌های افقی (سنتور) */
+function steelSkin(){const W=512,c=cv(W,W),x=c.getContext('2d'),b=cv(W,W),y=b.getContext('2d');
+ x.fillStyle='#b6bcc7';x.fillRect(0,0,W,W);y.fillStyle='#808080';y.fillRect(0,0,W,W);
+ for(let i=0;i<1800;i++){const yy=rr(0,W);x.strokeStyle='rgba('+(rnd()<.5?'255,255,255':'60,66,80')+','+rr(.03,.16)+')';x.lineWidth=rr(.5,1.4);x.beginPath();x.moveTo(rr(0,W*.5),yy);x.lineTo(rr(W*.5,W),yy+rr(-.6,.6));x.stroke()}
+ for(let i=0;i<12;i++){const s=rr(60,240);const g=x.createLinearGradient(0,0,s,0);g.addColorStop(0,'rgba(150,120,200,0)');g.addColorStop(.5,'rgba(150,120,200,.05)');g.addColorStop(1,'rgba(150,120,200,0)');x.fillStyle=g;x.fillRect(rr(0,W-s),rr(0,W-20),s,rr(10,60))}
+ const gw=x.createLinearGradient(0,0,0,12);gw.addColorStop(0,'rgba(70,74,88,.0)');gw.addColorStop(.35,'rgba(90,94,108,.9)');gw.addColorStop(.6,'rgba(230,234,242,.9)');gw.addColorStop(1,'rgba(70,74,88,0)');x.fillStyle=gw;x.fillRect(0,0,W,12);
+ const gb=y.createLinearGradient(0,0,0,12);gb.addColorStop(0,'#808080');gb.addColorStop(.5,'#e8e8e8');gb.addColorStop(1,'#808080');y.fillStyle=gb;y.fillRect(0,0,W,12);
+ for(let i=0;i<W;i+=3){y.fillStyle='rgba(255,255,255,.18)';y.fillRect(i,1,1,10)}
+ x.fillStyle='rgba(60,60,70,.5)';x.fillRect(0,0,2,W);y.fillStyle='#d0d0d0';y.fillRect(0,0,2,W);return{c,b}}
+
+/* پتوی حرارتی چندلایهٔ طلایی (MLI) — چروک تناوبی با نویز ریج */
+function foilSkin(){const W=256,c=cv(W,W),x=c.getContext('2d'),im=x.createImageData(W,W),b=cv(W,W),y=b.getContext('2d'),ib=y.createImageData(W,W);
+ for(let j=0;j<W;j++)for(let i=0;i<W;i++){const u=i/W*8,v=j/W*8;let r=0,a=.5,f=1,P=8;for(let o=0;o<4;o++){r+=a*Math.abs(pn(u*f,v*f,P*f)*2-1);f*=2;a*=.5}
+  const w2=pfbm(u*.5,v*.5,3,4),s=clamp(.62+(1-r*1.6)*.55+(w2-.5)*.3,0,1.3),k=(j*W+i)*4;
+  im.data[k]=Math.min(255,206*s);im.data[k+1]=Math.min(255,158*s);im.data[k+2]=Math.min(255,62*s);im.data[k+3]=255;const bv=clamp(r*255*1.4,0,255);ib.data[k]=ib.data[k+1]=ib.data[k+2]=bv;ib.data[k+3]=255}
+ x.putImageData(im,0,0);y.putImageData(ib,0,0);return{c,b}}
+
+/* آرایهٔ خورشیدی: سلول‌ها و باس‌بار */
+function solarSkin(){const W=512,c=cv(W,W),x=c.getContext('2d'),b=cv(W,W),y=b.getContext('2d');
+ x.fillStyle='#10214f';x.fillRect(0,0,W,W);y.fillStyle='#909090';y.fillRect(0,0,W,W);
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++){const px=i*64+2,py=j*64+2,g=x.createLinearGradient(px,py,px+60,py+60);g.addColorStop(0,'#1d3a8e');g.addColorStop(.5,'#142b70');g.addColorStop(1,'#0e1f55');x.fillStyle=g;x.fillRect(px,py,60,60);
+  x.strokeStyle='rgba(180,200,255,.22)';x.lineWidth=1;for(let k=1;k<4;k++){x.beginPath();x.moveTo(px+k*15,py);x.lineTo(px+k*15,py+60);x.stroke()}
+  x.fillStyle='rgba(255,255,255,.05)';x.fillRect(px,py,60,12);y.fillStyle='#707070';y.fillRect(px,py,60,60)}
+ x.strokeStyle='rgba(210,220,240,.6)';x.lineWidth=2;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64,W);x.stroke();x.beginPath();x.moveTo(0,i*64);x.lineTo(W,i*64);x.stroke()}return{c,b}}
+
+/* کاشی‌های سفید پوستهٔ پشتی کپسول */
+function tileSkin(){const W=512,c=cv(W,W),x=c.getContext('2d'),b=cv(W,W),y=b.getContext('2d'),N=16,s=W/N;
+ x.fillStyle='#46484e';x.fillRect(0,0,W,W);y.fillStyle='#202020';y.fillRect(0,0,W,W);
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const v=rr(212,244)|0;x.fillStyle='rgb('+v+','+(v-2)+','+(v-6)+')';x.fillRect(i*s+1.5,j*s+1.5,s-3,s-3);y.fillStyle='#a8a8a8';y.fillRect(i*s+1.5,j*s+1.5,s-3,s-3);
+  if(rnd()<.18){x.fillStyle='rgba(30,26,20,'+rr(.05,.25)+')';x.fillRect(i*s+1.5,j*s+1.5,s-3,rr(3,s-3))}}return{c,b}}
+
+/* سپر حرارتی ابلیتیو (بلوک‌های آوکوت سوخته) */
+function avcoatSkin(){const W=512,c=cv(W,W),x=c.getContext('2d'),b=cv(W,W),y=b.getContext('2d'),N=12,s=W/N;
+ x.fillStyle='#14100c';x.fillRect(0,0,W,W);y.fillStyle='#181818';y.fillRect(0,0,W,W);
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const o=(j%2)*s/2,px=i*s+o+2,py=j*s+2,v=rr(.55,1);x.fillStyle='rgb('+(74*v|0)+','+(52*v|0)+','+(38*v|0)+')';x.fillRect(px,py,s-4,s-4);y.fillStyle='rgb('+(150+rr(0,60)|0)+','+(150+rr(0,60)|0)+','+(150+rr(0,60)|0)+')';y.fillRect(px,py,s-4,s-4);
+  for(let k=0;k<6;k++){x.fillStyle='rgba(0,0,0,'+rr(.1,.4)+')';x.fillRect(px+rr(0,s-8),py+rr(0,s-8),rr(2,8),rr(2,8))}}return{c,b}}
+
+/* نازل با رنگ‌های حرارتی (v=0 گلوگاه) */
+function nozzleSkin(){const w=8,h=256,c=cv(w,h),x=c.getContext('2d'),b=cv(w,h),y=b.getContext('2d'),g=x.createLinearGradient(0,h,0,0);
+ g.addColorStop(0,'#7e848f');g.addColorStop(.2,'#8f7658');g.addColorStop(.45,'#4f4a66');g.addColorStop(.75,'#262936');g.addColorStop(1,'#15161c');x.fillStyle=g;x.fillRect(0,0,w,h);
+ const gb=y.createLinearGradient(0,0,0,h);for(let i=0;i<=8;i++){gb.addColorStop(i/8,i%2?'#9a9a9a':'#7a7a7a')}y.fillStyle=gb;y.fillRect(0,0,w,h);return{c,b}}
+
+/* موتور جامد سفید با نوارهای رنگی و پانل */
+const SK={
+ tank:o=>panelSkin(Object.assign({base:'#eceff3',seam:'#98a0ae',streaks:18,cols:2},o)),
+ tankOrange:o=>panelSkin(Object.assign({base:'#b05a2e',seam:'#6c3418',streaks:26,sc:'50,22,10',cols:2},o)),
+ white:o=>panelSkin(Object.assign({base:'#f4f5f7',seam:'#aab0bc',streaks:10},o)),
+ grey:o=>panelSkin(Object.assign({base:'#9298a6',seam:'#5d6370',streaks:6},o)),
+ dark:o=>panelSkin(Object.assign({base:'#2a2d36',seam:'#12141a',streaks:0},o)),
+ steel:steelSkin,foil:foilSkin,solar:solarSkin,tile:tileSkin,avcoat:avcoatSkin,nozzle:nozzleSkin};
+const SKD={tank:[.2,.34,.5],tankOrange:[.35,.55,.5],white:[.15,.42,.4],grey:[.5,.4,.8],dark:[.4,.6,.6],steel:[.9,.36,.9],foil:[.9,.38,1.4],solar:[.55,.28,.7],tile:[.1,.6,.8],avcoat:[.1,.9,1.6],nozzle:[.85,.42,.25]};
+/* mat(kind, rx, ry, extra) -> ماده با نقشهٔ رنگ + برجستگی */
+function skin(kind,rx,ry,extra){const k='sk:'+kind+(extra&&extra.key||''),d=SKD[kind]||[.3,.4,.6],S=memo(k,()=>SK[kind](extra&&extra.o));
+ const m=new T.MeshStandardMaterial(Object.assign({map:mkT(S.c,rx,ry,true,k+'c'),bumpMap:mkT(S.b,rx,ry,false,k+'b'),bumpScale:d[2],metalness:d[0],roughness:d[1],side:T.DoubleSide,envMapIntensity:1},extra&&extra.m||{}));return m}
+const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,metalness:.3,roughness:.45,side:T.DoubleSide,envMapIntensity:1},o||{}));
+
+/* ---------- سطوح سادهٔ سنجه ---------- */
+function groundTex(){return memo('gnd',()=>{const W=512,c=cv(W,W),x=c.getContext('2d'),im=x.createImageData(W,W),d=im.data;for(let j=0;j<W;j++)for(let i=0;i<W;i++){const u=i/W*6.283,v=j/W*6.283,nx=Math.cos(u)*2,nz=Math.sin(u)*2,ny=Math.cos(v)*2,nw=Math.sin(v)*2,n=fbm(nx+ny*.4+3,nz+nw*.4,ny+nw*.3,5),m=fbm(nx*3+9,nz*3,nw*3,3),g=mix([62,70,44],[116,106,70],n*1.3),k=(j*W+i)*4,s=.82+m*.3;d[k]=g[0]*s;d[k+1]=g[1]*s;d[k+2]=g[2]*s;d[k+3]=255}x.putImageData(im,0,0);return c})}
+function concreteTex(){return memo('conc',()=>{const W=512,c=cv(W,W),x=c.getContext('2d');x.fillStyle='#7d8088';x.fillRect(0,0,W,W);for(let i=0;i<900;i++){x.fillStyle='rgba('+(rnd()<.5?'255,255,255':'0,0,0')+','+rr(.012,.05)+')';const s=rr(6,90);x.fillRect(rr(0,W),rr(0,W),s,s*rr(.3,1.2))}for(let i=0;i<4000;i++){x.fillStyle='rgba(30,30,30,'+rr(.03,.18)+')';x.fillRect(rr(0,W),rr(0,W),rr(1,3),rr(1,3))}x.strokeStyle='rgba(20,20,24,.55)';x.lineWidth=2;x.strokeRect(0,0,W,W);x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,W);x.moveTo(0,W/2);x.lineTo(W,W/2);x.stroke();return c})}
+/* زمین (کره) با ابر، برای صحنهٔ مدار */
+function earthCanvas(W,H){return memo('earth'+W,()=>{const c=cv(W,H),x=c.getContext('2d'),im=x.createImageData(W,H),d=im.data;
+ for(let j=0;j<H;j++){const lat=(.5-(j+.5)/H)*PI,cl=Math.cos(lat),sl=Math.sin(lat);for(let i=0;i<W;i++){const lon=((i+.5)/W)*TAU,X=cl*Math.cos(lon),Z=cl*Math.sin(lon),h=fbm(X*1.7+3,sl*1.7,Z*1.7,6),al=Math.abs(lat);let col;
+  if(al>1.28+(fbm(X*5,sl*5,Z*5,3)-.5)*.3)col=mix([226,236,246],[252,253,255],fbm(X*8,sl*8,Z*8,2));
+  else if(h>.55){const d2=fbm(X*3+9,sl*3,Z*3,4),dry=fbm(X*2.2+20,sl*2.2,Z*2.2,3),veg=mix([48,104,48],[110,130,60],d2),des=mix([198,168,106],[156,124,84],d2),k=clamp((1-al/1.2)*1.3+(.5-dry)*.9+.15,0,1);col=mix(mix(des,veg,k),[106,100,90],clamp((h-.7)*3,0,1))}
+  else col=mix([40,104,180],[8,32,98],clamp((.55-h)*4,0,1));
+  const cl2=fbm(X*3.2,sl*5,Z*3.2,6),a=clamp((cl2-.5)/.22,0,1)*.92;col=mix(col,[255,255,255],a);const k=(j*W+i)*4;d[k]=col[0];d[k+1]=col[1];d[k+2]=col[2];d[k+3]=255}}
+ x.putImageData(im,0,0);return c})}
+
+/* ---------- محیط نور (PMREM) ---------- */
+function envMap(r,kind){try{const sc=new T.Scene(),cvs=cv(4,256),x=cvs.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
+ const P={sky:['#3f6fc0','#8db4e6','#f3dfc0','#6b6252','#2a261f'],studio:['#8fa6d8','#46557f','#161a2a','#0d0f18','#05060c'],space:['#05060d','#080a14','#0c1020','#10182c','#1a2a4a']}[kind]||[];
+ g.addColorStop(0,P[0]);g.addColorStop(.38,P[1]);g.addColorStop(.49,P[2]);g.addColorStop(.52,P[3]);g.addColorStop(1,P[4]);x.fillStyle=g;x.fillRect(0,0,4,256);
+ const t=new T.CanvasTexture(cvs);t.encoding=T.sRGBEncoding;sc.add(new T.Mesh(new T.SphereGeometry(60,32,16),new T.MeshBasicMaterial({map:t,side:T.BackSide})));
+ const L=(p,w,h,v,col)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(col||'#fff').multiplyScalar(v),side:T.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);sc.add(m)};
+ if(kind==='sky'){const s=new T.Mesh(new T.SphereGeometry(5,16,8),new T.MeshBasicMaterial({color:new T.Color(1,.93,.78).multiplyScalar(40)}));s.position.set(30,34,24);sc.add(s)}
+ else if(kind==='space'){const s=new T.Mesh(new T.SphereGeometry(4,16,8),new T.MeshBasicMaterial({color:new T.Color(1,.96,.9).multiplyScalar(60)}));s.position.set(34,26,30);sc.add(s);L([0,-40,0],90,90,.7,'#5f93e8')}
+ else{L([30,40,24],30,12,3.4,'#fff5e6');L([-38,18,-12],14,34,1.2,'#a9c0ff');L([0,58,-34],40,10,1.8,'#fff');L([6,-30,20],60,20,.25,'#7c8cff')}
+ const p=new T.PMREMGenerator(r),rt=p.fromScene(sc,.02);p.dispose();return rt.texture}catch(e){return null}}
+
+/* ---------- هندسه‌های کمکی ---------- */
+const V2=(a,b)=>new T.Vector2(a,b);
+const lathe=(pr,seg,a0,a1)=>new T.LatheGeometry(pr.map(p=>V2(Math.max(p[0],.0005),p[1])),seg||96,a0,a1);
+const ogive=(R,y0,L,n,rho)=>{n=n||20;rho=rho||(R*R+L*L)/(2*R);const p=[];for(let i=0;i<=n;i++){const x=L*i/n,r=Math.sqrt(Math.max(0,rho*rho-x*x))+R-rho;p.push([Math.max(.001,r),y0+x])}return p};
+const bell=(rt,re,L,y0,n,pw)=>{n=n||18;pw=pw||.62;const p=[];for(let i=0;i<=n;i++){const u=i/n;p.push([rt+(re-rt)*Math.pow(u,pw),y0-L*u])}return p};
+const vp=(a,b,rx,ry,ex)=>{const m=skin(a,rx,ry,ex);return m};
+const cyl=(r,y0,y1,mat,seg)=>new T.Mesh(lathe([[r,y0],[r,y1]],seg),mat);
+const disc=(r,y,mat,up)=>{const m=new T.Mesh(lathe(up?[[.0005,y],[r,y]]:[[r,y],[.0005,y]],64),mat);return m};
+const ring=(r,y,th,mat,seg)=>{const m=new T.Mesh(new T.TorusGeometry(r,th,10,seg||96),mat);m.rotation.x=PI/2;m.position.y=y;return m};
+const box=(w,h,d,mat,p)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);if(p)m.position.set(...p);return m};
+function rod(a,b,r,mat,seg){a=new T.Vector3(...a);b=new T.Vector3(...b);const l=a.distanceTo(b),m=new T.Mesh(new T.CylinderGeometry(r,r,l,seg||8),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());return m}
+const grp=(...c)=>{const g=new T.Group();c.forEach(o=>o&&g.add(o));return g};
+function part(id,name,obj,o){return Object.assign({id,name,obj,kind:'shell',color:'#cccccc',explode:[0,0,0],at:new T.Vector3()},o||{})}
 const hx=n=>'#'+n.toString(16).padStart(6,'0');
-/* محیط PBR رویه‌ای (بدون فایل خارجی) */
-function envMap(r){const sc=new T.Scene(),g=new T.SphereGeometry(50,32,16),cv=document.createElement('canvas');cv.width=2;cv.height=256;const x=cv.getContext('2d'),gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#9db8ff');gr.addColorStop(.45,'#37456f');gr.addColorStop(.5,'#10131f');gr.addColorStop(1,'#05060c');x.fillStyle=gr;x.fillRect(0,0,2,256);const t=new T.CanvasTexture(cv);t.encoding=T.sRGBEncoding;sc.add(new T.Mesh(g,new T.MeshBasicMaterial({map:t,side:T.BackSide})));
- [[30,40,20,3.2],[-35,15,-10,1.4],[0,60,-30,2]].forEach(a=>{const l=new T.Mesh(new T.PlaneGeometry(26,10),new T.MeshBasicMaterial({color:new T.Color(a[3],a[3],a[3]),side:T.DoubleSide}));l.position.set(a[0],a[1],a[2]);l.lookAt(0,0,0);sc.add(l)});
- const p=new T.PMREMGenerator(r),rt=p.fromScene(sc,.02);p.dispose();return rt.texture}
 
-/* ---------- Atlas V 551 ---------- */
-function atlas(){
- const P=[],W=0xf2f3f6;
- const core=new T.Group();core.add(cyl(1.9,0,32.5,W,{panel:'tank',pitch:3.6,metalness:.15,roughness:.38}));
- [.4,6,11.7,17.4,23,28.8,32.3].forEach(y=>core.add(ring(1.9,y,.045,0xc7cad4)));
- /* مجرای کابل بیرونی و برچسب خط سیاه */
- const rw=new T.Mesh(new T.BoxGeometry(.18,30,.32),M(0xd8dbe3));rw.position.set(0,16.2,1.97);core.add(rw);
- const sk=cyl(1.905,.0,2.3,0x2e323d,{roughness:.7,metalness:.1});core.add(sk);
- const dome=new T.Mesh(lathe([[.001,.0],[1.7,.0],[1.9,.5]]),M(0x23262f,{metalness:.5,roughness:.6}));core.add(dome);
- P.push(part('core','بوستر هستهٔ مشترک (Common Core Booster)','مرحلهٔ اول با قطر حدود ۳٫۸ متر؛ سوخت نفت‌سفید ممتاز RP-1 و اکسید‌کنندهٔ اکسیژن مایع. بیشتر جرم موشک در لحظهٔ برخاستن همین مرحله است.',core,{explode:[0,-2,0],at:new T.Vector3(0,16,0),color:hx(W)}));
- const bt=new T.Mesh(lathe([[1.9,32.5],[1.98,33.1],[2.2,34],[2.5,35.1],[2.7,36]]),M(W,{map:tex('cell',6,2),metalness:.15,roughness:.4}));
- P.push(part('boat','مبدل بدنه (Boattail)','قسمت مخروطی که قطر ۳٫۸ متری هسته را به قطر ۵ متری فیرینگ می‌رساند.',bt,{explode:[0,3,0],at:new T.Vector3(0,34,0)}));
- const fg=new T.Group(),fp=[[2.7,36],[2.7,50]].concat(ogive(2.7,50,12,16).slice(1));
- const fm=M(W,{transparent:true,opacity:1,map:tex('cell',10,6),metalness:.12,roughness:.35});
- fg.add(new T.Mesh(lathe(fp),fm));
- [0,Math.PI].forEach(a=>{const s=new T.Mesh(new T.BoxGeometry(.05,25.2,.05),M(0x9aa0ae));s.position.set(2.71*Math.cos(a),49,2.71*Math.sin(a));fg.add(s)});
- fg.add(ring(2.7,50,.05,0xaeb4c2));fg.add(ring(2.69,36.4,.05,0xaeb4c2));
- P.push(part('fairing','فیرینگ بار مفید ۵ متری (Payload Fairing)','پوستهٔ دوپارچهٔ آیرودینامیکی که ماهواره را در جو محافظت می‌کند و پس از خروج از جو غلیظ باز و رها می‌شود.',fg,{explode:[0,14,0],at:new T.Vector3(0,50,0),sep:true}));
- const sat=new T.Group();sat.add(cap(1.25,48.3,54,0xd4af37,{metalness:.85,roughness:.28,map:tex('foil',2,2)}));
- [-1,1].forEach(s=>{const sol=new T.Mesh(new T.BoxGeometry(3.4,.08,1.4),M(0xffffff,{map:tex('solar',4,2),metalness:.5,roughness:.3}));sol.position.set(s*3.2,52,0);sat.add(sol);const ar=cyl(.04,0,1.3,0xaaaaaa);ar.rotation.z=Math.PI/2;ar.position.set(s*1.4,52,0);sat.add(ar)});
- const dish=new T.Mesh(lathe([[.001,0],[.25,.04],[.5,.16],[.7,.36]]),M(0xe6e6ea,{metalness:.6}));dish.position.set(0,54,0);sat.add(dish);
- P.push(part('payload','بار مفید (ماهواره/فضاپیما)','نمونهٔ نمادین ماهواره با آرایه‌های خورشیدی. در هر مأموریت، بار مفید متفاوت است.',sat,{kind:'inner',explode:[0,22,0],at:new T.Vector3(0,51,0),color:'#d4af37'}));
- const pa=new T.Group();pa.add(cyl(1.4,47.2,48.3,0x777d8c,{metalness:.7,roughness:.4}),ring(1.4,48.3,.06,0xb7bdca),ring(1.4,47.2,.06,0xb7bdca));
- P.push(part('adapter','آداپتور بار مفید','رابط مکانیکی بین ماهواره و مرحلهٔ فوقانی؛ ماهواره پس از رسیدن به مدار از آن جدا می‌شود.',pa,{kind:'inner',explode:[0,18,0],at:new T.Vector3(0,47.7,0),color:'#777d8c'}));
- const ce=new T.Group();ce.add(cyl(1.52,34.5,47.2,0xaab0bd,{metalness:.85,roughness:.3,map:tex('brushed',4,1)}));[35.2,38,40.6,44,46.8].forEach(y=>ce.add(ring(1.52,y,.035,0x8f95a4,{metalness:.9,roughness:.35})));
- P.push(part('centaur','مرحلهٔ فوقانی سنتور (Centaur)','مرحلهٔ دوم با مخازن فولادی نازک؛ هیدروژن و اکسیژن مایع. می‌تواند بیش از یک بار روشن شود و بار مفید را به مدار دقیق برساند.',ce,{kind:'inner',explode:[0,11,0],at:new T.Vector3(0,41,0),color:'#aab0bd'}));
- const lh=cap(1.42,40.6,47,0x9fe1ff,{transparent:true,opacity:.75,metalness:.1,roughness:.15});P.push(part('lh2','مخزن هیدروژن مایع (سنتور)','مخزن بالایی سنتور؛ هیدروژن بسیار سرد و کم‌چگال، با مخزن اکسیژن دیوارهٔ مشترک دارد.',lh,{kind:'inner',explode:[0,12,0],at:new T.Vector3(0,43.8,0),color:'#9fe1ff'}));
- const lx2=cap(1.42,35.4,40.6,0x6aa6ff,{transparent:true,opacity:.75,metalness:.1,roughness:.15});P.push(part('lox2','مخزن اکسیژن مایع (سنتور)','مخزن پایینی سنتور.',lx2,{kind:'inner',explode:[0,10,0],at:new T.Vector3(0,38,0),color:'#6aa6ff'}));
- const rl=new T.Group();rl.add(new T.Mesh(lathe(bell(.16,.95,2.2,34.4,16)),M(0x3a3f4c,{metalness:.9,roughness:.32})),cyl(.28,34.4,35.2,0x888fa0,{metalness:.9}));rl.position.y=0;
- P.push(part('rl10','موتور RL10 (سنتور)','موتور سوخت مایع با چرخهٔ انبساطی برای مرحلهٔ بالایی؛ بازدهی بالا در خلأ.',rl,{kind:'inner',explode:[0,8,0],at:new T.Vector3(0,34.2,0),color:'#303540'}));
- const ia=new T.Mesh(lathe([[1.9,32.5],[1.82,33],[1.6,34],[1.52,34.5]]),M(0xdddddd,{map:tex('cell',6,1),roughness:.5}));P.push(part('interstage','میان‌مرحله','ساختار اتصال مرحلهٔ اول و سنتور؛ هنگام جداسازی مراحل از آن بهره گرفته می‌شود.',ia,{kind:'inner',explode:[0,5,0],at:new T.Vector3(0,33.5,0)}));
- const lx1=cap(1.74,17.5,32.2,0x6aa6ff,{transparent:true,opacity:.6,metalness:.1,roughness:.2});P.push(part('lox1','مخزن اکسیژن مایع (مرحلهٔ اول)','مخزن بالایی هسته؛ اکسیژن مایع به‌عنوان اکسید‌کننده.',lx1,{kind:'inner',explode:[0,-2,0],at:new T.Vector3(0,25,0),color:'#6aa6ff'}));
- const rp=cap(1.74,2.2,17.3,0xffa94d,{transparent:true,opacity:.6,metalness:.1,roughness:.2});P.push(part('rp1','مخزن سوخت RP-1','مخزن پایینی هسته؛ نفت‌سفید ممتاز.',rp,{kind:'inner',explode:[0,-3,0],at:new T.Vector3(0,10,0),color:'#ffa94d'}));
- const en=new T.Group();[-.7,.7].forEach(x=>{const g=new T.Group();g.add(new T.Mesh(lathe(bell(.34,1.02,3.6,1.0,16)),M(0x2b2f3a,{metalness:.92,roughness:.3})),new T.Mesh(lathe([[.001,1.0],[.5,1.0],[.5,1.7],[.3,2.1],[.001,2.1]]),M(0x50566a,{metalness:.8,roughness:.35})));g.position.x=x;
-  [0,1,2,3].forEach(i=>{const a=i*Math.PI/2,c2=cyl(.05,-2.4,-.4,0x888e9e,{metalness:.9});c2.position.set(.62*Math.cos(a),0,.62*Math.sin(a));g.add(c2)});en.add(g)});
- en.add(new T.Mesh(new T.BoxGeometry(2.8,.28,1.2),M(0x3d4352,{metalness:.8})));en.children[en.children.length-1].position.y=1.6;
- P.push(part('rd180','موتور RD-180','موتور دو‌محفظه‌ای سوخت مایع (ساخت روسیه) که نیروی اصلی مرحلهٔ اول را تأمین می‌کند.',en,{kind:'inner',explode:[0,-9,0],at:new T.Vector3(0,0,0),color:'#2b2f3a'}));
- const sg=new T.Group();for(let i=0;i<5;i++){const a=i/5*6.283+.314,g=new T.Group();
-  g.add(new T.Mesh(lathe([[.785,1.2],[.785,20.5]].concat(ogive(.785,20.5,2.9,12).slice(1))),M(0xf0f0f4,{map:tex('cell',4,6),metalness:.12,roughness:.4})),new T.Mesh(lathe(bell(.28,.78,2.0,1.2,12)),M(0x2b2f3a,{metalness:.85,roughness:.35})));
-  g.add(ring(.79,10,.03,0xbfc3cf),ring(.79,20.4,.03,0xbfc3cf));
-  g.position.set(2.72*Math.cos(a),0,2.72*Math.sin(a));sg.add(g);
-  const st=new T.Mesh(new T.BoxGeometry(.14,.14,.9),M(0x8a90a0,{metalness:.8}));st.position.set(2.35*Math.cos(a),19,2.35*Math.sin(a));st.rotation.y=-a;sg.add(st)}
- P.push(part('srb','بوسترهای جامد AJ60A (۵ عدد در مدل ۵۵۱)','پنج بوستر سوخت جامد افزایش تراست در ابتدای پرواز؛ پس از سوختن جدا می‌شوند.',sg,{explode:[0,-4,5],radial:true,sep:true,at:new T.Vector3(2.7,11,0),color:'#e9e9ee'}));
- return {id:'atlas5',height:62,ch:64,cy:31,plumeY:-2.6,P,cam:[58,40,104],tgt:[0,27,0],eventsTL:[
-  [0,'T+0 — احتراق موتورها و برخاستن','plume'],[110,'T+1:50 — جداشدن بوسترهای جامد','sep:srb'],[210,'T+3:30 — رهاسازی فیرینگ','sep:fairing'],[250,'T+4:10 — خاموشی هسته و جداشدن مرحلهٔ اول','sep:core,interstage,boat'],[262,'T+4:22 — روشن‌شدن RL10 سنتور','centaur']],
-  tmax:300,accel:1}}
+/* ---------- برچسب ---------- */
+function label(txt,o){o=o||{};const c=cv(8,8),x=c.getContext('2d'),fs=o.fs||40,f='700 '+fs+'px Vazirmatn,Tahoma,sans-serif';x.font=f;const w=Math.ceil(x.measureText(txt).width)+28,h=fs+20;c.width=w;c.height=h;x.font=f;
+ x.fillStyle='rgba(8,12,30,.82)';x.beginPath();x.roundRect?x.roundRect(1,1,w-2,h-2,12):x.rect(1,1,w-2,h-2);x.fill();x.strokeStyle='rgba(131,234,255,.7)';x.lineWidth=2;x.stroke();x.fillStyle=o.color||'#fff';x.textBaseline='middle';x.fillText(txt,14,h/2+2);
+ const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;const s=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthTest:false}));const hh=o.h||2;s.scale.set(hh*w/h,hh,1);s.renderOrder=10;return s}
 
-/* ---------- Orion ---------- */
-function orion(){
- const P=[],W=0xf2f2f4;
- const las=new T.Group();
- las.add(new T.Mesh(lathe(ogive(.5,14,6,14)),M(0xf6f6f8,{roughness:.3})),cyl(.16,10,14,0xcfd3dc,{metalness:.8}));
- [0,1,2,3].forEach(i=>{const a=i*Math.PI/2+Math.PI/4,m=cyl(.26,14.3,16.6,0xb24a3a,{roughness:.5});m.position.set(.5*Math.cos(a),0,.5*Math.sin(a));las.add(m);const n=new T.Mesh(lathe(bell(.06,.2,.5,14.3,6)),M(0x23262f,{metalness:.8}));n.position.set(.5*Math.cos(a),0,.5*Math.sin(a));las.add(n)});
- [0,1,2,3].forEach(i=>{const a=i*Math.PI/2,t=cyl(.045,10,14,0xb0b5c3,{metalness:.9});t.position.set(.42*Math.cos(a),0,.42*Math.sin(a));las.add(t)});
- const abm=cyl(.46,10.6,14.1,0xf3f3f6,{roughness:.35});las.add(abm);las.add(ring(.46,12.2,.03,0xcbd0dc));
- P.push(part('las','سیستم فرار اضطراری (LAS)','در صورت بروز مشکل هنگام پرتاب، کپسول خدمه را به‌سرعت از موشک دور می‌کند؛ پس از عبور از مرحلهٔ خطر جدا می‌شود.',las,{explode:[0,10,0],at:new T.Vector3(0,16,0),sep:true,color:'#f6f6f8'}));
- const bpc=new T.Mesh(lathe([[2.5,6.2],[2.46,7],[2.2,9],[1.7,10.6],[1.2,12],[.8,13],[.5,14]]),M(W,{transparent:true,opacity:.92,roughness:.3,map:tex('cell',8,3)}));
- P.push(part('bpc','پوشش محافظ (BPC)','پوسته‌ای که کپسول را هنگام پرتاب از گرما و آوار محافظت می‌کند و همراه LAS جدا می‌شود.',bpc,{explode:[0,8,0],at:new T.Vector3(0,10,0),sep:true}));
- const cmp=[[2.5,3]],r0=2.5;for(let i=1;i<=6;i++){const a=i/6*(Math.PI*.30);cmp.push([r0*Math.cos(a)*.0+r0-.15*(1-Math.cos(a*2.2)),3+.12*Math.sin(a*5)])}
- const cm=new T.Mesh(lathe([[2.5,3],[2.5,3.25],[2.46,3.55],[2.3,3.85],[1.2,5.6],[.9,6.15],[.9,6.3]]),M(0xd9dde6,{metalness:.55,roughness:.35,map:tex('brushed',3,1)}));
- const hatch=new T.Mesh(new T.CylinderGeometry(.3,.3,.04,24),M(0x9aa0ae,{metalness:.8}));hatch.position.set(.95,6.25,0);hatch.rotation.z=Math.PI/2;
- const cmg=new T.Group();cmg.add(cm);
- [-.5,0,.5].forEach(a=>{const w=new T.Mesh(new T.CircleGeometry(.12,16),M(0x0c1020,{metalness:.9,roughness:.08}));w.position.set(1.5*Math.cos(a+1.3),4.8,1.5*Math.sin(a+1.3));w.lookAt(w.position.x*2,4.8+.7,w.position.z*2);cmg.add(w)});
- P.push(part('crew','کپسول خدمه (Crew Module)','محل استقرار فضانوردان با حجم قابل سکونت حدود ۹ متر مکعب؛ در بازگشت تنها بخشی است که به زمین می‌رسد.',cmg,{explode:[0,5,0],at:new T.Vector3(0,4.8,0),color:'#cfd3dc'}));
- const cab=cap(1.5,3.5,5.2,0x6e8fd8,{transparent:true,opacity:.55,roughness:.15,metalness:.1});P.push(part('cabin','محفظهٔ فشرده (کابین)','فضای تحت‌فشار خدمه با صندلی‌ها و کنترل‌ها.',cab,{kind:'inner',explode:[0,5,0],at:new T.Vector3(0,4.3,0),color:'#6e8fd8'}));
- const par=cap(.7,5.6,6.1,0xff8a3d,{roughness:.6});P.push(part('chute','محفظهٔ چترها','چترهای ترمزی و اصلی برای فرود نرم روی دریا.',par,{kind:'inner',explode:[0,7,0],at:new T.Vector3(0,5.9,0),color:'#ff8a3d'}));
- const hs=new T.Mesh(lathe([[2.5,3],[2.42,2.8],[2.2,2.55],[1.5,2.12],[.8,1.99],[.001,1.95]]),M(0xffffff,{map:tex('shield',6,2),roughness:.95,metalness:.05}));P.push(part('shield','سپر حرارتی','سپر ابلیتیو در برابر گرمای بسیار زیاد بازگشت به جو.',hs,{kind:'inner',explode:[0,1.5,0],at:new T.Vector3(0,2.3,0),color:'#5a3b2a'}));
- const sm=new T.Group();sm.add(cyl(2.5,-2,1.95,0xe8eaef,{metalness:.35,roughness:.38,map:tex('cell',8,3)}));
- const band=cyl(2.52,-.9,.5,0xcaa24a,{metalness:.85,roughness:.3,map:tex('foil',3,1)});sm.add(band);sm.add(ring(2.5,1.9,.05,0xaeb4c2),ring(2.5,-1.95,.05,0xaeb4c2));
- [0,1,2,3].forEach(i=>{const a=i*Math.PI/2,pl=new T.Mesh(new T.BoxGeometry(.06,2.6,1.3),M(0xdfe3ea,{metalness:.6}));pl.position.set(2.62*Math.cos(a),.2,2.62*Math.sin(a));pl.rotation.y=-a;sm.add(pl)});
- P.push(part('esm','ماژول خدمات (ESM)','ساخت اروپایی؛ پیشران، برق، کنترل دما، آب و گاز تنفسی را برای کپسول فراهم می‌کند.',sm,{explode:[0,-3,0],at:new T.Vector3(0,-2,0),color:'#b8bcc8'}));
- const tk=new T.Group();[[-1,0],[1,0],[0,1],[0,-1]].forEach(([x,z])=>{const t=cap(.75,-1.6,1.5,0xffe27a,{transparent:true,opacity:.8,metalness:.2,roughness:.2});t.position.set(x*1.15,0,z*1.15);tk.add(t)});
- P.push(part('tanks','مخازن پیشران','مخازن سوخت و اکسید‌کنندهٔ ماژول خدمات.',tk,{kind:'inner',explode:[0,-3,0],at:new T.Vector3(0,-2,0),color:'#ffe27a'}));
- const eng=new T.Mesh(lathe(bell(.2,.8,1.5,-2,14)),M(0x2b2f3a,{metalness:.9,roughness:.3}));P.push(part('oms','موتور اصلی ESM','موتور برای اصلاح مسیر و ورود/خروج از مدار ماه.',eng,{kind:'inner',explode:[0,-7,0],at:new T.Vector3(0,-2.7,0),color:'#2b2f3a'}));
- const sa=new T.Group();for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,w=new T.Group();const p=new T.Mesh(new T.BoxGeometry(7.2,.05,1.6),M(0xffffff,{map:tex('solar',6,2),metalness:.55,roughness:.28}));p.position.x=5.2;const bm=cyl(.05,0,2,0xa7acb9,{metalness:.9});bm.rotation.z=Math.PI/2;bm.position.x=1.2;w.add(p,bm);w.rotation.y=a;w.position.y=.1;sa.add(w)}
- P.push(part('solar','آرایه‌های خورشیدی','چهار بال خورشیدی که برق فضاپیما را تأمین می‌کنند.',sa,{explode:[0,-1,0],radial:true,at:new T.Vector3(5,.1,0),color:'#1c3d8f'}));
- return {id:'orion',height:30,ch:26,cy:8.5,P,cam:[28,12,38],tgt:[0,7,0],plumeY:-3.4,eventsTL:[[0,'نمای کپسول بر فراز پرتابگر (پرتابگر SLS در مدل نیست)',''],[190,'T+~3:10 — جداشدن LAS و BPC','sep:las,bpc'],[270,'مرحلهٔ ماموریت — بازشدن آرایه‌های خورشیدی','solar'],[310,'روشن‌شدن موتور اصلی ESM','plume'],[345,'پیش از ورود به جو — جداشدن ESM','sep:esm,tanks,oms,solar']],tmax:360,accel:0}}
+/* ---------- صحنه ---------- */
+function stage(box,o){o=o||{};let r;
+ try{r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){box.innerHTML='<div class="nogl">WebGL غیرفعال است؛ شتاب سخت‌افزاری مرورگر را روشن کنید.</div>';throw e}
+ r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=o.exposure||1.05;r.localClippingEnabled=true;
+ if(o.shadows){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
+ box.appendChild(r.domElement);
+ const sc=new T.Scene();if(o.bg!==null)sc.background=new T.Color(o.bg===undefined?0x060814:o.bg);
+ const env=envMap(r,o.env||'studio');if(env)sc.environment=env;
+ const cam=new T.PerspectiveCamera(o.fov||38,1,.1,o.far||6000),ctl=new T.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;
+ const sky=o.env==='sky';
+ sc.add(new T.HemisphereLight(sky?0xbcd2f4:0xaec4ff,sky?0x6b6150:0x1a1d2e,env?.35:.9));
+ const sun=new T.DirectionalLight(sky?0xffe9c8:0xfff3e0,env?2.6:2.2);sun.position.set(40,70,45);
+ if(o.shadows){sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const c=sun.shadow.camera;c.left=-80;c.right=80;c.top=90;c.bottom=-30;c.near=1;c.far=400;sun.shadow.bias=-.0003;sun.shadow.normalBias=.05}
+ sc.add(sun,sun.target);const rim=new T.DirectionalLight(0x7f9bff,sky?.4:1.1);rim.position.set(-40,25,-50);sc.add(rim);
+ let stars=null;if(o.stars!==false){const N=1400,sp=new Float32Array(N*3),cl=new Float32Array(N*3);for(let i=0;i<N;i++){const u=rnd()*TAU,v=Math.acos(2*rnd()-1),R=2500;sp[i*3]=R*Math.sin(v)*Math.cos(u);sp[i*3+1]=R*Math.cos(v);sp[i*3+2]=R*Math.sin(v)*Math.sin(u);const k=.5+rnd()*.5,w=rnd();cl[i*3]=k*(w>.7?1:.85);cl[i*3+1]=k*.92;cl[i*3+2]=k*(w<.3?1:.9)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(sp,3));g.setAttribute('color',new T.BufferAttribute(cl,3));stars=new T.Points(g,new T.PointsMaterial({size:o.starSize||1.8,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));stars.frustumCulled=false;sc.add(stars)}
+ const S={sc,cam,ctl,r,sun,rim,ticks:[],shadows:!!o.shadows,stars};
+ const rs=()=>{const w=box.clientWidth||300,h=box.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(rs).observe(box);else addEventListener('resize',rs);rs();
+ let vis=true;if(typeof IntersectionObserver!=='undefined')new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);
+ const ck=new T.Clock();r.setAnimationLoop(()=>{if(!vis)return;const dt=Math.min(ck.getDelta(),.05);S.ticks.forEach(f=>f(ck.elapsedTime,dt));ctl.update();if(stars)stars.position.copy(cam.position);r.render(sc,cam)});
+ return S}
 
-/* ---------- PAC-3 MSE / THAAD (نمایی ساده‌شده و غیرمهندسی) ---------- */
-function interceptor(kind){
- const P=[],W=0xdfe3ea,L=kind==='pac3'?13:15;
- const prof=kind==='pac3'?[[.001,12],[.38,11.4],[.55,9],[.58,0]]:[[.001,15],[.5,14],[.62,11.5],[.9,9],[.95,0]];
- const sm=pr=>{const p=[];for(let i=0;i<pr.length-1;i++){for(let k=0;k<6;k++){const u=k/6;p.push([pr[i][0]+(pr[i+1][0]-pr[i][0])*u,pr[i][1]+(pr[i+1][1]-pr[i][1])*u])}}p.push(pr[pr.length-1]);return p};
- const body=new T.Mesh(lathe(sm(prof)),M(W,{transparent:true,opacity:1,metalness:.45,roughness:.32,map:tex('brushed',3,2)}));
- P.push(part('skin','پوستهٔ ساختاری','بدنهٔ بیرونی با نسبت‌های نمادین (بدون ابعاد واقعی).',body,{explode:[0,0,0],at:new T.Vector3(0,6,.5),color:hx(W)}));
- const seeker=new T.Mesh(lathe([[.001,12],[.3,11.55],[.3,10.9],[.001,10.9]]),M(0x3a9fd8,{emissive:0x0a2a40,metalness:.3,roughness:.2}));
- P.push(part('seeker',kind==='pac3'?'جستجوگر رادار (Seeker)':'جستجوگر فروسرخ (Seeker)','حسگر انتهایی/جلویی که هدف را برای هدایت نهایی ردیابی می‌کند.',seeker,{kind:'inner',explode:[0,4,0],at:new T.Vector3(0,11.4,0),color:'#3a9fd8'}));
- const gc=cap(.5,9.3,10.8,0xffd46b,{metalness:.4,roughness:.35});P.push(part('guid','رایانهٔ پرواز و هدایت','پردازش داده‌های حسگر و فرمان‌دهی به عملگرها.',gc,{kind:'inner',explode:[0,3,0],at:new T.Vector3(0,10,0),color:'#ffd46b'}));
- const ac=new T.Group();const y0=kind==='pac3'?8.4:8.8;for(let i=0;i<24;i++){const a=i/24*6.283,s=new T.Mesh(new T.SphereGeometry(.05,10,8),M(0xff6a6a,{emissive:0x550000}));s.position.set(.5*Math.cos(a),y0,.5*Math.sin(a));ac.add(s)}
- P.push(part('acs',kind==='pac3'?'موتورک‌های کنترل وضعیت (ACM)':'سامانهٔ تغییر مسیر/وضعیت','ردیف‌های موتورک کوچک برای اصلاح سریع مسیر در مرحلهٔ نهایی.',ac,{kind:'inner',explode:[0,2,0],at:new T.Vector3(0,y0,.5),color:'#ff6a6a'}));
- const mo=cap(kind==='pac3'?.48:.8,.8,kind==='pac3'?8:8.3,0x9b6bff,{transparent:true,opacity:.75,metalness:.2,roughness:.25});P.push(part('motor','موتور جامد','بخش اصلی پیشران؛ مرحلهٔ شتاب‌دهندهٔ پرتاب (مشخصات داخلی نمایش داده نمی‌شود).',mo,{kind:'inner',explode:[0,-1,0],at:new T.Vector3(0,4.5,0),color:'#9b6bff'}));
- const fins=new T.Group();for(let i=0;i<4;i++){const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(.9,.5);sh.lineTo(.9,1.5);sh.lineTo(0,1.7);sh.lineTo(0,0);const f=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false}),M(0x8d94a5,{metalness:.7,roughness:.4}));f.position.set(.58,.2,-.025);const g=new T.Group();g.add(f);g.rotation.y=i*Math.PI/2+Math.PI/4;fins.add(g)}
- P.push(part('fins','سطوح کنترل (باله‌ها)','باله‌های انتهایی برای پایداری و فرمان در جو.',fins,{explode:[0,-3,2],radial:true,at:new T.Vector3(1,1,0),color:'#8d94a5'}));
- if(kind==='thaad'){const fl=new T.Mesh(lathe([[.95,.1],[1.2,-.2],[1.5,-.6],[1.7,-.9]]),M(0xb9bfce,{metalness:.6,roughness:.4}));P.push(part('flare','دامنهٔ پایدارساز (Flare)','دامنهٔ مخروطی انتهایی برای پایداری آیرودینامیکی.',fl,{explode:[0,-5,0],at:new T.Vector3(0,-.4,0),color:'#b9bfce'}))}
- return {id:kind,height:L,ch:L+2,cy:L/2-.5,plumeY:0,P,cam:[10,7,18],tgt:[0,L/2-1,0],eventsTL:kind==='thaad'?[[0,'T+0 — پرتاب عمودی','plume'],[60,'پایان کار موتور و جداشدن بوستر','sep:motor,fins,flare'],[90,'مرحلهٔ بدون پیشران (Coast)','']]:[[0,'T+0 — پرتاب عمودی','plume'],[60,'پایان کار موتور','']],tmax:120,accel:0}}
+/* ---------- بارگذار مدل ---------- */
+function load(id,S){const c=CATALOG[id]||CATALOG.atlas5,m=c.build();m.meta=c;const world=new T.Group(),R=new T.Group();world.add(R);S.sc.add(world);
+ m.P.forEach(p=>{R.add(p.obj);p.mats=[];p.obj.traverse(o=>{if(S.shadows&&o.isMesh&&!o.userData.noShadow){o.castShadow=true;o.receiveShadow=true}
+  if(o.material){o.material=o.material.clone();const mt=o.material;mt.userData.base={op:mt.opacity,tr:mt.transparent,em:mt.emissive?mt.emissive.getHex():0,dw:mt.depthWrite};p.mats.push(mt)}})});
+ m.world=world;m.R=R;if(m.pose)R.rotation.set(m.pose[0],m.pose[1],m.pose[2]);R.updateMatrixWorld(true);
+ if(m.autoFit){const b=new T.Box3().setFromObject(R),c=b.getCenter(new T.Vector3()),s=b.getSize(new T.Vector3()).length(),d=s*.5/Math.tan(19*D2R);m.tgt=[c.x,c.y,c.z];m.cam=[c.x+d*.5,c.y+d*.22,c.z+d*.84];m.ch=s;m.cy=c.y}
+ m.explode=k=>{m.P.forEach(p=>{const e=p.explode;p.obj.position.set(e[0]*k,e[1]*k,e[2]*k)})};
+ m.byId=i=>m.P.find(p=>p.id===i);
+ m.frame=()=>{S.ctl.target.set(...m.tgt);S.cam.position.set(...m.cam);S.ctl.update()};
+ return m}
+const setOpacity=(p,op)=>p.mats.forEach(x=>{const b=x.userData.base;x.transparent=op<1||b.tr;x.opacity=Math.min(op,b.op<1?b.op:1);x.depthWrite=op>.6&&b.dw!==false});
+const glow=(p,on)=>p.mats.forEach(x=>{if(x.emissive)x.emissive.setHex(on?0x2a3cff:x.userData.base.em)});
 
-/* ---------- Sputnik 1 (PS-1) — مقیاس مدل: هر واحد ≈ ۱۰ سانتی‌متر ---------- */
-function sputnik(){
- const P=[],R=2.9,cy=28,AL=0xe4e8ef,pol={metalness:1,roughness:.1,envMapIntensity:1.4};
- const hemi=(top)=>{const g=new T.Group();const m=new T.Mesh(new T.SphereGeometry(R,96,48,0,Math.PI*2,top?0:Math.PI/2,Math.PI/2),M(AL,pol));m.position.y=cy;g.add(m);return g};
- P.push(part('hemi_top','نیم‌کرهٔ بالایی (پوستهٔ آلیاژ آلومینیوم)','پوستهٔ صیقلی کره، به قطر ۵۸ سانتی‌متر در مقیاس واقعی. دو نیم‌کره با پیچ به هم بسته می‌شدند و داخل آن با نیتروژن تحت‌فشار پر بود.',hemi(true),{explode:[0,7,0],at:new T.Vector3(0,cy+1.5,0),color:'#e4e8ef'}));
- P.push(part('hemi_bot','نیم‌کرهٔ پایینی (پوستهٔ آلیاژ آلومینیوم)','نیم‌کرهٔ دوم که آنتن‌ها روی لبهٔ آن نصب بودند.',hemi(false),{explode:[0,-4,0],at:new T.Vector3(0,cy-1.5,0),color:'#e4e8ef'}));
- const sm=new T.Group();sm.add((()=>{const t=new T.Mesh(new T.TorusGeometry(R+.01,.04,10,96),M(0x9aa1b0,{metalness:.9,roughness:.3}));t.rotation.x=Math.PI/2;t.position.y=cy;return t})());
- for(let i=0;i<36;i++){const a=i/36*Math.PI*2,b=new T.Mesh(new T.SphereGeometry(.075,12,8),M(0xb9bfcc,{metalness:.95,roughness:.2}));b.position.set((R+.03)*Math.cos(a),cy,(R+.03)*Math.sin(a));sm.add(b)}
- P.push(part('seam','درز و پیچ‌های اتصال','در مدل نمادین، ۳۶ پیچ دو نیم‌کره را به هم می‌بندد و درز با واشر آب‌بندی می‌شد تا نیتروژن درون ماهواره نشت نکند.',sm,{explode:[0,2,0],at:new T.Vector3(R,cy,0),color:'#9aa1b0'}));
- const an=new T.Group();for(let i=0;i<4;i++){const az=i*Math.PI/2+Math.PI/4,L=i%2?29:24,g=new T.Group();g.rotation.y=az;g.position.y=cy-.8;
-  const rg=new T.CylinderGeometry(.06,.045,L,10);rg.translate(0,-L/2,0);const rod=new T.Mesh(rg,M(0xcfd4de,{metalness:.9,roughness:.2}));rod.rotation.z=.61;rod.position.x=2.78;g.add(rod);
-  const base=new T.Mesh(new T.SphereGeometry(.17,16,12),M(0x8f96a6,{metalness:.9,roughness:.3}));base.position.x=2.78;g.add(base);an.add(g)}
- P.push(part('ant','آنتن‌های شلاقی (۴ عدد)','دو آنتن به طول حدود ۲٫۴ متر و دو آنتن به طول حدود ۲٫۹ متر؛ پس از جداشدن از موشک باز می‌شدند و سیگنال رادیویی را در همهٔ جهت‌ها پخش می‌کردند.',an,{explode:[0,-5,0],radial:true,at:new T.Vector3(3.5,cy-5,0),color:'#cfd4de'}));
- const bt=new T.Group();[[0,-1.2,.9],[.85,-1.2,-.55],[-.85,-1.2,-.55]].forEach(p=>{const b=new T.Mesh(new T.BoxGeometry(1.3,.9,1.3),M(0xb7bdc9,{metalness:.7,roughness:.35}));b.position.set(p[0],cy+p[1],p[2]);bt.add(b);const t=new T.Mesh(new T.BoxGeometry(.2,.1,.2),M(0xd34a3a));t.position.set(p[0],cy+p[1]+.5,p[2]);bt.add(t)});
- P.push(part('batt','باتری‌های نقره–روی','سه بستهٔ باتری نقره–روی که حدود ۵۱ کیلوگرم از جرم ماهواره را تشکیل می‌دادند و فرستنده را حدود سه هفته روشن نگه داشتند.',bt,{kind:'inner',explode:[0,-3,0],at:new T.Vector3(0,cy-1.2,0),color:'#b7bdc9'}));
- const tx=new T.Group();const bx=new T.Mesh(new T.BoxGeometry(1.7,.9,1.7),M(0x2f6b4b,{roughness:.6,metalness:.2}));bx.position.y=cy+.2;tx.add(bx);[-.55,.55].forEach(x=>{const c=new T.Mesh(new T.CylinderGeometry(.14,.14,.5,14),M(0xd4af37,{metalness:.8,roughness:.3}));c.position.set(x,cy+.9,0);tx.add(c)});
- P.push(part('tx','فرستندهٔ رادیویی','فرستنده روی دو بسامد حدود ۲۰٫۰۰۵ و ۴۰٫۰۰۲ مگاهرتز بوق‌های کوتاه پخش می‌کرد؛ رادیوآماتورها در سراسر جهان آن را شنیدند.',tx,{kind:'inner',explode:[0,2.5,0],at:new T.Vector3(0,cy+.3,0),color:'#2f6b4b'}));
- const fn=new T.Group();const hub=new T.Mesh(new T.CylinderGeometry(.18,.18,.25,16),M(0x555b6a,{metalness:.8}));hub.position.y=cy+1.75;fn.add(hub);for(let i=0;i<5;i++){const b=new T.Mesh(new T.BoxGeometry(.9,.03,.22),M(0x8d94a5,{metalness:.8}));b.position.set(0,cy+1.75,0);b.rotation.y=i*Math.PI*2/5;b.translateX(.5);fn.add(b)}
- P.push(part('fan','فن و سنسور دمایی','فن گازِ درون پوسته را به گردش درمی‌آورد و با سنسور دمایی، دمای داخلی ماهواره را در محدودهٔ مجاز نگه می‌داشت.',fn,{kind:'inner',explode:[0,5,0],at:new T.Vector3(0,cy+1.75,0),color:'#8d94a5'}));
- return {id:'sputnik',height:34,ch:36,cy:16.5,plumeY:0,P,cam:[30,22,56],tgt:[0,17,0],eventsTL:[[0,'T+0 — جداشدن از موشک R-7 و ورود به مدار',''],[20,'بازشدن آنتن‌های شلاقی','ant'],[45,'آغاز بوق‌های رادیویی (۲۰٫۰۰۵ و ۴۰٫۰۰۲ مگاهرتز)','beep'],[100,'دوران حدود ۹۶ دقیقه‌ای دور زمین ادامه دارد','']],tmax:120,accel:0}}
-
-const CATALOG={
- sputnik:{id:'sputnik',name:'اسپوتنیک ۱ (Sputnik 1)',en:'USSR — Sputnik 1 (PS-1)',type:'ماهوارهٔ مصنوعی',build:sputnik,
-  info:'نخستین ماهوارهٔ مصنوعی زمین؛ ۴ اکتبر ۱۹۵۷ با موشک R-7 از بایکونور پرتاب شد. کره‌ای آلومینیومی صیقلی به قطر حدود ۵۸ سانتی‌متر و جرم حدود ۸۳٫۶ کیلوگرم با چهار آنتن شلاقی؛ حدود سه هفته سیگنال فرستاد و در ژانویهٔ ۱۹۵۸ در جو سوخت.',real:null},
- atlas5:{id:'atlas5',name:'Atlas V 551',en:'ULA Atlas V (Lockheed Martin heritage)',type:'پرتابگر فضایی',build:atlas,
-  info:'خانوادهٔ Atlas توسط لاکهید مارتین توسعه یافت و اکنون Atlas V را ULA (سرمایه‌گذاری مشترک لاکهید مارتین و بوئینگ) پرتاب می‌کند. پیکربندی ۵۵۱ یعنی فیرینگ ۵ متری، پنج بوستر جامد و یک موتور سنتور.',
-  real:58.3},
- orion:{id:'orion',name:'Orion',en:'Lockheed Martin — Orion Spacecraft',type:'فضاپیمای خدمه‌دار',build:orion,
-  info:'فضاپیمای خدمه‌دار ناسا که لاکهید مارتین پیمانکار اصلی آن است؛ ماژول خدمات آن را اروپا (ESA/ایرباس) می‌سازد. در پرتاب بر فراز موشک SLS قرار می‌گیرد.',real:null},
- pac3:{id:'pac3',name:'PAC-3 MSE',en:'Lockheed Martin PAC-3 MSE',type:'رهگیر دفاعی (نمای عمومی)',build:()=>interceptor('pac3'),
-  info:'رهگیر دفاع هوایی با روش «برخورد مستقیم». این صفحه فقط ساختار عمومی و غیرمهندسی را نشان می‌دهد؛ ابعاد دقیق، مواد و جزئیات ساخت نمایش داده نمی‌شود.',real:null},
- thaad:{id:'thaad',name:'THAAD Interceptor',en:'Lockheed Martin THAAD',type:'رهگیر دفاعی (نمای عمومی)',build:()=>interceptor('thaad'),
-  info:'رهگیر سامانهٔ دفاع موشکی ارتفاع بالا؛ در مدل نمادین بوستر و بخش رهگیری با نسبت‌های تقریبی نشان داده می‌شود. مشخصات فنی و ساخت ارائه نمی‌شود.',real:null}
-};
-
-window.MAQ={T,CATALOG,hx,label(txt,o){o=o||{};const c=document.createElement('canvas'),x=c.getContext('2d'),fs=o.fs||44;x.font='700 '+fs+'px Vazirmatn,Tahoma,sans-serif';const w=Math.ceil(x.measureText(txt).width)+20;c.width=w;c.height=fs+18;x.font='700 '+fs+'px Vazirmatn,Tahoma,sans-serif';x.fillStyle='#0b1024cc';x.fillRect(0,0,w,c.height);x.strokeStyle='#8ea0ff';x.strokeRect(1,1,w-2,c.height-2);x.fillStyle=o.color||'#fff';x.textBaseline='middle';x.fillText(txt,10,c.height/2+2);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false}));const h=o.h||2;s.scale.set(h*w/c.height,h,1);s.renderOrder=10;return s},
- stage(box,o){o=o||{};let r;try{r=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){box.innerHTML='<div style="padding:18px;text-align:center;color:#9aa6cf;font:13px/2 Vazirmatn,Tahoma,sans-serif">مرورگر شما WebGL را اجرا نمی‌کند. شتاب سخت‌افزاری (Hardware acceleration) را در تنظیمات مرورگر روشن کنید.</div>';throw e}r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.localClippingEnabled=true;r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;if(o.shadows){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}box.appendChild(r.domElement);
-  const sc=new T.Scene();sc.background=new T.Color(0x060814);sc.environment=envMap(r);
-  const cam=new T.PerspectiveCamera(40,1,.1,3000);const ctl=new T.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;
-  sc.add(new T.HemisphereLight(0xaec4ff,0x1a1d2e,.55));const d=new T.DirectionalLight(0xfff3e0,2.3);d.position.set(40,70,45);if(o.shadows){d.castShadow=true;d.shadow.mapSize.set(2048,2048);const c=d.shadow.camera;c.left=-90;c.right=90;c.top=90;c.bottom=-90;c.near=1;c.far=300;d.shadow.bias=-.0004;d.shadow.normalBias=.06}sc.add(d);const rim=new T.DirectionalLight(0x7f9bff,1.2);rim.position.set(-40,25,-50);sc.add(rim);
-  /* ستاره‌ها */
-  const sp=new Float32Array(900*3);for(let i=0;i<900;i++){const u=Math.random()*6.283,v=Math.acos(2*Math.random()-1),R=1500;sp[i*3]=R*Math.sin(v)*Math.cos(u);sp[i*3+1]=Math.abs(R*Math.cos(v))*.8+20;sp[i*3+2]=R*Math.sin(v)*Math.sin(u)}
-  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));const stars=new T.Points(sg,new T.PointsMaterial({color:0xffffff,size:2.2,sizeAttenuation:false,transparent:true,opacity:.7,depthWrite:false}));sc.add(stars);
-  const S={sc,cam,ctl,r,ticks:[],shadows:!!o.shadows};const rs=()=>{const w=box.clientWidth||300,h=box.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(box);rs();
-  const ck=new T.Clock();r.setAnimationLoop(()=>{const dt=Math.min(ck.getDelta(),.05);S.ticks.forEach(f=>f(ck.elapsedTime,dt));ctl.update();stars.position.copy(cam.position);r.render(sc,cam)});return S}
-};
+const CATALOG={};
+window.MAQ={T,CATALOG,hx,label,stage,load,setOpacity,glow,rnd,rr,fbm,n3,pn,pfbm,mix,clamp,cv,memo,mkT,skin,M,panelSkin,groundTex,concreteTex,earthCanvas,envMap,
+ geo:{lathe,ogive,bell,cyl,disc,ring,box,rod,grp,part,V2},PI,TAU,D2R};
 })();

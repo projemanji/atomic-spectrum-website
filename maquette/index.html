@@ -1,32 +1,12 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="maquette.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet"><title>دانشنامه ماکت‌سازی | EVAN</title></head><body>
-<nav class="nav"><a href="../index.html">← صفحهٔ آغازین EVAN</a><a href="#models">مدل‌ها</a><a href="#tools">ابزارهای ماکت‌ساز</a><a href="#guide">راهنمای ساخت</a></nav>
-<header class="hero"><span class="eyebrow">EVAN · MODEL-MAKING ENCYCLOPEDIA</span><h1>دانشنامه ماکت‌سازی</h1>
-<p>مدل‌های سه‌بعدی تعاملی از پرتابگرها، فضاپیماها و رهگیرهای ساخت لاکهید مارتین، به‌اضافهٔ اسپوتنیک ۱، نخستین ماهوارهٔ جهان. برای هر مدل، یک <b>شبیه‌ساز</b> (پرتاب و جداشدن مراحل) و یک <b>صفحهٔ نمای داخلی</b> (اجزا و توضیح هر بخش) دارید. همهٔ مدل‌ها آموزشی و نمادین‌اند و نقشهٔ مهندسی یا ابعاد دقیق ساخت نیستند.</p></header>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="maquette.css"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet"><title>دانشنامه هوافضا | EVAN</title></head><body>
+<nav class="nav"><a href="../index.html">← EVAN</a></nav>
+<h1>دانشنامه هوافضا</h1>
 <section class="grid" id="models"></section>
-<main class="wrap"><h2 class="sec" id="tools">ابزارهای ماکت‌ساز</h2>
-<div class="split"><div class="panel"><h3 style="margin-top:0">ماشین‌حساب مقیاس</h3><div class="calc">
-<label>طول واقعی (متر)<input id="real" type="number" step="any" value="58.3" min="0"></label>
-<label>مقیاس ۱ : N<select id="scale"><option>200</option><option>144</option><option>100</option><option>72</option><option>48</option><option>35</option><option>32</option><option>24</option><option>12</option></select></label></div>
-<div class="out" id="scaleOut"></div><p class="note">مقدار پیش‌فرض نمونه است؛ طول واقعی هر پیکربندی را از منبع رسمی بررسی کنید.</p></div>
-<div class="panel"><h3 style="margin-top:0">معادلهٔ تسیولکوفسکی (آموزشی)</h3><div class="calc">
-<label>ایمپالس ویژه Isp (ثانیه)<input id="isp" type="number" value="450"></label><label>جرم اولیه m₀ (تن)<input id="m0" type="number" value="100"></label><label>جرم نهایی m_f (تن)<input id="mf" type="number" value="20"></label></div>
-<div class="out" id="dvOut"></div><p class="note">Δv = Isp·g₀·ln(m₀/m_f) با g₀ = 9.80665 m/s². مدل ساده بدون اتلاف گرانش و پسای هوا.</p></div></div>
-<h2 class="sec" id="guide">راهنمای ساخت ماکت ایستا</h2>
-<div class="panel"><table><tr><th>مرحله</th><th>توضیح</th></tr>
-<tr><td>۱. انتخاب مقیاس</td><td>مقیاس را با اندازهٔ ویترین و موجود بودن کیت یا تصویر مرجع انتخاب کنید (۱:۷۲ و ۱:۱۴۴ و ۱:۲۰۰ رایج‌اند).</td></tr>
-<tr><td>۲. مرجع</td><td>از عکس‌ها و نقشه‌های رسمی و منتشرشدهٔ سازنده یا آژانس فضایی استفاده کنید و رنگ و نشانه‌ها را با مرجع هماهنگ کنید.</td></tr>
-<tr><td>۳. مواد</td><td>کیت پلی‌استایرن، چاپ سه‌بعدی، کاغذ/مقوا یا چوب بالسا؛ برای قطعات استوانه‌ای از لولهٔ مقوایی یا PVC نازک استفاده می‌شود.</td></tr>
-<tr><td>۴. مونتاژ و پرداخت</td><td>پس از چسب‌کاری، درزها را پر کنید، سمباده بزنید و سپس پرایمر بزنید.</td></tr>
-<tr><td>۵. رنگ و برچسب</td><td>رنگ‌آمیزی لایه‌ای، دکال آب‌انتقال و لاک نهایی؛ برای فلز از رنگ‌های متالیک ملایم کمک بگیرید.</td></tr>
-<tr><td>۶. پایه و نمایش</td><td>یک پایهٔ پایدار و برچسب معرفی بسازید. این ماکت‌ها <b>ایستا و نمایشی</b>‌اند، نه موشک پروازی.</td></tr></table></div>
-<p class="note">ملاحظه: «رهگیرهای دفاعی» در این دانشنامه فقط به‌صورت نمای عمومی و آموزشی آمده‌اند و جزئیات ساخت، مواد و عملکرد فنی ارائه نمی‌شود.</p></main>
-<script src="../atomic-spectrum/vendor/three.min.js"></script><script src="../atomic-spectrum/vendor/OrbitControls.js"></script><script src="maquette.js"></script><script src="view.js"></script>
+<script src="../atomic-spectrum/vendor/three.min.js"></script><script src="../atomic-spectrum/vendor/OrbitControls.js"></script><script src="maquette.js"></script><script src="models.js"></script>
 <script>
-const {CATALOG,stage,T}=MAQ,grid=document.getElementById('models');
-Object.values(CATALOG).forEach(c=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="cv"></div><span class="tag">'+c.type+'</span><h2>'+c.name+'</h2><p>'+c.info+'</p><div class="btns"><a class="btn" href="simulator.html?m='+c.id+'">شبیه‌ساز ◂</a><a class="btn alt" href="interior.html?m='+c.id+'">نمای داخلی</a></div>';grid.append(d);
- const box=d.querySelector('.cv');box.style.height='190px';const S=stage(box);const m=MAQ.load(c.id,S);const H=m.ch||m.height,Y=m.cy===undefined?H*.5:m.cy;S.cam.position.set(H*.9,Y+H*.05,H*1.3);S.ctl.target.set(0,Y,0);S.ctl.update();S.ctl.autoRotate=true;S.ctl.autoRotateSpeed=2.2;S.ctl.enableZoom=false;
- d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.transform='rotateY('+(-x*10)+'deg) rotateX('+(y*8)+'deg)'});d.addEventListener('pointerleave',()=>d.style.transform='')});
-const $=i=>document.getElementById(i),f=(v,d=2)=>(+v).toFixed(d);
-function calc(){const L=+$('real').value,N=+$('scale').value;$('scaleOut').innerHTML='ماکت ۱:'+N+' ← طول '+f(L*1000/N,1)+' mm ('+f(L*100/N,1)+' cm)';const I=+$('isp').value,a=+$('m0').value,b=+$('mf').value;$('dvOut').innerHTML=(a>b&&b>0)?'Δv ≈ <b>'+f(I*9.80665*Math.log(a/b)/1000,2)+' km/s</b>':'باید m₀ > m_f > 0 باشد.'}
-document.querySelectorAll('.calc input,.calc select').forEach(e=>e.addEventListener('input',calc));calc();
-</script><script src="../guard.js"></script></body></html>
+const grid=document.getElementById('models');
+Object.values(MAQ.CATALOG).forEach(c=>{const d=document.createElement('article');d.className='card';d.innerHTML='<div class="cv"></div><div class="bar"><h2>'+c.name+'</h2><div class="btns"><a class="btn" href="simulator.html?m='+c.id+'">شبیه‌ساز</a><a class="btn alt" href="interior.html?m='+c.id+'">نمای داخلی</a></div></div>';grid.append(d);
+ const S=MAQ.stage(d.querySelector('.cv'),{stars:false,exposure:1.1}),m=MAQ.load(c.id,S);m.frame();S.ctl.autoRotate=true;S.ctl.autoRotateSpeed=2;S.ctl.enableZoom=false;S.ctl.enablePan=false});
+</script><script src="../guard.js"></script>
+<footer class="evan-unified-footer" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px 18px;margin:28px 0 0;background:#070914;border-top:1px solid rgba(160,175,220,.25);color:#cbd5e1;font:600 13px/1.8 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center;clear:both;width:100%;box-sizing:border-box"><span>© EVAN · دانشنامه‌های علمی</span><span>سازنده و تهیه‌کننده: Z.R (Ivan)</span><a href="../contact.html" style="color:#8fe5ff;text-decoration:none;border-bottom:1px solid rgba(143,229,255,.5);padding-bottom:2px">ارتباط با ما</a></footer>
+</body></html>
